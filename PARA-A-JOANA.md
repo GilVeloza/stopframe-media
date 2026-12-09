@@ -28,33 +28,45 @@ O Tomás é desenhado em código (`reels/lib/tomas-rig.mjs`), por isso não há 
 
 ## Como começar
 
-1. Instala a app Claude no computador e abre o separador **Code**. Também podes usar o Claude Code na nuvem (claude.ai/code) ligado a este repositório.
-2. Abre este repositório no Claude:
-   - no computador, clona-o com `git clone https://github.com/GilVeloza/stopframe-media.git` e escolhe essa pasta;
-   - na nuvem, escolhe o repositório.
-3. Na nuvem, configura o ambiente com:
-   - **acesso à rede completo**, para o Chrome, o npm e a ElevenLabs;
-   - a variável `ELEVENLABS_API_KEY` com a chave que o Gil te der.
-4. Cola o prompt abaixo.
+1. Abre a app Claude no Mac e vai à secção **Code**.
+2. Escolhe **Local** e uma pasta qualquer, por exemplo Documentos.
+3. Cola o prompt abaixo e carrega em Enter.
+
+O Claude instala tudo, liga-se ao GitHub, descarrega o projeto e faz um teste.
+
+O que te pode pedir:
+
+- aceitar autorizações;
+- autorizar o GitHub no browser com um código;
+- correr um comando no Terminal, só se o Mac pedir a palavra-passe.
 
 ## Prompt para colar no Claude
 
 ```text
-Olá Claude. Vamos fazer reels para a Stopframe Media, a nossa agência de anúncios com IA. Fala comigo em português de Portugal.
+Olá Claude. Sou a Joana e vou fazer reels para a Stopframe Media, a agência de anúncios com IA do Gil. Faz tu tudo: eu só aceito as autorizações que pedires. Fala comigo em português de Portugal e de forma simples, porque não sou programadora. Nunca me peças para escrever palavras-passe, chaves ou dados de cartão no chat, e nunca mostres uma chave. Só me interrompas quando não houver outra forma, e não digas que um passo está feito sem o teres verificado.
 
-Antes de tudo, lê estes ficheiros deste repositório:
-- PARA-A-JOANA.md (programas e exemplos)
-- reels/COMO-FAZER-UM-REEL.md (formato, regras e passo a passo)
-- reels/gethookd/PLANO.md (ordem dos próximos anúncios e ângulo de cada reel)
-- reels/tomas-hook/guiao.json e reels/tomas-hook/reel-plano/build.mjs (o reel de exemplo)
+Faz isto por ordem:
 
-1) Preparação (uma vez): instala o que faltar seguindo «Ferramentas» em COMO-FAZER-UM-REEL.md (cd reels && npm install, source reels/env.sh, hf doctor, hf browser ensure, hf models install parakeet). Confirma que existe a variável ELEVENLABS_API_KEY sem nunca mostrar o valor. Se faltar Node 22 ou Python 3, diz-me como instalar.
+1. FERRAMENTAS. Este Mac pode já ter algumas: verifica antes de instalar e não mexas no que já funciona. Precisas de Homebrew, git, GitHub CLI (gh), Node.js 22 ou superior e Python 3. Instala o que faltar com o Homebrew (brew install git gh node python). Se o Homebrew não existir, vai pedir a palavra-passe do Mac: dá-me o comando exato para eu colar no Terminal e espera que eu diga que terminou. Confirma também que há pelo menos 5 GB livres no disco.
 
-2) Teste: refaz o reel de exemplo sem gastar voz (o áudio já está em reels/tomas-hook/assets): cd reels/tomas-hook/reel-plano && LOOK=luz node build.mjs && sh ../../hf check --json && sh ../../hf render --crf 12 -o out/teste.mp4. Compara com out/stopframe-tomas-br-luz.mp4 e diz-me se ficou igual.
+2. GITHUB. O projeto está no repositório privado GilVeloza/stopframe-media.
+- Vê se o gh já tem sessão iniciada (gh auth status). Se não tiver, corre em segundo plano "gh auth login --hostname github.com --git-protocol https --web", mostra-me o código de 8 caracteres, abre https://github.com/login/device no browser e diz-me para colar o código e clicar em autorizar. Se eu não tiver conta no GitHub, diz-me para criar uma grátis em https://github.com/signup e espera.
+- Aceita tu o convite do Gil: procura-o com "gh api user/repository_invitations" e aceita com "gh api -X PATCH user/repository_invitations/<id>". Se ainda não houver convite, diz-me o meu nome de utilizador do GitHub (gh api user --jq .login) para eu o mandar ao Gil, e espera até eu dizer que ele me convidou.
+- Clona o repositório para a pasta Documentos: gh repo clone GilVeloza/stopframe-media ~/Documents/stopframe-media (cerca de 350 MB).
 
-3) Reel novo: quando eu disser «faz o reel do anúncio N», segue o passo a passo para o anúncio N do PLANO.md. Mostra-me primeiro o guião em pt-BR (só texto) e espera pelo meu OK antes de gerar a voz, porque a voz gasta créditos. Depois monta, revê os fotogramas-chave em grande, mede o som (-14 LUFS) e entrega o master e a cópia leve.
+3. LER. Lê, por esta ordem: CLAUDE.md, PARA-A-JOANA.md, reels/COMO-FAZER-UM-REEL.md e reels/gethookd/PLANO.md. A partir daqui segues as regras do CLAUDE.md em tudo.
 
-Regras que nunca quebras: o anúncio de outra marca nunca é apresentado como nosso; nada de rótulos por cima do anúncio quando ele passa em ecrã inteiro; zero números, clientes ou testemunhos inventados; nos anúncios de saúde falamos da técnica e não repetimos promessas de saúde; o Tomás fala pt-BR com a voz Lucas; texto no ecrã nunca preto; nada de ferramentas pagas além da ElevenLabs sem eu e o Gil dizermos que sim; nunca escrevas chaves em ficheiros nem em mensagens; não publiques nada nas redes. Se estiveres na nuvem, no fim faz commit dos vídeos num ramo novo «reel/<nome>» para eu os descarregar do GitHub.
+4. FERRAMENTAS DOS REELS. Segue a secção «Ferramentas» de reels/COMO-FAZER-UM-REEL.md: cd reels && npm install, source env.sh, sh hf doctor, sh hf browser ensure e sh hf models install parakeet.
+
+5. TESTE (não gasta créditos). Em reels/tomas-hook/reel-plano corre:
+- LOOK=luz node build.mjs
+- sh ../../hf check --json
+- sh ../../hf render --crf 12 -o out/teste.mp4
+Compara out/teste.mp4 com out/stopframe-tomas-br-luz.mp4 com o filtro ssim do ffmpeg (tem de dar perto de 1,0) e abre os dois vídeos para eu ver.
+
+6. FIM. Numa mensagem curta, diz-me o que ficou instalado, se o teste passou e como peço um reel novo (por exemplo: «faz o reel 1 do plano»). Diz-me também que, para os próximos reels, abro o Claude na secção Code com a pasta Documentos/stopframe-media.
+
+A chave da ElevenLabs (a voz do Tomás) não é precisa para nada disto. Só na primeira vez que formos gerar uma voz: nessa altura abre-me a janela descrita no CLAUDE.md para eu colar a chave que o Gil me der.
 ```
 
 ## Onde estão os anúncios originais
