@@ -27,7 +27,7 @@ Fala sempre na língua de quem te escreve: com a Joana, português de Portugal e
   - nunca no chat, em ficheiros, em commits ou em logs;
   - nunca mostres o valor de uma chave.
 - **Git:**
-  - Nunca faças push para `main`.
+  - Só o Gil faz push para `main` (ou o Claude dele, quando ele pede). A Joana trabalha em ramos.
   - O trabalho de um reel vai num ramo `reel/<nome>`, com o guião, o build e os assets pequenos.
   - Os vídeos finais ficam em `out/` e não vão para o Git.
 

@@ -70,21 +70,18 @@ Não usar, ou só com o OK do Gil:
 
 Em todos os anúncios de saúde, o Tomás fala da **técnica** (gancho, formato, prova) e nunca diz que o produto funciona. Também não dizemos se o «médico» é real ou IA, a não ser que a marca o diga.
 
-## Reel 1: rascunho do guião (pt-BR, ~45 s)
+## Reel 1: feito (9/12/2026)
 
-Para `guiao.json`, com os ids que o `build.mjs` espera. Ainda não aprovado: a voz só se gera com o OK do Gil.
+Pasta `reels/gh-01-nuclever`:
 
-- **gancho:** «[excited] Um esqueleto tomando cerveja… e você não conseguiu passar o vídeo.»
-- **formato:** «O corpo fica transparente e você vê a cerveja descendo. Aí o anúncio explica o que ela faz em quatro fases: o sono, o estresse, a barriga e a energia.»
-- **prova:** «[impressed] Isso não dá pra filmar com câmera nenhuma. E o truque não é de uma marca só: uma marca americana usa o mesmo esqueleto transparente, e o anúncio dela tá no ar há quarenta e sete dias.»
-- **licao:** «[curious] A lição? Mostra o que ninguém vê. Se o problema tá dentro do corpo… coloca a câmera lá dentro.»
-- **nos:** «É isso que a gente faz na Stopframe Media: anúncios com inteligência artificial, a partir de formatos que já provaram que vendem.»
-- **cta:** «[excited] Quer um anúncio assim pra sua marca? Link na bio.»
+- master: `reel-plano/out/stopframe-gh01-esqueleto.mp4`, 48,3 s, −14 LUFS;
+- cópia para telemóvel: `stopframe-gh01-esqueleto-movil.mp4`.
 
-**Assets:**
+O guião final está em `guiao.json`. Mudou do rascunho em dois pontos:
 
-- Os primeiros 4,6 s do `GetHookd 01` (esqueleto a beber, 0–4,6 s) e o som original.
-- `ad-b`: o esqueleto no escritório (2,3–4,5 s).
-- `ad-c`: «PHASE 1 · TA NUIT» (~19 s).
-- `ad-d`: o esqueleto da Sacred Roots (`GetHookd 20`, ~2,3–6 s).
-- Prova: Biblioteca de Anúncios do anúncio 20 (id 1156390716898956, a correr desde 24/10/2026) e do 01 (id 1496992828949290, desde 28/11/2026).
+- «outra marca, em inglês», porque não verificámos o país da Sacred Roots;
+- «há quarenta e seis dias», que é a conta de 24/10 a 9/12.
+
+O cartão de prova diz «ATIVO HÁ 46 DIAS». Se o reel sair mais tarde, o número continua verdadeiro: o anúncio está há mais dias no ar, não há menos.
+
+Os cortes do anúncio fazem-se com `scripts/cortar.sh`. As 4 fases aparecem no telemóvel em cima das palavras «sono, estresse, barriga, energia».
