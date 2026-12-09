@@ -70,6 +70,33 @@ Não usar, ou só com o OK do Gil:
 
 Em todos os anúncios de saúde, o Tomás fala da **técnica** (gancho, formato, prova) e nunca diz que o produto funciona. Também não dizemos se o «médico» é real ou IA, a não ser que a marca o diga.
 
+## Referências de estilo
+
+**@robertmckeaveney «Stealing content…»** (66 s): base do formato.
+
+- O vídeo dos outros passa primeiro.
+- Depois aparece ele, a falar para a câmara.
+- Usa uma escada de «mas aí aconteceu isto», com números reais.
+- Fecha com a lição e o CTA.
+
+**@thepostprotocol** (instagram.com/reel/DgrhP8QNZrt, 53,8 s, 8/12/2026). Visto no browser e sem ouvir o áudio.
+
+- **0–13 s:** o anúncio viral de uma luz de bicicleta, «What people think we sell… vs what we actually sell». Rapariga, fogo, depois o produto a projetar setas na estrada.
+- **~14 s:** prova logo a seguir ao anúncio. «And the video pulled 22.2M» aparece num cartãozinho com o clip e o número de visualizações.
+- **18–48 s:** explicação sem cara, sobre um fundo verde-azulado escuro em degradê:
+  - autocolantes recortados com borda branca (fotogramas do anúncio e o produto);
+  - ícones de traço branco que se desenham (eixos de gráfico, lupa, carrinho, visto);
+  - o ícone laranja do próprio produto.
+- **49–53 s:** o CTA «Comment "Hooks"» para uma base de dados grátis de ganchos, com a folha e uma grelha de miniaturas.
+- **Fim em loop:** o último fotograma é igual ao primeiro, por isso o vídeo recomeça sem corte e dá vontade de rever.
+
+**O que copiamos nos próximos reels do Tomás** (falta o OK do Gil):
+
+1. **A prova sobe para logo depois do anúncio**, por volta dos 5–8 s. Um chip com o número real («ATIVO HÁ 46 DIAS» ou as visualizações), em vez de esperar pelos 28 s.
+2. **Autocolantes e ícones de traço no telemóvel do Tomás** enquanto ele explica. Por exemplo: o fotograma do gancho recortado, uma lupa sobre o detalhe, setas.
+3. **Fim em loop:** o último plano volta ao primeiro fotograma do anúncio.
+4. **O CTA continua «link na bio»**, porque o Gil o escolheu. «Comenta X» só se ele quiser.
+
 ## Reel 1: feito (9/12/2026)
 
 Pasta `reels/gh-01-nuclever`:
