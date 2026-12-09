@@ -1,0 +1,30 @@
+[
+  {
+    "created_at": "2026-12-08T17:43:05.552885Z",
+    "display_name": "Higgsfield Soul 2.0",
+    "id": "a1ea012f-923d-49cb-8f8d-cc0b27ea2b23",
+    "job_type": "text2image_soul_v2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_174305_a1ea012f-923d-49cb-8f8d-cc0b27ea2b23_min.webp",
+    "params": {
+      "batch_size": 1,
+      "enhance_prompt": false,
+      "height": 2048,
+      "prompt": "Tomás, 26-year-old Portuguese man from Lisbon, growth marketer, short dark curly hair, light stubble, navy hoodie and a plain black cap, sitting in a small modern apartment with a white wall and a plant behind him. vertical phone selfie video still, front camera at eye level, chest-up framing, looking straight into the lens, mouth closed with a slight natural smile, relaxed shoulders, real skin texture, natural soft window light, shallow depth of field, authentic Instagram creator look, photorealistic, no text, no logos, no watermark",
+      "quality": "1080p",
+      "seed": 843033,
+      "style": {
+        "id": "3db34ab5-3439-4317-9e03-08dc30852e69",
+        "name": "General",
+        "strength": null,
+        "url": "https://cdn.higgsfield.ai/soul-v2-style/f33d85f2-6521-4fa8-8e8f-894cfbdee578.webp"
+      },
+      "style_id": "3db34ab5-3439-4317-9e03-08dc30852e69",
+      "style_strength": null,
+      "use_relax": false,
+      "use_sage_attention": false,
+      "width": 1152
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_174305_a1ea012f-923d-49cb-8f8d-cc0b27ea2b23.png",
+    "status": "completed"
+  }
+]

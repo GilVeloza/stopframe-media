@@ -1,0 +1,177 @@
+---
+// Internal page: ten directions for the Stopframe Media mascot. Not indexed, not in the sitemap.
+import Layout from '../layouts/Layout.astro';
+import { MASCOTS, mascotSvg } from '../lib/mascot';
+---
+
+<Layout title="Character options" description="Internal: mascot options." noindex>
+  <section class="page-hero s-dark">
+    <div class="container">
+      <span class="eyebrow">Interno · no indexado</span>
+      <h1>El personaje, <em>diez versiones.</em></h1>
+      <p class="lead">
+        En todas, las dos barras de pausa del logo son los ojos. Dibujado en código (SVG) para poder animarlo en los
+        reels, igual que la mascota de The Silicon Guys.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="grid">
+        {
+          MASCOTS.map((m, i) => (
+            <figure class:list={['mc', m.dark && 'mc--dark']} data-phone>
+              <div class="art" set:html={mascotSvg(m.id)} />
+              <figcaption>
+                <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                <b>{m.name}</b>
+                <span class="note">{m.note}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>('[data-phone]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('is-paused', !e.isIntersecting)),
+      { rootMargin: '80px' }
+    );
+    cards.forEach((c) => io.observe(c));
+  }
+</script>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 18px;
+  }
+  .mc {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+    padding: 14px 18px 20px;
+    border-radius: 28px;
+    background: #f2f2f7;
+    color: #1c1530;
+  }
+  .mc--dark {
+    background: radial-gradient(120% 90% at 30% 20%, #23163f, #0b0a14 70%);
+    color: #fff;
+  }
+  .art :global(.mascot) {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  figcaption {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    row-gap: 2px;
+    align-items: baseline;
+  }
+  .num {
+    font-size: 13px;
+    font-weight: 700;
+    color: #9b3dff;
+  }
+  figcaption b {
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+  .note {
+    grid-column: 2;
+    font-size: 14px;
+    line-height: 1.35;
+    opacity: 0.72;
+  }
+
+  .art :global(.m-float) {
+    animation: m-float 3.4s ease-in-out infinite;
+  }
+  .art :global(.m-shadow) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m-shadow 3.4s ease-in-out infinite;
+  }
+  .art :global(.m-eyes) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m-blink 4.6s infinite;
+  }
+  .art :global(.m-wave) {
+    transform-box: view-box;
+    animation: m-wave 1.8s ease-in-out infinite;
+  }
+  .art :global(.m-prog) {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: m-prog 4s linear infinite;
+  }
+  .art :global(.m-bub) {
+    transform-box: fill-box;
+    animation: m-bub 2s ease-in infinite;
+  }
+  .art :global(.m-bub2) {
+    animation-delay: 0.9s;
+  }
+  .art :global(.m-like) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m-like 1.6s ease-in-out infinite;
+  }
+  .art :global(.m-rec) {
+    animation: m-rec 1.2s steps(1) infinite;
+  }
+  .mc:nth-child(odd) .art :global(.m-eyes) {
+    animation-delay: 1.3s;
+  }
+  .mc:global(.is-paused) :global(*) {
+    animation-play-state: paused !important;
+  }
+
+  @keyframes m-float {
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes m-shadow {
+    50% { transform: scaleX(0.86); opacity: 0.7; }
+  }
+  @keyframes m-blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    93% { transform: scaleY(0.12); }
+  }
+  @keyframes m-wave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-14deg); }
+  }
+  @keyframes m-prog {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes m-bub {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-28px); opacity: 0; }
+  }
+  @keyframes m-like {
+    0%, 100% { scale: 1; }
+    15% { scale: 1.18; }
+    30% { scale: 1; }
+  }
+  @keyframes m-rec {
+    50% { opacity: 0.2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .art :global(*) {
+      animation: none !important;
+    }
+  }
+</style>

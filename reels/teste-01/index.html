@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d0a0f; }
+  #root { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: "Plus Jakarta Sans", sans-serif; color: #fff; }
+  #bg { position: absolute; inset: 0; background:
+    radial-gradient(620px 520px at 12% 14%, rgba(255,46,126,.28), transparent 70%),
+    radial-gradient(700px 600px at 92% 78%, rgba(255,122,26,.24), transparent 70%), #0d0a0f; }
+  /* the ad panel: a phone-shaped sticker */
+  #panel { position: absolute; left: 240px; top: 360px; width: 600px; height: 1066px; }
+  #panel-in { position: absolute; inset: 0; border-radius: 44px; overflow: hidden; background: #000; box-shadow: 0 0 0 8px #fff, 0 40px 90px rgba(0,0,0,.55); }
+  .pv { position: absolute; left: 0; top: 0; width: 600px; height: 1066px; object-fit: cover; }
+  .pst { position: absolute; left: 0; top: 0; width: 600px; height: 1066px; overflow: hidden; }
+  .pst img { position: absolute; left: 0; top: 0; width: 600px; height: 1066px; object-fit: cover; }
+  .ring { position: absolute; left: 0; top: 0; }
+  .ring-e { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 10px rgba(255,46,126,.9)); }
+  #aitag { position: absolute; left: 50%; top: 52px; translate: -50% 0; white-space: nowrap; padding: 8px 16px; border-radius: 99px; background: rgba(0,0,0,.6); font-size: 28px; font-weight: 700; z-index: 6; }
+  .alab { position: absolute; left: 0; width: 600px; top: 900px; text-align: center; z-index: 6; }
+  .alab-in { display: inline-block; padding: 12px 28px; border-radius: 99px; background: #fff; color: #1c1530; font-size: 44px; font-weight: 800; letter-spacing: .02em; }
+  #chip { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; z-index: 8; }
+  #chip-in { display: inline-block; padding: 12px 30px; border-radius: 99px; background: linear-gradient(90deg, #e3166a, #d9530a); font-size: 36px; font-weight: 800; letter-spacing: .06em; box-shadow: 0 0 0 6px #fff; }
+  .hicon { position: absolute; left: 862px; width: 132px; height: 132px; z-index: 9; }
+  .hicon-in { width: 132px; height: 132px; border-radius: 50%; background: linear-gradient(135deg, #e3166a, #d9530a); box-shadow: 0 0 0 7px #fff, 0 16px 30px rgba(0,0,0,.4); display: grid; place-items: center; }
+  .stk { position: absolute; left: 596px; top: 484px; z-index: 9; }
+  .stk-in { display: flex; align-items: center; gap: 16px; padding: 16px 26px 16px 16px; border-radius: 30px; background: #fff; color: #1c1530; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .stk-n { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #e3166a, #d9530a); color: #fff; font-size: 44px; font-weight: 800; }
+  .stk-t { display: grid; line-height: 1.05; }
+  .stk-t b { font-size: 46px; font-weight: 800; letter-spacing: .01em; }
+  .stk-t small { font-size: 28px; font-weight: 600; color: #4a4458; }
+  /* captions: top band, white, the spoken word in the brand gradient (never black) */
+  .cap { position: absolute; left: 0; width: 1080px; top: 186px; text-align: center; z-index: 10; overflow: visible; }
+  .cap-in { display: inline-block; max-width: 960px; font-size: 76px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; text-shadow: 0 6px 24px rgba(0,0,0,.55); }
+  .w { display: inline-block; margin: 0 .11em; color: #fff; background-image: linear-gradient(90deg, #FF2E7E, #FF7A1A); -webkit-background-clip: text; background-clip: text; }
+  #mascot { position: absolute; left: -24px; top: 1250px; width: 440px; height: 361px; z-index: 12; }
+  #mascot-in { position: absolute; inset: 0; }
+  #bubble { position: absolute; left: 712px; top: 930px; z-index: 13; }
+  #bubble-in { padding: 22px 34px; border-radius: 34px 34px 34px 8px; background: #fff; color: #1c1530; box-shadow: 0 0 0 6px #1c1530, 10px 10px 0 6px #1c1530; text-align: left; }
+  #bubble-in small { display: block; font-size: 34px; font-weight: 700; }
+  #bubble-in b { display: block; font-size: 78px; font-weight: 800; letter-spacing: .01em; line-height: 1; background: linear-gradient(90deg, #FF2E7E, #FF7A1A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #brand { position: absolute; left: 712px; top: 1160px; z-index: 13; display: flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 700; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="22.6" data-width="1080" data-height="1920">
+  <div id="bg"></div>
+  <div id="panel" data-layout-allow-overflow><div id="panel-in">
+<video id="pv-hook" class="clip pv" data-start="0" data-duration="3.240" data-media-start="0" data-track-index="2" muted playsinline src="assets/clips/logo.mp4"></video>
+<video id="pv-ugc" class="clip pv" data-start="3.24" data-duration="2.320" data-media-start="0.8" data-track-index="2" muted playsinline src="assets/clips/ugc.mp4"></video>
+<div id="pv-still1" class="clip pst" data-start="5.56" data-duration="3.200" data-track-index="3"><img id="pst1-img" src="assets/still-0.3.jpg" alt=""></div>
+<div id="pv-still2" class="clip pst" data-start="8.76" data-duration="2.960" data-track-index="3"><img id="pst2-img" src="assets/still-2.0.jpg" alt=""></div>
+<video id="pv-steam" class="clip pv" data-start="11.72" data-duration="2.800" data-media-start="1.2" data-track-index="2" muted playsinline src="assets/clips/steam.mp4"></video>
+<video id="pv-m0" class="clip pv" data-start="14.52" data-duration="0.640" data-media-start="3" data-track-index="2" muted playsinline src="assets/clips/ugc.mp4"></video>
+<video id="pv-m1" class="clip pv" data-start="15.16" data-duration="0.640" data-media-start="0.4" data-track-index="2" muted playsinline src="assets/clips/train.mp4"></video>
+<video id="pv-m2" class="clip pv" data-start="15.8" data-duration="0.640" data-media-start="0.4" data-track-index="2" muted playsinline src="assets/clips/unbox.mp4"></video>
+<video id="pv-m3" class="clip pv" data-start="16.44" data-duration="0.640" data-media-start="0.4" data-track-index="2" muted playsinline src="assets/clips/review.mp4"></video>
+<video id="pv-m4" class="clip pv" data-start="17.08" data-duration="0.640" data-media-start="0.4" data-track-index="2" muted playsinline src="assets/clips/everywhere.mp4"></video>
+<video id="pv-end" class="clip pv" data-start="17.72" data-duration="4.880" data-media-start="0" data-track-index="2" muted playsinline src="assets/clips/logo.mp4"></video>
+<svg id="r-face" class="clip ring" data-start="6.28" data-duration="2.480" data-track-index="5" viewBox="0 0 600 1066" width="600" height="1066"><ellipse class="ring-e" cx="300" cy="300" rx="150" ry="190" transform="rotate(0 300 300)" pathLength="1"/></svg>
+<svg id="r-bottle" class="clip ring" data-start="6.92" data-duration="1.840" data-track-index="5" viewBox="0 0 600 1066" width="600" height="1066"><ellipse class="ring-e" cx="414" cy="704" rx="108" ry="236" transform="rotate(-6 414 704)" pathLength="1"/></svg>
+<div id="al0" class="clip alab" data-start="14.520" data-duration="0.640" data-track-index="4"><span class="alab-in">UGC</span></div>
+<div id="al1" class="clip alab" data-start="15.160" data-duration="0.640" data-track-index="4"><span class="alab-in">STORY</span></div>
+<div id="al2" class="clip alab" data-start="15.800" data-duration="0.640" data-track-index="4"><span class="alab-in">UNBOXING</span></div>
+<div id="al3" class="clip alab" data-start="16.440" data-duration="0.640" data-track-index="4"><span class="alab-in">REVIEW</span></div>
+<div id="al4" class="clip alab" data-start="17.080" data-duration="0.640" data-track-index="4"><span class="alab-in">LIFESTYLE</span></div>
+    <div id="aitag">Made with AI · fictional brand</div>
+  </div></div>
+  <div id="chip" class="clip" data-start="0" data-duration="17.72" data-track-index="8"><span id="chip-in">AD BREAKDOWN</span></div>
+<div id="hi-actor" class="clip hicon" data-start="1.08" data-duration="2.160" data-track-index="12" style="top:440px"><div class="hicon-in"><svg viewBox="0 0 80 80" width="96" height="96"><circle cx="40" cy="30" r="12" fill="none" stroke="#fff" stroke-width="6"/><path d="M18 66 C 20 48, 60 48, 62 66" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path class="slash" d="M10 70 L70 10" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div></div>
+<div id="hi-camera" class="clip hicon" data-start="1.8" data-duration="1.440" data-track-index="13" style="top:590px"><div class="hicon-in"><svg viewBox="0 0 80 80" width="96" height="96"><rect x="12" y="26" width="46" height="34" rx="7" fill="none" stroke="#fff" stroke-width="6"/><path d="M58 38 L70 30 L70 56 L58 48" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="35" cy="43" r="8" fill="none" stroke="#fff" stroke-width="5"/><path class="slash" d="M10 70 L70 10" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div></div>
+<div id="hi-studio" class="clip hicon" data-start="2.6" data-duration="0.640" data-track-index="14" style="top:740px"><div class="hicon-in"><svg viewBox="0 0 80 80" width="96" height="96"><path d="M22 22 L58 22 L50 46 L30 46 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M40 46 L40 68 M28 68 L52 68" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path class="slash" d="M10 70 L70 10" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div></div>
+<div id="s1" class="clip stk" data-start="5.56" data-duration="3.200" data-track-index="16"><div class="stk-in"><span class="stk-n">1</span><span class="stk-t"><b>HOOK</b><small>face + product, 0–1 s</small></span></div></div>
+<div id="s2" class="clip stk" data-start="8.76" data-duration="2.960" data-track-index="16"><div class="stk-in"><span class="stk-n">2</span><span class="stk-t"><b>BRAND</b><small>logo before 3 s</small></span></div></div>
+<div id="s3" class="clip stk" data-start="11.72" data-duration="2.800" data-track-index="16"><div class="stk-in"><span class="stk-n">3</span><span class="stk-t"><b>PROOF</b><small>show it, don’t say it</small></span></div></div>
+<div id="s4" class="clip stk" data-start="14.52" data-duration="3.200" data-track-index="16"><div class="stk-in"><span class="stk-n">4</span><span class="stk-t"><b>ANGLES</b><small>one idea, five ways</small></span></div></div>
+<div id="cap0" class="clip cap" data-start="0.16" data-duration="0.640" data-track-index="20"><div class="cap-in"><span id="w0_0" class="w">This</span> <span id="w0_1" class="w">ad</span> <span id="w0_2" class="w">has</span></div></div>
+<div id="cap1" class="clip cap" data-start="0.8" data-duration="0.800" data-track-index="20"><div class="cap-in"><span id="w1_0" class="w">no</span> <span id="w1_1" class="w">actors,</span></div></div>
+<div id="cap2" class="clip cap" data-start="1.6" data-duration="0.720" data-track-index="20"><div class="cap-in"><span id="w2_0" class="w">no</span> <span id="w2_1" class="w">camera</span> <span id="w2_2" class="w">and</span></div></div>
+<div id="cap3" class="clip cap" data-start="2.32" data-duration="0.880" data-track-index="20"><div class="cap-in"><span id="w3_0" class="w">no</span> <span id="w3_1" class="w">studio.</span></div></div>
+<div id="cap4" class="clip cap" data-start="3.2" data-duration="0.640" data-track-index="20"><div class="cap-in"><span id="w4_0" class="w">So</span> <span id="w4_1" class="w">what</span> <span id="w4_2" class="w">makes</span></div></div>
+<div id="cap5" class="clip cap" data-start="3.84" data-duration="0.400" data-track-index="20"><div class="cap-in"><span id="w5_0" class="w">an</span> <span id="w5_1" class="w">ad</span> <span id="w5_2" class="w">like</span></div></div>
+<div id="cap6" class="clip cap" data-start="4.24" data-duration="0.640" data-track-index="20"><div class="cap-in"><span id="w6_0" class="w">this</span> <span id="w6_1" class="w">stop</span> <span id="w6_2" class="w">the</span></div></div>
+<div id="cap7" class="clip cap" data-start="4.88" data-duration="0.640" data-track-index="20"><div class="cap-in"><span id="w7_0" class="w">scroll?</span></div></div>
+<div id="cap8" class="clip cap" data-start="5.52" data-duration="0.480" data-track-index="20"><div class="cap-in"><span id="w8_0" class="w">One:</span></div></div>
+<div id="cap9" class="clip cap" data-start="6" data-duration="0.720" data-track-index="20"><div class="cap-in"><span id="w9_0" class="w">a</span> <span id="w9_1" class="w">face</span> <span id="w9_2" class="w">and</span></div></div>
+<div id="cap10" class="clip cap" data-start="6.72" data-duration="0.640" data-track-index="20"><div class="cap-in"><span id="w10_0" class="w">the</span> <span id="w10_1" class="w">product</span> <span id="w10_2" class="w">in</span></div></div>
+<div id="cap11" class="clip cap" data-start="7.36" data-duration="0.640" data-track-index="20"><div class="cap-in"><span id="w11_0" class="w">the</span> <span id="w11_1" class="w">very</span> <span id="w11_2" class="w">first</span></div></div>
+<div id="cap12" class="clip cap" data-start="8" data-duration="0.720" data-track-index="20"><div class="cap-in"><span id="w12_0" class="w">second.</span></div></div>
+<div id="cap13" class="clip cap" data-start="8.72" data-duration="0.640" data-track-index="20"><div class="cap-in"><span id="w13_0" class="w">Two:</span></div></div>
+<div id="cap14" class="clip cap" data-start="9.36" data-duration="0.880" data-track-index="20"><div class="cap-in"><span id="w14_0" class="w">the</span> <span id="w14_1" class="w">logo</span> <span id="w14_2" class="w">shows</span></div></div>
+<div id="cap15" class="clip cap" data-start="10.24" data-duration="0.800" data-track-index="20"><div class="cap-in"><span id="w15_0" class="w">up</span> <span id="w15_1" class="w">before</span> <span id="w15_2" class="w">second</span></div></div>
+<div id="cap16" class="clip cap" data-start="11.04" data-duration="0.640" data-track-index="20"><div class="cap-in"><span id="w16_0" class="w">three.</span></div></div>
+<div id="cap17" class="clip cap" data-start="11.68" data-duration="0.640" data-track-index="20"><div class="cap-in"><span id="w17_0" class="w">Three:</span></div></div>
+<div id="cap18" class="clip cap" data-start="12.32" data-duration="0.960" data-track-index="20"><div class="cap-in"><span id="w18_0" class="w">show</span> <span id="w18_1" class="w">the</span> <span id="w18_2" class="w">proof.</span></div></div>
+<div id="cap19" class="clip cap" data-start="13.28" data-duration="0.720" data-track-index="20"><div class="cap-in"><span id="w19_0" class="w">Don't</span> <span id="w19_1" class="w">just</span> <span id="w19_2" class="w">say</span></div></div>
+<div id="cap20" class="clip cap" data-start="14" data-duration="0.480" data-track-index="20"><div class="cap-in"><span id="w20_0" class="w">it.</span></div></div>
+<div id="cap21" class="clip cap" data-start="14.48" data-duration="0.560" data-track-index="20"><div class="cap-in"><span id="w21_0" class="w">Four:</span></div></div>
+<div id="cap22" class="clip cap" data-start="15.04" data-duration="0.800" data-track-index="20"><div class="cap-in"><span id="w22_0" class="w">one</span> <span id="w22_1" class="w">idea,</span></div></div>
+<div id="cap23" class="clip cap" data-start="15.84" data-duration="0.880" data-track-index="20"><div class="cap-in"><span id="w23_0" class="w">five</span> <span id="w23_1" class="w">angles.</span></div></div>
+<div id="cap24" class="clip cap" data-start="16.72" data-duration="0.960" data-track-index="20"><div class="cap-in"><span id="w24_0" class="w">Test</span> <span id="w24_1" class="w">them</span> <span id="w24_2" class="w">all.</span></div></div>
+<div id="cap25" class="clip cap" data-start="17.68" data-duration="0.480" data-track-index="20"><div class="cap-in"><span id="w25_0" class="w">Want</span> <span id="w25_1" class="w">us</span> <span id="w25_2" class="w">to</span></div></div>
+<div id="cap26" class="clip cap" data-start="18.16" data-duration="0.560" data-track-index="20"><div class="cap-in"><span id="w26_0" class="w">break</span> <span id="w26_1" class="w">down</span> <span id="w26_2" class="w">your</span></div></div>
+<div id="cap27" class="clip cap" data-start="18.72" data-duration="0.480" data-track-index="20"><div class="cap-in"><span id="w27_0" class="w">ad?</span></div></div>
+<div id="cap28" class="clip cap" data-start="19.2" data-duration="1.270" data-track-index="20"><div class="cap-in"><span id="w28_0" class="w">Comment</span> <span id="w28_1" class="w">AUDIT.</span></div></div>
+  <div id="mascot" data-layout-allow-overflow><div id="mascot-in"><svg id="m-svg" viewBox="20 40 280 230" width="440" height="361" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+<defs><linearGradient id="m-g" x1="92" y1="74" x2="228" y2="210" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF2E7E"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs>
+<ellipse id="m-shadow" cx="160" cy="262" rx="58" ry="7" fill="#000" opacity=".35"/>
+<g id="m-body">
+<path d="M138 196 L136 244" fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round"/><ellipse cx="132.8" cy="248" rx="20" ry="12" fill="#fff"/><path d="M182 196 L184 244" fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round"/><ellipse cx="187.2" cy="248" rx="20" ry="12" fill="#fff"/><path d="M112 160 C 78 162, 62 180, 64 204" fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round"/><circle cx="64" cy="208" r="17" fill="#fff"/><g class="arm arm-rest" opacity="0"><path d="M208 160 C 242 162, 258 180, 256 204" fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round"/><circle cx="256" cy="208" r="17" fill="#fff"/></g><g class="arm arm-point" opacity="1"><path d="M206 152 C 236 146, 250 130, 254 108" fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round"/><circle cx="255" cy="102" r="17" fill="#fff"/></g><g class="arm arm-wave" opacity="0"><path d="M206 150 C 236 140, 254 120, 258 98" fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round"/><circle cx="259" cy="92" r="17" fill="#fff"/></g><g class="arm arm-think" opacity="0"><path d="M204 162 C 252 160, 262 116, 238 88" fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round"/><circle cx="238" cy="86" r="17" fill="#fff"/></g>
+<rect x="86" y="68" width="148" height="148" rx="50" fill="#fff"/>
+<path d="M138 196 L136 244" fill="none" stroke="#1c1530" stroke-width="9" stroke-linecap="round"/><ellipse cx="132.8" cy="248" rx="15" ry="7.5" fill="#1c1530"/><path d="M182 196 L184 244" fill="none" stroke="#1c1530" stroke-width="9" stroke-linecap="round"/><ellipse cx="187.2" cy="248" rx="15" ry="7.5" fill="#1c1530"/><path d="M112 160 C 78 162, 62 180, 64 204" fill="none" stroke="#1c1530" stroke-width="9" stroke-linecap="round"/><circle cx="64" cy="208" r="10.5" fill="#1c1530"/><g class="arm arm-rest" opacity="0"><path d="M208 160 C 242 162, 258 180, 256 204" fill="none" stroke="#1c1530" stroke-width="9" stroke-linecap="round"/><circle cx="256" cy="208" r="10.5" fill="#1c1530"/></g><g class="arm arm-point" opacity="1"><path d="M206 152 C 236 146, 250 130, 254 108" fill="none" stroke="#1c1530" stroke-width="9" stroke-linecap="round"/><circle cx="255" cy="102" r="10.5" fill="#1c1530"/></g><g class="arm arm-wave" opacity="0"><path d="M206 150 C 236 140, 254 120, 258 98" fill="none" stroke="#1c1530" stroke-width="9" stroke-linecap="round"/><circle cx="259" cy="92" r="10.5" fill="#1c1530"/></g><g class="arm arm-think" opacity="0"><path d="M204 162 C 252 160, 262 116, 238 88" fill="none" stroke="#1c1530" stroke-width="9" stroke-linecap="round"/><circle cx="238" cy="86" r="10.5" fill="#1c1530"/></g>
+<rect x="92" y="74" width="136" height="136" rx="44" fill="url(#m-g)"/>
+<path d="M104 118 C 104 96, 116 84, 138 82" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".45"/>
+<g id="e-open"><rect x="130" y="109" width="22" height="50" rx="11" fill="#fff"/><rect x="168" y="109" width="22" height="50" rx="11" fill="#fff"/></g>
+<g id="e-up" opacity="0"><rect x="124" y="100" width="22" height="44" rx="11" fill="#fff"/><rect x="162" y="100" width="22" height="44" rx="11" fill="#fff"/></g>
+<g id="e-wink" opacity="0"><rect x="130" y="109" width="22" height="50" rx="11" fill="#fff"/><path d="M168 136 Q179 120 190 136" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+<path id="mo-smile" d="M147 172 Q160 184 173 172" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<g id="mo-talk" opacity="0"><ellipse cx="160" cy="178" rx="9" ry="10" fill="#1c1530"/><ellipse cx="160" cy="183" rx="5" ry="3.5" fill="#ff6fa8"/></g>
+<g id="mo-grin" opacity="0"><path d="M143 168 Q160 194 177 168 Z" fill="#1c1530" stroke="#1c1530" stroke-width="3" stroke-linejoin="round"/><path d="M152 180 Q160 175 168 180 Q160 187 152 180 Z" fill="#ff6fa8"/></g>
+</g>
+</svg></div></div>
+  <div id="bubble" class="clip" data-start="18.170" data-duration="4.430" data-track-index="30"><div id="bubble-in"><small>Comment</small><b>AUDIT</b></div></div>
+  <div id="brand" class="clip" data-start="18.520" data-duration="4.080" data-track-index="31"><span id="brand-in" style="display:flex;align-items:center;gap:14px"><svg viewBox="0 0 32 32" width="52" height="52"><defs><linearGradient id="lg" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF2E7E"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs><rect x="2.5" y="2.5" width="27" height="27" rx="8" fill="url(#lg)"/><rect x="10" y="9" width="4.2" height="14" rx="2.1" fill="#fff"/><rect x="17.8" y="9" width="4.2" height="14" rx="2.1" fill="#fff"/></svg>Stopframe Lab</span></div>
+  <audio id="voz" class="clip" data-start="0.2" data-duration="19.95" data-track-index="36" data-volume="1" src="assets/voz.wav"></audio>
+  <audio id="musica" class="clip" data-start="0" data-duration="22.6" data-track-index="37" data-volume="0.14" data-fade-in="0.2" data-fade-out="1.2" src="assets/musica.wav"></audio>
+<audio id="fx0" class="clip" data-start="0.300" data-duration="0.105" data-track-index="40" data-volume="0.4" src="assets/sfx/pop.mp3"></audio>
+<audio id="fx1" class="clip" data-start="1.110" data-duration="0.48" data-track-index="41" data-volume="0.4" src="assets/sfx/blip.mp3"></audio>
+<audio id="fx2" class="clip" data-start="1.830" data-duration="0.6" data-track-index="42" data-volume="0.4" src="assets/sfx/bolha.mp3"></audio>
+<audio id="fx3" class="clip" data-start="2.630" data-duration="0.105" data-track-index="43" data-volume="0.4" src="assets/sfx/pop.mp3"></audio>
+<audio id="fx4" class="clip" data-start="3.160" data-duration="0.52" data-track-index="44" data-volume="0.32" src="assets/sfx/whoosh.mp3"></audio>
+<audio id="fx5" class="clip" data-start="5.480" data-duration="0.315" data-track-index="45" data-volume="0.32" src="assets/sfx/swoosh.mp3"></audio>
+<audio id="fx6" class="clip" data-start="11.640" data-duration="0.52" data-track-index="46" data-volume="0.32" src="assets/sfx/whoosh.mp3"></audio>
+<audio id="fx7" class="clip" data-start="14.440" data-duration="0.315" data-track-index="47" data-volume="0.32" src="assets/sfx/swoosh.mp3"></audio>
+<audio id="fx8" class="clip" data-start="17.640" data-duration="0.52" data-track-index="48" data-volume="0.32" src="assets/sfx/whoosh.mp3"></audio>
+<audio id="fx9" class="clip" data-start="5.620" data-duration="0.48" data-track-index="49" data-volume="0.4" src="assets/sfx/blip.mp3"></audio>
+<audio id="fx10" class="clip" data-start="8.820" data-duration="0.6" data-track-index="50" data-volume="0.4" src="assets/sfx/bolha.mp3"></audio>
+<audio id="fx11" class="clip" data-start="11.780" data-duration="0.105" data-track-index="51" data-volume="0.4" src="assets/sfx/pop.mp3"></audio>
+<audio id="fx12" class="clip" data-start="14.580" data-duration="0.48" data-track-index="52" data-volume="0.4" src="assets/sfx/blip.mp3"></audio>
+<audio id="fx13" class="clip" data-start="18.220" data-duration="0.6" data-track-index="53" data-volume="0.4" src="assets/sfx/bolha.mp3"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const D = 22.6;
+const W = [[[0.2,0.44],[0.44,0.68],[0.68,0.84]],[[0.84,1.08],[1.08,1.64]],[[1.64,1.8],[1.8,2.12],[2.2,2.36]],[[2.36,2.6],[2.6,3.24]],[[3.24,3.4],[3.48,3.64],[3.64,3.88]],[[3.88,3.96],[3.96,4.12],[4.12,4.28]],[[4.28,4.44],[4.44,4.68],[4.84,4.92]],[[4.92,5.56]],[[5.56,6.04]],[[6.04,6.28],[6.28,6.6],[6.6,6.76]],[[6.76,6.92],[6.92,7.24],[7.24,7.4]],[[7.4,7.48],[7.48,7.72],[7.72,8.04]],[[8.04,8.76]],[[8.76,9.4]],[[9.4,9.56],[9.56,10.04],[10.04,10.28]],[[10.28,10.44],[10.44,10.68],[10.68,11]],[[11.08,11.72]],[[11.72,12.36]],[[12.36,12.6],[12.6,12.76],[12.76,13.32]],[[13.32,13.64],[13.64,13.8],[13.8,14.04]],[[14.04,14.52]],[[14.52,14.92]],[[15.08,15.32],[15.32,15.88]],[[15.88,16.2],[16.2,16.76]],[[16.76,17.08],[17.08,17.24],[17.24,17.72]],[[17.72,17.96],[17.96,18.12],[18.12,18.2]],[[18.2,18.44],[18.44,18.6],[18.6,18.76]],[[18.76,19.24]],[[19.24,19.48],[19.64,20.12]]];
+const G = [[0.16,0.8],[0.8,1.6],[1.6,2.32],[2.32,3.2],[3.2,3.84],[3.84,4.24],[4.24,4.88],[4.88,5.52],[5.52,6],[6,6.72],[6.72,7.36],[7.36,8],[8,8.72],[8.72,9.36],[9.36,10.24],[10.24,11.04],[11.04,11.68],[11.68,12.32],[12.32,13.28],[13.28,14],[14,14.48],[14.48,15.04],[15.04,15.84],[15.84,16.72],[16.72,17.68],[17.68,18.16],[18.16,18.72],[18.72,19.2],[19.2,20.47]];
+// captions: group in, active word in the gradient with a small pop, hard kill at the end
+G.forEach(([s, e], i) => {
+  const el = "#cap" + i + " .cap-in";
+  tl.fromTo(el, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, s);
+  W[i].forEach(([a, b], j) => {
+    const w = "#w" + i + "_" + j;
+    tl.set(w, { color: "rgba(255,255,255,0)" }, a);
+    tl.fromTo(w, { scale: 1 }, { scale: 1.08, duration: 0.08, ease: "power2.out" }, a);
+    const off = j + 1 < W[i].length ? W[i][j + 1][0] : e;
+    tl.set(w, { color: "#fff", scale: 1 }, Math.min(off, e - 0.01));
+  });
+  tl.to(el, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.1);
+});
+// chip and hook icons
+tl.set("#chip-in", { scale: 1 }, 0);
+tl.to("#chip-in", { scale: 1.1, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 0.25);
+["actor", "camera", "studio"].forEach((k, i) => {
+  const s = [1.08, 1.8, 2.6][i];
+  tl.fromTo("#hi-" + k + " .hicon-in", { scale: 0, rotation: -25 }, { scale: 1, rotation: [-6, 4, -3][i], duration: 0.38, ease: "back.out(2.4)" }, s);
+  tl.fromTo("#hi-" + k + " .slash", { attr: { "stroke-dasharray": "0 90" } }, { attr: { "stroke-dasharray": "90 90" }, duration: 0.18, ease: "power2.out" }, s + 0.16);
+  tl.to("#hi-" + k + " .hicon-in", { scale: 0, duration: 0.18, ease: "power2.in" }, 3.24 - 0.2);
+});
+// stickers pop in on the number, tilt, pop out before the next
+[["s1",5.56,8.76],["s2",8.76,11.72],["s3",11.72,14.52],["s4",14.52,17.72]].forEach(([id, s, e], i) => {
+  tl.fromTo("#" + id + " .stk-in", { scale: 0.3, rotation: -12, opacity: 0 }, { scale: 1, rotation: [4, -3, 3, -4][i], opacity: 1, duration: 0.4, ease: "back.out(2)" }, s);
+  tl.to("#" + id + " .stk-in", { scale: 0.6, opacity: 0, duration: 0.16, ease: "power2.in" }, e - 0.17);
+});
+// circles draw on the still: face, then the bottle
+tl.fromTo("#r-face .ring-e", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 6.28);
+tl.fromTo("#r-bottle .ring-e", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 6.92);
+tl.fromTo("#pst1-img", { scale: 1 }, { scale: 1.05, duration: 3.200, ease: "none", transformOrigin: "50% 45%" }, 5.56);
+// punch-in on the logo
+tl.fromTo("#pst2-img", { scale: 1 }, { scale: 2.3, duration: 0.55, ease: "power3.inOut", transformOrigin: "72% 70%" }, 9.56 - 0.1);
+// angle labels in the montage
+for (let i = 0; i < 5; i++) tl.fromTo("#al" + i + " .alab-in", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.14, ease: "power2.out" }, 14.52 + i * 0.6399999999999999 + 0.02);
+// end card: the ad shrinks to the top, the mascot walks to the centre and waves
+tl.fromTo("#panel", { scale: 1, x: 0 }, { scale: 0.52, x: 0, duration: 0.55, ease: "power3.inOut", transformOrigin: "50% 0%" }, 17.72);
+tl.fromTo("#mascot", { x: 0, y: 0, scale: 1 }, { x: 320, y: -300, scale: 1.12, duration: 0.6, ease: "power3.inOut", transformOrigin: "50% 100%" }, 17.72 + 0.05);
+tl.fromTo("#bubble-in", { scale: 0.3, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.45, ease: "back.out(2)", transformOrigin: "0% 100%" }, 17.72 + 0.45);
+tl.fromTo("#brand-in", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 17.72 + 0.8);
+// mascot: enters from below, bobs, takes on mood changes, blinks, talks
+const take = (s) => {
+  tl.to("#mascot-in", { scaleY: 0.92, scaleX: 1.05, duration: 0.08, ease: "power2.out", transformOrigin: "50% 100%" }, s);
+  tl.to("#mascot-in", { scaleY: 1.04, scaleX: 0.98, duration: 0.12, ease: "power2.out" }, s + 0.08);
+  tl.to("#mascot-in", { scaleY: 1, scaleX: 1, duration: 0.14, ease: "power2.inOut" }, s + 0.2);
+};
+tl.set("#mascot-in", { y: 0 }, 0);
+take(0.15);
+tl.set("#m-body", { y: 0 }, 0);
+for (let s = 0.6; s < D - 0.8; s += 0.8) tl.to("#m-body", { y: -7, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, s);
+
+[3.24,5.56,17.72].forEach(take);
+const set = (sel, on, s) => tl.set(sel, { opacity: on ? 1 : 0 }, s);
+const ARMS = ["rest", "point", "wave", "think"];
+[[0,"point"],[3.24,"think"],[5.56,"point"],[17.72,"wave"]].forEach(([s, a]) => ARMS.forEach((k) => set(".arm-" + k, k === a, s)));
+const EYES = ["open", "up", "wink"];
+[[0,"open"],[3.24,"up"],[5.56,"open"],[18.02,"wink"]].forEach(([s, e]) => EYES.forEach((k) => set("#e-" + k, k === e, s)));
+tl.set("#e-open", { x: 0, y: 0, scaleY: 1, transformOrigin: "50% 50%" }, 0);
+[1.9,7.4,10.4,13.6,16.2].forEach((b) => tl.to("#e-open", { scaleY: 0.12, duration: 0.06, yoyo: true, repeat: 1, ease: "power1.inOut" }, b));
+tl.to("#e-open", { x: 4, y: -3, duration: 0.2 }, 0.4);
+// wave: the raised arm swings around the shoulder
+for (let s = 17.72 + 0.2, k = 0; s < D - 0.4; s += 0.36, k++) tl.to(".arm-wave", { rotation: k % 2 ? 6 : -16, svgOrigin: "214 150", duration: 0.36, ease: "sine.inOut" }, s);
+const MO = [[0.2,"talk"],[0.332,"smile"],[0.44,"talk"],[0.572,"smile"],[0.68,"talk"],[0.768,"smile"],[0.84,"talk"],[0.972,"smile"],[1.08,"talk"],[1.24,"smile"],[1.64,"talk"],[1.728,"smile"],[1.8,"talk"],[1.96,"smile"],[2.2,"talk"],[2.288,"smile"],[2.36,"talk"],[2.492,"smile"],[2.6,"talk"],[2.76,"smile"],[3.24,"talk"],[3.328,"smile"],[3.48,"talk"],[3.568,"smile"],[3.64,"talk"],[3.772,"smile"],[3.88,"talk"],[3.95,"smile"],[3.96,"talk"],[4.048,"smile"],[4.12,"talk"],[4.208,"smile"],[4.28,"talk"],[4.368,"smile"],[4.44,"talk"],[4.572,"smile"],[4.84,"talk"],[4.91,"smile"],[4.92,"talk"],[5.08,"smile"],[5.56,"talk"],[5.72,"smile"],[6.04,"talk"],[6.172,"smile"],[6.28,"talk"],[6.44,"smile"],[6.6,"talk"],[6.688,"smile"],[6.76,"talk"],[6.848,"smile"],[6.92,"talk"],[7.08,"smile"],[7.24,"talk"],[7.328,"smile"],[7.4,"talk"],[7.47,"smile"],[7.48,"talk"],[7.612,"smile"],[7.72,"talk"],[7.88,"smile"],[8.04,"talk"],[8.2,"smile"],[8.76,"talk"],[8.92,"smile"],[9.4,"talk"],[9.488,"smile"],[9.56,"talk"],[9.72,"smile"],[10.04,"talk"],[10.172,"smile"],[10.28,"talk"],[10.368,"smile"],[10.44,"talk"],[10.572,"smile"],[10.68,"talk"],[10.84,"smile"],[11.08,"talk"],[11.24,"smile"],[11.72,"talk"],[11.88,"smile"],[12.36,"talk"],[12.492,"smile"],[12.6,"talk"],[12.688,"smile"],[12.76,"talk"],[12.92,"smile"],[13.32,"talk"],[13.48,"smile"],[13.64,"talk"],[13.728,"smile"],[13.8,"talk"],[13.932,"smile"],[14.04,"talk"],[14.2,"smile"],[14.52,"talk"],[14.68,"smile"],[15.08,"talk"],[15.212,"smile"],[15.32,"talk"],[15.48,"smile"],[15.88,"talk"],[16.04,"smile"],[16.2,"talk"],[16.36,"smile"],[16.76,"talk"],[16.92,"smile"],[17.08,"talk"],[17.168,"smile"],[17.24,"talk"],[17.4,"smile"],[17.709999999999997,"grin"],[17.72,"talk"],[17.852,"grin"],[17.96,"talk"],[18.048,"grin"],[18.12,"talk"],[18.19,"grin"],[18.2,"talk"],[18.332,"grin"],[18.44,"talk"],[18.528,"grin"],[18.6,"talk"],[18.688,"grin"],[18.76,"talk"],[18.92,"grin"],[19.24,"talk"],[19.372,"grin"],[19.64,"talk"],[19.8,"grin"]];
+let ant = "smile";
+for (const [s, m] of MO) { if (m === ant) continue; set("#mo-" + ant, false, s); set("#mo-" + m, true, s); ant = m; }
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body></html>

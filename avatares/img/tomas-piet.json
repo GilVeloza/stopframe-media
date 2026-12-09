@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-08T17:52:26.812436Z",
+    "display_name": "GPT Image 2.6",
+    "id": "49487e53-61a1-47d4-9202-cb849763961e",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_175226_49487e53-61a1-47d4-9202-cb849763961e_min.webp",
+    "params": {
+      "aspect_ratio": "9:16",
+      "height": 2688,
+      "medias": [
+        {
+          "data": {
+            "id": "93f07d3f-b96b-4c3e-8669-0c8a124fd94a",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/93f07d3f-b96b-4c3e-8669-0c8a124fd94a.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "jpeg",
+      "prompt": "Edit this photo. 1) Remove every app interface element: the dark bottom bar with words, the white circle button, the small square buttons and all overlaid text, so the image is only the photograph; continue the hoodie and the room naturally to fill the whole frame. 2) Replace the small text on the hoodie chest with a small white embroidered PIET wordmark (the São Paulo streetwear brand) on the left chest, clean and correctly spelled P-I-E-T. 3) Keep the man exactly the same person: identical face, eyes, eyebrows, nose, smile, stubble, curly hair, navy cap, navy hoodie, pose, framing, lighting and background. 4) It must look completely real, like an unedited photo he took of himself at home: natural skin texture with pores and tiny imperfections, soft real window light, slight sensor grain, no retouching, no beauty filter.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 1520
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_175226_49487e53-61a1-47d4-9202-cb849763961e.jpeg",
+    "status": "completed"
+  }
+]

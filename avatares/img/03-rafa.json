@@ -1,0 +1,30 @@
+[
+  {
+    "created_at": "2026-12-08T17:43:55.681533Z",
+    "display_name": "Higgsfield Soul 2.0",
+    "id": "2a294966-efdc-4131-88bd-c71fa8d0ebaf",
+    "job_type": "text2image_soul_v2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_174355_2a294966-efdc-4131-88bd-c71fa8d0ebaf_min.webp",
+    "params": {
+      "batch_size": 1,
+      "enhance_prompt": false,
+      "height": 2048,
+      "prompt": "Rafa, 24-year-old Portuguese man of Cape Verdean descent, energetic UGC creator, short twists, oversized pastel green t-shirt and a thin silver chain, colourful bedroom studio with a soft pink LED strip glow in the background. vertical phone selfie video still, front camera at eye level, chest-up framing, looking straight into the lens, mouth closed with a slight natural smile, relaxed shoulders, real skin texture, natural soft window light, shallow depth of field, authentic Instagram creator look, photorealistic, no text, no logos, no watermark",
+      "quality": "1080p",
+      "seed": 506140,
+      "style": {
+        "id": "3db34ab5-3439-4317-9e03-08dc30852e69",
+        "name": "General",
+        "strength": null,
+        "url": "https://cdn.higgsfield.ai/soul-v2-style/f33d85f2-6521-4fa8-8e8f-894cfbdee578.webp"
+      },
+      "style_id": "3db34ab5-3439-4317-9e03-08dc30852e69",
+      "style_strength": null,
+      "use_relax": false,
+      "use_sage_attention": false,
+      "width": 1152
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_174355_2a294966-efdc-4131-88bd-c71fa8d0ebaf.png",
+    "status": "completed"
+  }
+]

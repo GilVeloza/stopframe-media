@@ -1,0 +1,340 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PhoneAd from '../components/PhoneAd.astro';
+import ReportMock from '../components/ReportMock.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PricingCards from '../components/PricingCards.astro';
+import { BRAND } from '../brand.mjs';
+import { videoAds } from '../lib/ads';
+import { icons, homeFaq, faqLd } from '../lib/content';
+
+// Short FAQ on the homepage: the questions people ask before an audit.
+const KEEP_FAQ = ['Do AI video ads actually work on Meta?', 'Will people be able to tell it’s made with AI?', 'Do you need my physical product?', 'How fast will I get the first ads?', 'Who owns the ads?', 'Is there a long contract?'];
+const faq = homeFaq.filter((f) => KEEP_FAQ.includes(f.q));
+
+// Simple, direct homepage (Gil, 26/11/2026): only ads like the ones in the carousel, and reporting.
+// The previous, longer version is in _retirado/index-antes-de-simplificar.astro.
+
+// Hero reel: real AI-made clips (fictional brands), labelled "Made with AI" on screen.
+const reel = videoAds;
+// Starting arc before the script takes over (also the layout without JavaScript): k = slot from the centre.
+const reelArc = reel.map((ad, i) => ({ ad, k: i > reel.length / 2 ? i - reel.length : i }));
+
+const title = `AI Video Ads for Meta, Instagram & YouTube | ${BRAND.name}`;
+const description = 'AI video ads for Meta, Instagram and YouTube. New ads every month and a weekly report on what sells.';
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI video ads for Meta, Instagram and YouTube',
+  serviceType: 'AI video advertising',
+  provider: { '@id': `${BRAND.url}/#org` },
+  areaServed: 'Worldwide',
+  description,
+};
+
+const steps = [
+  { title: 'Free audit', text: 'Send us your product. We look at your ads, your store and what your customers say, and pick the angles worth testing.' },
+  { title: 'New ads every month', text: 'AI video ads like these, made for your product and cut for every placement. You approve them before they go live.' },
+  { title: 'A weekly report', text: 'What sold, what to fix and what we make next. Then the next batch: more of what works.' },
+];
+---
+
+<Layout title={title} description={description} jsonLd={[serviceLd, faqLd(faq)]}>
+  <!-- HERO -->
+  <section class="hero s-dark">
+    <div class="reel" role="group" aria-label="AI-made video ads for fictional brands" data-reel>
+      {reelArc.map(({ ad, k }) => <PhoneAd ad={ad} width={176} uid={`r-${ad.id}`} class="r" lazy near={Math.abs(k) <= 5} style={`--k:${k};--k2:${k * k}`} />)}
+    </div>
+
+    <div class="container hero-copy">
+      <p class="eyebrow eyebrow--muted">AI video ads · Meta, Instagram &amp; YouTube</p>
+      <h1>Video that <em>stops</em> the scroll.</h1>
+      <p class="lead">Ads like these, made for your product. New AI video ads every month and a weekly report on what sells.</p>
+      <div class="btn-row btn-row--center">
+        <a class="btn" href="/contact/">Get a free ad audit <Fragment set:html={icons.arrow} /></a>
+        <a class="btn btn--ghost" href="#services">How it works</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ADS: HOW IT WORKS -->
+  <section class="section s-light" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Ads</span>
+        <h2 id="services-title">Three steps. <em>Every month.</em></h2>
+      </div>
+      <ol class="steps3">
+        {
+          steps.map((s, i) => (
+            <li class="card step3">
+              <span class="step-n">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p class="muted">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- REPORTING -->
+  <section class="section s-dark reporting" aria-labelledby="reporting-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow eyebrow--pill">Reporting</span>
+        <h2 id="reporting-title">Know which ad is <em>paying for itself.</em></h2>
+        <p class="lead">
+          A short weekly report that ends in decisions, not just charts: what to scale, what to fix and what we’re
+          making next.
+        </p>
+      </div>
+      <ReportMock />
+      <ul class="report-points">
+        <li>Hook rate, hold rate, CTR, CPA and ROAS for every ad</li>
+        <li>Platform numbers next to your store’s numbers</li>
+        <li>A clear call on each ad and next week’s plan</li>
+      </ul>
+      <div class="btn-row btn-row--center">
+        <a class="btn btn--ghost" href="/reporting/">How we report <Fragment set:html={icons.arrow} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section s-light section--line" id="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Pricing</span>
+        <h2 id="pricing-title">Simple plans. <em>No lock-in.</em></h2>
+        <p class="lead">Pick how many ads you want a month. Upgrade, downgrade or cancel any month.</p>
+      </div>
+      <PricingCards />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section s-light section--line" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">Questions, <em>answered.</em></h2>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<script>
+  // Hero carousel: the phones roll past like a wheel. Each phone's tilt and drop follow its distance
+  // from the centre; only the phones on screen play their video. Hover stops the wheel; reduced motion keeps
+  // the arc still. The videos on screen always play, in a loop.
+  const reel = document.querySelector<HTMLElement>('[data-reel]');
+  if (reel) {
+    const items = Array.from(reel.querySelectorAll<HTMLElement>('.r'));
+    const vids = items.map((el) => el.querySelector('video'));
+    const pending = items.map(() => false);
+    const N = items.length;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = reel.clientWidth;
+    let S = items[0].offsetWidth + 16;
+    let offset = 0;
+    let speed = 0;
+    let target = 1;
+    let inView = true;
+    let last = 0;
+    let raf = 0;
+
+    // Videos on screen always play, in a loop (Gil, 30/11/2026). If the browser refuses a play() (still
+    // loading, power saving), it is tried again a moment later instead of leaving the poster up.
+    const setPlay = (i: number, on: boolean) => {
+      const v = vids[i];
+      if (!v) return;
+      if (!on) {
+        if (!v.paused) v.pause();
+        return;
+      }
+      if (!v.paused || pending[i]) return;
+      pending[i] = true;
+      const p = v.play();
+      if (!p) {
+        pending[i] = false;
+        return;
+      }
+      p.then(() => (pending[i] = false)).catch(() => setTimeout(() => (pending[i] = false), 800));
+    };
+
+    const place = () => {
+      const L = N * S;
+      const half = W / 2;
+      for (let i = 0; i < N; i++) {
+        let x = (((i * S - offset) % L) + L) % L;
+        if (x >= L / 2) x -= L;
+        const d = x / half;
+        const c = Math.max(-1.7, Math.min(1.7, d));
+        const y = Math.min(c * c * 30, 80);
+        items[i].style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(c * 8).toFixed(2)}deg)`;
+        const vis = Math.abs(x) < half + S;
+        items[i].style.visibility = vis ? '' : 'hidden';
+        setPlay(i, vis && inView);
+      }
+    };
+
+    const pxPerSec = () => (W < 640 ? 26 : 34);
+    const tick = (t: number) => {
+      const dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
+      last = t;
+      speed += (target - speed) * Math.min(dt * 4, 1);
+      offset += speed * pxPerSec() * dt;
+      place();
+      raf = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (reduce || raf || !inView || document.hidden) return;
+      last = 0;
+      raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    place();
+    start();
+    // Keeps checking playback when the wheel is not turning (reduced motion, hover, before the first frame).
+    setInterval(() => {
+      if (!raf && !document.hidden) place();
+    }, 1000);
+    reel.addEventListener('mouseenter', () => (target = 0));
+    reel.addEventListener('mouseleave', () => (target = 1));
+    window.addEventListener('resize', () => {
+      W = reel.clientWidth;
+      S = items[0].offsetWidth + 16;
+      place();
+    });
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) start();
+      else stop();
+      place();
+    }).observe(reel);
+  }
+</script>
+
+<style>
+  /* ---------- Ads: three steps ---------- */
+  .steps3 {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .step3 {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 28px;
+  }
+  .step3 .step-n {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--grad);
+    color: #fff;
+    font-weight: 800;
+  }
+  .step3 h3 {
+    font-size: 22px;
+  }
+  @media (max-width: 860px) {
+    .steps3 {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 36px 0 clamp(64px, 8vw, 104px);
+    overflow: hidden;
+  }
+  /* Hero carousel: phones travel along an arc like a wheel (script below). */
+  .reel {
+    --rw: 176px;
+    position: relative;
+    height: calc(var(--rw) * 1.84 + 64px);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  }
+  .reel :global(.r) {
+    --w: var(--rw) !important;
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    margin-left: calc(var(--rw) / -2);
+    transform: translateX(calc(var(--k) * (var(--rw) + 16px))) translateY(calc(var(--k2) * 5px)) rotate(calc(var(--k) * 3deg));
+    will-change: transform;
+  }
+
+  .hero-copy {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+  .hero-copy h1 {
+    max-width: 15ch;
+  }
+  .hero-copy h1 em {
+    display: inline;
+  }
+  .hero-copy .lead {
+    margin-inline: auto;
+  }
+
+  /* ---------- Reporting ---------- */
+  .reporting {
+    border-top: 1px solid var(--line);
+  }
+  .reporting :global(.report) {
+    border-color: var(--line-2);
+    box-shadow:
+      -40px 40px 120px -60px rgba(255, 46, 126, 0.45),
+      40px 40px 120px -60px rgba(255, 122, 26, 0.5);
+  }
+  .report-points {
+    list-style: none;
+    margin: 32px 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+  }
+  .report-points li {
+    padding: 16px 18px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .report-points li::before {
+    content: '✓';
+    color: var(--pink);
+    margin-right: 10px;
+    font-weight: 800;
+  }
+
+  @media (max-width: 640px) {
+    .reel {
+      --rw: 132px;
+    }
+  }
+</style>

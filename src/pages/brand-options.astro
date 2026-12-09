@@ -1,0 +1,148 @@
+---
+// Internal page: compare the three name + logo options. Not indexed, not in the sitemap.
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import { BRANDS, ACTIVE } from '../brand.mjs';
+
+const list = Object.values(BRANDS);
+---
+
+<Layout title="Brand options" description="Internal: name and logo options." noindex>
+  <section class="page-hero s-dark">
+    <div class="container">
+      <span class="eyebrow">Internal · not indexed</span>
+      <h1>Three names, <em>three marks.</em></h1>
+      <p class="lead">
+        Domains checked on 11 Nov 2026 (DNS + whois): the ones listed had no registration. Re-check before buying.
+        To switch the site, change <code>ACTIVE</code> in <code>src/brand.mjs</code>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container options">
+      {
+        list.map((b, i) => (
+          <article class="opt" style={`--accent:${b.accent}`}>
+            <header>
+              <span class="opt-n">Option {i + 1}</span>
+              {b.key === ACTIVE && <span class="live">Live on site</span>}
+            </header>
+            <div class="stage dark">
+              <Logo brand={b.key} size={46} id={`o-d-${b.key}`} />
+            </div>
+            <div class="stage light">
+              <Logo brand={b.key} size={46} id={`o-l-${b.key}`} />
+            </div>
+            <div class="sizes">
+              <div class="app" style={`background:${b.key === 'frameproof' ? '#0a0a0c' : '#0a0a0c'}`}>
+                <Logo brand={b.key} size={44} showWordmark={false} id={`o-a-${b.key}`} />
+              </div>
+              <Logo brand={b.key} size={28} showWordmark={false} id={`o-s-${b.key}`} />
+              <Logo brand={b.key} size={16} showWordmark={false} id={`o-x-${b.key}`} />
+              <span class="swatch" style={`background:${b.accent}`} title={b.accent}></span>
+              <code>{b.accent}</code>
+            </div>
+            <h2>{b.name}</h2>
+            <p class="tagline">“{b.tagline}”</p>
+            <p class="muted">{b.rationale}</p>
+            <div class="domains">
+              {b.domainsFree.map((d) => <span class="tag">{d}</span>)}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    color: var(--text);
+  }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 20px;
+  }
+  .opt {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+  .opt header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .opt-n {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--faint);
+  }
+  .live {
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--accent);
+    color: #0a0a0c;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .stage {
+    display: grid;
+    place-items: center;
+    height: 140px;
+    border-radius: 14px;
+  }
+  .stage.dark {
+    background: #0a0a0c;
+    border: 1px solid var(--line);
+  }
+  .stage.light {
+    background: #f4f3ee;
+  }
+  .stage.light :global(.logo) {
+    color: #0a0a0c;
+  }
+  .sizes {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .app {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    border: 1px solid var(--line-2);
+  }
+  .swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    margin-left: auto;
+  }
+  .opt h2 {
+    font-size: 30px;
+    margin-top: 4px;
+  }
+  .tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--accent);
+  }
+  .domains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

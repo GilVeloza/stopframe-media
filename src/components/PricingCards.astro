@@ -1,0 +1,169 @@
+---
+import { plans } from '../lib/content';
+---
+
+<div class="plans">
+  {
+    plans.map((p) => (
+      <article class:list={['plan', { featured: p.featured }]}>
+        {p.featured && <span class="plan-flag">Most popular</span>}
+        <h3>{p.name}</h3>
+        <p class="plan-pitch">{p.pitch}</p>
+        <p class="plan-price">
+          <span>{p.price}</span>
+          <small>{p.period}</small>
+        </p>
+        <ul class="check-list">
+          {p.features.map((f) => (
+            <li>{f}</li>
+          ))}
+        </ul>
+        <a class:list={['btn', { 'btn--ghost': !p.featured }]} href={`/contact/?plan=${p.name.toLowerCase()}`}>
+          {p.cta}
+        </a>
+      </article>
+    ))
+  }
+</div>
+<p class="plans-note">
+  Ad spend is paid directly to Meta or Google and isn’t included. Month to month, cancel with 30 days’ notice. You own every ad.
+</p>
+
+<style>
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .plan {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: 18px;
+    padding: 30px;
+    border-radius: var(--radius);
+    border: var(--card-border);
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+  }
+  .plan.featured {
+    background: var(--ink);
+    color: var(--cream);
+    --muted: #a9a6a0;
+    --faint: #8a8781;
+    --text: var(--cream);
+    border-color: var(--ink);
+    box-shadow: 6px 6px 0 var(--pink);
+  }
+  .plan.featured .btn {
+    border-color: var(--pink);
+    box-shadow: none;
+  }
+  .plan-flag {
+    position: absolute;
+    top: -14px;
+    left: 28px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 2px solid var(--ink);
+    background: var(--pink);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .plan h3 {
+    font-size: 26px;
+  }
+  .plan-pitch {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: -8px;
+  }
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .plan-price span {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .plan-price small {
+    color: var(--faint);
+    font-size: 15px;
+  }
+  .plan .check-list {
+    font-size: 15px;
+    align-content: start;
+  }
+  .plan .btn {
+    width: 100%;
+  }
+  .addon {
+    position: relative;
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) 1.6fr auto;
+    gap: 24px 36px;
+    align-items: center;
+    padding: 34px 30px 30px;
+    border-radius: var(--radius);
+    border: var(--card-border);
+    background: var(--card-bg);
+    box-shadow: 6px 6px 0 var(--orange);
+  }
+  .addon::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 8px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--grad);
+  }
+  .addon-head {
+    display: grid;
+    gap: 10px;
+  }
+  .addon h3 {
+    font-size: 26px;
+  }
+  .addon .plan-pitch {
+    margin-top: 0;
+  }
+  .addon-flag {
+    position: static;
+    justify-self: start;
+    background: var(--ink);
+    color: #fff;
+  }
+  .addon-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 24px;
+    font-size: 15px;
+  }
+  @media (max-width: 980px) {
+    .addon {
+      grid-template-columns: 1fr;
+    }
+    .addon .btn {
+      width: 100%;
+    }
+  }
+  @media (max-width: 560px) {
+    .addon-list {
+      grid-template-columns: 1fr;
+    }
+  }
+  .plans-note {
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--faint);
+    text-align: center;
+  }
+</style>

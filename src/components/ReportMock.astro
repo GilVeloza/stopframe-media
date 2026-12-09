@@ -1,0 +1,338 @@
+---
+// Illustrative weekly report. All figures are sample data, labelled as such on screen.
+const kpis = [
+  { label: 'Spend', value: '$12,480', delta: '+18%', dir: 'flat' },
+  { label: 'ROAS', value: '3.4×', delta: '+0.4×', dir: 'up' },
+  { label: 'Cost per purchase', value: '$21.82', delta: '−$3.10', dir: 'up' },
+  { label: 'Hook rate', value: '31.2%', delta: '+4.1 pts', dir: 'up' },
+  { label: 'Hold rate', value: '44.0%', delta: '+1.8 pts', dir: 'up' },
+  { label: 'Link CTR', value: '1.9%', delta: '−0.1 pts', dir: 'down' },
+];
+const weeks = [
+  { w: 'W1', roas: 2.1 },
+  { w: 'W2', roas: 2.6 },
+  { w: 'W3', roas: 3.0 },
+  { w: 'W4', roas: 3.4 },
+];
+const max = 4;
+const rows = [
+  { name: 'Hook A · “I stopped buying five serums”', hook: '38%', hold: '47%', ctr: '2.4%', cpa: '$16.20', roas: '4.1×', status: 'Scale' },
+  { name: 'Demo · Texture close-up', hook: '33%', hold: '52%', ctr: '2.0%', cpa: '$19.40', roas: '3.6×', status: 'Scale' },
+  { name: 'Hook B · “Dermatologist breaks it down”', hook: '29%', hold: '41%', ctr: '1.7%', cpa: '$24.90', roas: '2.8×', status: 'Iterate' },
+  { name: 'Static · Shelf comparison', hook: '—', hold: '—', ctr: '0.9%', cpa: '$41.00', roas: '1.5×', status: 'Pause' },
+];
+---
+
+<div class="report" role="figure" aria-label="Sample weekly ad performance report with illustrative data">
+  <div class="report-top">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="report-title">Weekly creative report · Lumen Skin · Week 4</span>
+    <span class="sample">Sample data</span>
+  </div>
+
+  <div class="kpis">
+    {
+      kpis.map((k) => (
+        <div class="kpi">
+          <span class="kpi-label">{k.label}</span>
+          <span class="kpi-value">{k.value}</span>
+          <span class={`kpi-delta ${k.dir}`}>{k.delta} vs last week</span>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="mid">
+    <div class="chart">
+      <div class="chart-head">
+        <span>ROAS by week</span>
+        <span class="muted">Meta-reported, 7-day click</span>
+      </div>
+      <div class="bars">
+        {
+          weeks.map((w, i) => (
+            <div class="bar-col">
+              <span class="bar-val">{w.roas.toFixed(1)}×</span>
+              <span class:list={['bar', { last: i === weeks.length - 1 }]} style={`--h:${(w.roas / max) * 100}%`} />
+              <span class="bar-label">{w.w}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="next">
+      <span class="next-title">Next week’s plan</span>
+      <ol>
+        <li>Raise budget on Hook A by 20% while CPA stays under $20.</li>
+        <li>Brief 4 new hooks on the “one bottle” angle.</li>
+        <li>Pause the static set; test a carousel version instead.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="table-wrap" tabindex="0" aria-label="Results by creative">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Creative</th>
+          <th scope="col">Hook</th>
+          <th scope="col">Hold</th>
+          <th scope="col">CTR</th>
+          <th scope="col">CPA</th>
+          <th scope="col">ROAS</th>
+          <th scope="col">Call</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr>
+              <th scope="row">{r.name}</th>
+              <td>{r.hook}</td>
+              <td>{r.hold}</td>
+              <td>{r.ctr}</td>
+              <td>{r.cpa}</td>
+              <td>{r.roas}</td>
+              <td>
+                <span class={`pill ${r.status.toLowerCase()}`}>{r.status}</span>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .report {
+    /* always a dark app window, whatever section it sits in */
+    --text: #f3eee4;
+    --muted: #a9a6a0;
+    --faint: #8a8781;
+    --line: rgba(255, 255, 255, 0.1);
+    --line-2: rgba(255, 255, 255, 0.2);
+    --good: #7ee787;
+    --warn: #ffcf5c;
+    --bad: #ff8a7a;
+    --accent: var(--pink);
+    color: var(--text);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, #19191e, #101013);
+    box-shadow: 6px 6px 0 var(--ink);
+    overflow: hidden;
+    font-size: 14px;
+  }
+  .report-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .report-title {
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sample {
+    margin-left: auto;
+    flex: none;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--warn);
+    border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--line);
+  }
+  .kpi {
+    display: grid;
+    gap: 4px;
+    padding: 18px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: -1px;
+  }
+  .kpi-label {
+    color: var(--faint);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .kpi-value {
+    font-size: 26px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-delta {
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .kpi-delta.up {
+    color: var(--good);
+  }
+  .kpi-delta.down {
+    color: var(--bad);
+  }
+  .mid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .chart,
+  .next {
+    padding: 18px;
+  }
+  .chart {
+    border-right: 1px solid var(--line);
+  }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .chart-head .muted {
+    font-weight: 400;
+    color: var(--faint);
+    font-size: 12px;
+  }
+  .bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    align-items: end;
+    height: 150px;
+    margin-top: 14px;
+  }
+  .bar-col {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    height: 100%;
+    gap: 6px;
+  }
+  .bar-val {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .bar {
+    align-self: end;
+    width: 100%;
+    max-width: 44px;
+    height: var(--h);
+    border-radius: 6px 6px 2px 2px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .bar.last {
+    background: var(--accent);
+  }
+  .bar-label {
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .next-title {
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .next ol {
+    margin: 12px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+    display: grid;
+    gap: 8px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+  }
+  th,
+  td {
+    padding: 12px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  thead th {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--faint);
+  }
+  tbody th {
+    font-weight: 500;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  td {
+    color: var(--muted);
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .pill.scale {
+    color: var(--good);
+    background: color-mix(in srgb, var(--good) 14%, transparent);
+  }
+  .pill.iterate {
+    color: var(--warn);
+    background: color-mix(in srgb, var(--warn) 14%, transparent);
+  }
+  .pill.pause {
+    color: var(--bad);
+    background: color-mix(in srgb, var(--bad) 14%, transparent);
+  }
+  @media (max-width: 520px) {
+    .kpis {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .kpi-value {
+      font-size: 22px;
+    }
+  }
+  @media (max-width: 720px) {
+    .mid {
+      grid-template-columns: 1fr;
+    }
+    .chart {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .report-title {
+      font-size: 13px;
+    }
+  }
+</style>

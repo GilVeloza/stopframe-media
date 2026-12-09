@@ -1,0 +1,98 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/global.css';
+import { BRAND } from '../brand.mjs';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import MascotDock from '../components/MascotDock.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: object[];
+  noindex?: boolean;
+  ogImage?: string;
+}
+
+const { title, description, jsonLd = [], noindex = false, ogImage = '/og.png' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogUrl = new URL(ogImage, Astro.site).href;
+
+const baseLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${BRAND.url}/#org`,
+    name: BRAND.name,
+    url: `${BRAND.url}/`,
+    logo: `${BRAND.url}/apple-touch-icon.png`,
+    email: BRAND.email,
+    slogan: BRAND.tagline,
+    description:
+      'AI video ads for Meta, Instagram and YouTube. New ads every month and a weekly report on what sells.',
+    knowsAbout: [
+      'Meta ads',
+      'Instagram Reels ads',
+      'Facebook ads',
+      'AI video production',
+      'UGC-style video ads',
+      'Creative testing',
+      'Shopify marketing',
+      'Ad performance reporting',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${BRAND.url}/#website`,
+    name: BRAND.name,
+    url: `${BRAND.url}/`,
+    publisher: { '@id': `${BRAND.url}/#org` },
+    inLanguage: 'en',
+  },
+];
+const ld = [...baseLd, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="en" style={`--pink:${BRAND.accent}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#0e0e10" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BRAND.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body class="s-light">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <MascotDock />
+  </body>
+</html>

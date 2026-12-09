@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.hyperframes/
+reels/.venv-tts/
+reels/vozes/piper/
+*-raw.mp4
+*.log
+
+# renders: only the finished examples go to Git
+reels/*/out/*
+reels/*/*/out/*
+!reels/tomas-hook/reel-plano/out/stopframe-tomas-br-luz.mp4
+!reels/tomas-hook/reel-plano/out/stopframe-tomas-br-luz-movil.mp4
+!reels/tomas-hook/reel-plano/out/stopframe-tomas-br.mp4
+!reels/tomas-hook/animacoes/out/tomas-4-estilos.mp4
+!reels/penrose-b/out/stopframe-analise-penrose-voz.mp4
+reels/tomas-hook/teste-junto/
+reels/tomas-hook/teste-junto-v2/
+reels/tomas-hook/versao-ptpt/*.mp4
+reels/*/trabalho/snap*/
+reels/*/trabalho/chk/

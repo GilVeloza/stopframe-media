@@ -1,0 +1,380 @@
+[
+  {
+    "id": "w0",
+    "text": "Este",
+    "start": 0,
+    "end": 0.24
+  },
+  {
+    "id": "w1",
+    "text": "anúncio",
+    "start": 0.24,
+    "end": 0.64
+  },
+  {
+    "id": "w2",
+    "text": "não",
+    "start": 0.64,
+    "end": 0.8
+  },
+  {
+    "id": "w3",
+    "text": "tem",
+    "start": 0.8,
+    "end": 1.04
+  },
+  {
+    "id": "w4",
+    "text": "atores,",
+    "start": 1.04,
+    "end": 1.84
+  },
+  {
+    "id": "w5",
+    "text": "nem",
+    "start": 1.84,
+    "end": 2.08
+  },
+  {
+    "id": "w6",
+    "text": "câmara,",
+    "start": 2.08,
+    "end": 2.72
+  },
+  {
+    "id": "w7",
+    "text": "nem",
+    "start": 2.72,
+    "end": 3.04
+  },
+  {
+    "id": "w8",
+    "text": "estúdio.",
+    "start": 3.04,
+    "end": 3.52
+  },
+  {
+    "id": "w9",
+    "text": "Então,",
+    "start": 3.68,
+    "end": 4.16
+  },
+  {
+    "id": "w10",
+    "text": "o",
+    "start": 4.16,
+    "end": 4.4
+  },
+  {
+    "id": "w11",
+    "text": "que",
+    "start": 4.48,
+    "end": 4.56
+  },
+  {
+    "id": "w12",
+    "text": "faz",
+    "start": 4.64,
+    "end": 4.72
+  },
+  {
+    "id": "w13",
+    "text": "um",
+    "start": 4.88,
+    "end": 4.96
+  },
+  {
+    "id": "w14",
+    "text": "anúncio",
+    "start": 4.96,
+    "end": 5.36
+  },
+  {
+    "id": "w15",
+    "text": "desde",
+    "start": 5.36,
+    "end": 5.52
+  },
+  {
+    "id": "w16",
+    "text": "disparar",
+    "start": 5.76,
+    "end": 6.24
+  },
+  {
+    "id": "w17",
+    "text": "o",
+    "start": 6.24,
+    "end": 6.32
+  },
+  {
+    "id": "w18",
+    "text": "scroll.",
+    "start": 6.32,
+    "end": 6.88
+  },
+  {
+    "id": "w19",
+    "text": "1.",
+    "start": 6.88,
+    "end": 7.12
+  },
+  {
+    "id": "w20",
+    "text": "Uma",
+    "start": 7.2,
+    "end": 7.44
+  },
+  {
+    "id": "w21",
+    "text": "cara",
+    "start": 7.52,
+    "end": 7.84
+  },
+  {
+    "id": "w22",
+    "text": "e",
+    "start": 7.84,
+    "end": 8
+  },
+  {
+    "id": "w23",
+    "text": "o",
+    "start": 8,
+    "end": 8.16
+  },
+  {
+    "id": "w24",
+    "text": "produto",
+    "start": 8.16,
+    "end": 8.56
+  },
+  {
+    "id": "w25",
+    "text": "logo",
+    "start": 8.56,
+    "end": 8.8
+  },
+  {
+    "id": "w26",
+    "text": "no",
+    "start": 8.8,
+    "end": 9.04
+  },
+  {
+    "id": "w27",
+    "text": "primeiro",
+    "start": 9.04,
+    "end": 9.28
+  },
+  {
+    "id": "w28",
+    "text": "segundo.",
+    "start": 9.44,
+    "end": 9.84
+  },
+  {
+    "id": "w29",
+    "text": "2.",
+    "start": 10.16,
+    "end": 10.56
+  },
+  {
+    "id": "w30",
+    "text": "O",
+    "start": 10.72,
+    "end": 10.96
+  },
+  {
+    "id": "w31",
+    "text": "logótipo",
+    "start": 10.96,
+    "end": 11.68
+  },
+  {
+    "id": "w32",
+    "text": "aparece",
+    "start": 11.68,
+    "end": 12.08
+  },
+  {
+    "id": "w33",
+    "text": "antes",
+    "start": 12.24,
+    "end": 12.48
+  },
+  {
+    "id": "w34",
+    "text": "do",
+    "start": 12.48,
+    "end": 12.64
+  },
+  {
+    "id": "w35",
+    "text": "terceiro",
+    "start": 12.64,
+    "end": 13.2
+  },
+  {
+    "id": "w36",
+    "text": "segundo.",
+    "start": 13.2,
+    "end": 13.68
+  },
+  {
+    "id": "w37",
+    "text": "3.",
+    "start": 13.92,
+    "end": 14.4
+  },
+  {
+    "id": "w38",
+    "text": "Mostra",
+    "start": 14.56,
+    "end": 15.12
+  },
+  {
+    "id": "w39",
+    "text": "a",
+    "start": 15.12,
+    "end": 15.2
+  },
+  {
+    "id": "w40",
+    "text": "prova,",
+    "start": 15.2,
+    "end": 15.76
+  },
+  {
+    "id": "w41",
+    "text": "em",
+    "start": 15.76,
+    "end": 15.92
+  },
+  {
+    "id": "w42",
+    "text": "vez",
+    "start": 15.92,
+    "end": 16
+  },
+  {
+    "id": "w43",
+    "text": "de",
+    "start": 16.16,
+    "end": 16.24
+  },
+  {
+    "id": "w44",
+    "text": "a",
+    "start": 16.4,
+    "end": 16.48
+  },
+  {
+    "id": "w45",
+    "text": "dizer.",
+    "start": 16.56,
+    "end": 16.88
+  },
+  {
+    "id": "w46",
+    "text": "4.",
+    "start": 17.12,
+    "end": 17.52
+  },
+  {
+    "id": "w47",
+    "text": "Uma",
+    "start": 17.76,
+    "end": 18.08
+  },
+  {
+    "id": "w48",
+    "text": "ideia.",
+    "start": 18.08,
+    "end": 18.72
+  },
+  {
+    "id": "w49",
+    "text": "5",
+    "start": 18.72,
+    "end": 18.96
+  },
+  {
+    "id": "w50",
+    "text": "ângulos.",
+    "start": 19.12,
+    "end": 19.84
+  },
+  {
+    "id": "w51",
+    "text": "Testa",
+    "start": 19.84,
+    "end": 20.24
+  },
+  {
+    "id": "w52",
+    "text": "aos",
+    "start": 20.32,
+    "end": 20.48
+  },
+  {
+    "id": "w53",
+    "text": "todos.",
+    "start": 20.64,
+    "end": 21.2
+  },
+  {
+    "id": "w54",
+    "text": "Queres",
+    "start": 21.2,
+    "end": 21.68
+  },
+  {
+    "id": "w55",
+    "text": "que",
+    "start": 21.68,
+    "end": 21.84
+  },
+  {
+    "id": "w56",
+    "text": "analisemos",
+    "start": 21.84,
+    "end": 22.32
+  },
+  {
+    "id": "w57",
+    "text": "o",
+    "start": 22.48,
+    "end": 22.64
+  },
+  {
+    "id": "w58",
+    "text": "teu",
+    "start": 22.64,
+    "end": 22.88
+  },
+  {
+    "id": "w59",
+    "text": "anúncio.",
+    "start": 22.88,
+    "end": 23.68
+  },
+  {
+    "id": "w60",
+    "text": "Comenta",
+    "start": 23.68,
+    "end": 24
+  },
+  {
+    "id": "w61",
+    "text": "a",
+    "start": 24.16,
+    "end": 24.24
+  },
+  {
+    "id": "w62",
+    "text": "análise.",
+    "start": 24.24,
+    "end": 24.88
+  }
+]

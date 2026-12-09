@@ -1,0 +1,12 @@
+#!/bin/sh
+# O CLI do HyperFrames (versão fixada em reels/package.json) com o FFmpeg/FFprobe estáticos de reels/node_modules e sem telemetria.
+#   Instalar uma vez:  cd reels && npm install
+#   Usar a partir da pasta de um reel:  sh ../../hf render --crf 12 -o out/x.mp4   (ou o caminho que for até reels/hf)
+D="$(cd "$(dirname "$0")" && pwd)"
+FF="$D/node_modules/ffmpeg-static/ffmpeg"; [ -f "$FF" ] || FF="$FF.exe"
+export HYPERFRAMES_FFMPEG_PATH="$FF"
+for p in "$D"/node_modules/@ffprobe-installer/*/ffprobe "$D"/node_modules/@ffprobe-installer/*/ffprobe.exe; do
+  [ -f "$p" ] && export HYPERFRAMES_FFPROBE_PATH="$p" && break
+done
+export HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 HYPERFRAMES_SKIP_SKILLS=1
+exec "$D/node_modules/.bin/hyperframes" "$@"

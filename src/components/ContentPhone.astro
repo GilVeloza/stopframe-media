@@ -1,0 +1,996 @@
+---
+// Animated mock-ups of organic (non-paid) formats for a fictional brand, Lumen Skin.
+// Pure CSS, 9 s loop, same rhythm as PhoneAd. No real people, no real accounts.
+import { productSvg } from '../lib/products';
+
+export type ContentKind = 'avatar' | 'explainer' | 'series' | 'poll' | 'story' | 'trend';
+
+interface Props {
+  kind: ContentKind;
+  width?: number;
+  offset?: number;
+  uid?: string;
+  class?: string;
+}
+
+const { kind, width = 230, offset = 0, uid = kind, class: className = '' } = Astro.props;
+
+const labels: Record<ContentKind, string> = {
+  avatar:
+    'Concept organic post: an AI avatar presenter talks to camera. Captions: “I tried it for 30 days.” “Here’s what changed.” “Day 30, no filter.” Labelled as AI-generated.',
+  explainer:
+    'Concept organic post: explainer video. “Serum or moisturiser first?” Step 1 cleanse, step 2 serum, step 3 moisturiser. Save this.',
+  series:
+    'Concept organic post: mini-series. “The Skin Diary, episode 4: the wedding week.” Subtitles: “Six days to the wedding.” “Day 6. It worked.” Next episode Thursday.',
+  poll: 'Concept organic post: interactive poll “Morning or night routine?” Morning 64%, night 36%. Then a video reply to a comment: “Does it work on oily skin?”',
+  story:
+    'Concept organic post: product story. “Why amber glass?” Blocks UV light. Keeps vitamin C stable. 100% recyclable.',
+  trend: 'Concept organic post: trend format. “Your winter skin in four sounds”: Dry. Tight. Flaky. Fixed.',
+};
+
+const meta: Record<ContentKind, { likes: string; comments: string; caption: string }> = {
+  avatar: { likes: '3.1k', comments: '214', caption: 'Day 30 update, as promised' },
+  explainer: { likes: '5.8k', comments: '96', caption: 'Save this for tonight' },
+  series: { likes: '7.4k', comments: '402', caption: 'The Skin Diary · Ep. 4' },
+  poll: { likes: '2.2k', comments: '688', caption: 'Team morning or team night?' },
+  story: { likes: '1.9k', comments: '73', caption: 'The bottle is the formula' },
+  trend: { likes: '9.6k', comments: '311', caption: 'Winter, in four sounds' },
+};
+
+const m = meta[kind];
+const serum = productSvg('serum', `cp-${uid}`, { p1: '#e9a35a', p2: '#8a4a17', label: 'LUMEN', sub: 'VITAMIN C' });
+const serumSmall = productSvg('serum', `cps-${uid}`, { p1: '#f3c9a8', p2: '#c98c66', label: 'LUMEN', sub: 'SERUM 02' });
+---
+
+<figure class:list={['cphone', `k-${kind}`, className]} style={`--w:${width}px;--off:${-offset}s`} data-phone>
+  <div class="screen" role="img" aria-label={labels[kind]}>
+    {
+      kind === 'avatar' && (
+        <>
+          <span class="ai-tag">AI-generated</span>
+          <svg class="host" viewBox="0 0 200 260" aria-hidden="true">
+            <ellipse cx="100" cy="300" rx="120" ry="110" fill="#2b2f3a" />
+            <path d="M58 214 Q100 236 142 214 L150 260 L50 260 Z" fill="#3a404f" />
+            <rect x="86" y="150" width="28" height="34" rx="12" fill="#c98f6c" />
+            <ellipse cx="100" cy="112" rx="46" ry="54" fill="#d9a07c" />
+            <path d="M52 108 C50 60 80 44 104 46 C134 48 152 70 148 108 C140 86 124 74 100 72 C78 74 62 86 52 108 Z" fill="#2a1a14" />
+            <circle cx="104" cy="40" r="20" fill="#2a1a14" />
+            <g class="eyes">
+              <ellipse cx="82" cy="112" rx="4.5" ry="5.5" fill="#1d1410" />
+              <ellipse cx="118" cy="112" rx="4.5" ry="5.5" fill="#1d1410" />
+            </g>
+            <path d="M74 100 Q82 95 90 99 M110 99 Q118 95 126 100" stroke="#2a1a14" stroke-width="3" fill="none" stroke-linecap="round" />
+            <circle cx="72" cy="130" r="8" fill="#e98a7a" opacity=".35" />
+            <circle cx="128" cy="130" r="8" fill="#e98a7a" opacity=".35" />
+            <ellipse class="mouth" cx="100" cy="140" rx="10" ry="5" fill="#7a2e2a" />
+          </svg>
+          <div class="hand" set:html={serumSmall} />
+          <div class="caps">
+            <span class="cap" style="--n:0"><span>I tried it for <b>30 days.</b></span></span>
+            <span class="cap" style="--n:1"><span>Here’s what <b>changed.</b></span></span>
+            <span class="cap" style="--n:2"><span>Day 30, <b>no filter.</b></span></span>
+          </div>
+        </>
+      )
+    }
+    {
+      kind === 'explainer' && (
+        <>
+          <p class="ex-title">Serum or moisturiser <b>first?</b></p>
+          <ol class="ex-steps">
+            <li><i>1</i>Cleanse<small>Clean skin absorbs more</small></li>
+            <li><i>2</i>Serum<small>Thinnest texture first</small></li>
+            <li><i>3</i>Moisturiser<small>Seals it all in</small></li>
+          </ol>
+          <span class="save">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="currentColor" /></svg>Save this
+          </span>
+        </>
+      )
+    }
+    {
+      kind === 'series' && (
+        <>
+          <div class="lb lb-top" />
+          <div class="lb lb-bot" />
+          <div class="se-scene">
+            <span class="moon" />
+            <span class="window" />
+            <span class="mirror">
+              <svg viewBox="0 0 60 80" aria-hidden="true"><circle cx="30" cy="30" r="14" fill="#2a1d3d" /><path d="M8 80 C10 58 20 50 30 50 C40 50 50 58 52 80 Z" fill="#2a1d3d" /></svg>
+            </span>
+          </div>
+          <div class="se-card seg" style="--n:0">
+            <span class="se-show">The Skin Diary</span>
+            <span class="se-ep">Episode 4 · The wedding week</span>
+          </div>
+          <span class="se-sub seg" style="--n:1">“Six days to the wedding.”</span>
+          <span class="se-sub seg" style="--n:2">“Day 6. Okay… it worked.”</span>
+          <div class="se-strip">
+            <span>Ep. 1</span><span>Ep. 2</span><span>Ep. 3</span><span class="now">Ep. 4</span><span class="next">Thu</span>
+          </div>
+        </>
+      )
+    }
+    {
+      kind === 'poll' && (
+        <>
+          <div class="poll">
+            <p>Morning or night routine?</p>
+            <div class="opt"><span class="fill f1" /><b>Morning</b><em>64%</em></div>
+            <div class="opt"><span class="fill f2" /><b>Night</b><em>36%</em></div>
+            <small>1,284 votes</small>
+          </div>
+          <div class="reply">
+            <span class="r-head"><i>M</i>Reply to <b>@maya.k</b></span>
+            <p>Does it work on oily skin?</p>
+          </div>
+          <span class="r-ans">Yes. Here’s how →</span>
+        </>
+      )
+    }
+    {
+      kind === 'story' && (
+        <>
+          <p class="st-title">Why <b>amber</b> glass?</p>
+          <div class="rays" aria-hidden="true"><i /><i /><i /></div>
+          <div class="st-prod" set:html={serum} />
+          <ul class="st-calls">
+            <li>Blocks UV light</li>
+            <li>Keeps vitamin C stable</li>
+            <li>100% recyclable</li>
+          </ul>
+        </>
+      )
+    }
+    {
+      kind === 'trend' && (
+        <>
+          <p class="tr-title">Your winter skin, <b>in four sounds</b></p>
+          <div class="tiles">
+            <span>Dry.</span>
+            <span>Tight.</span>
+            <span>Flaky.</span>
+            <span class="fixed">Fixed.</span>
+          </div>
+          <div class="wave" aria-hidden="true">
+            {Array.from({ length: 14 }).map((_, i) => (
+              <i style={`--i:${i}`} />
+            ))}
+          </div>
+          <span class="audio">♪ Original audio · lumenskin</span>
+        </>
+      )
+    }
+
+    <div class="ui" aria-hidden="true">
+      <div class="head">
+        <span class="av">L</span>
+        <span class="who"><b>lumenskin</b></span>
+        <span class="follow">Follow</span>
+      </div>
+      <div class="rail">
+        <span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>{m.likes}</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4L20 5l-.8 3.6A8 8 0 0 1 20 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>{m.comments}</span>
+        <span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></span>
+      </div>
+      <p class="cap-line"><b>lumenskin</b> {m.caption}</p>
+    </div>
+  </div>
+  <slot />
+</figure>
+
+<style>
+  .cphone {
+    --loop: 9s;
+    margin: 0;
+    width: var(--w);
+    max-width: 100%;
+    padding: calc(var(--w) * 0.032);
+    border-radius: calc(var(--w) * 0.15);
+    background: linear-gradient(160deg, #26262d, #0b0b0e 40%);
+    border: 2px solid var(--ink, #121212);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  }
+  .screen {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    border-radius: calc(var(--w) * 0.12);
+    overflow: hidden;
+    container-type: inline-size;
+    isolation: isolate;
+    color: #fff;
+    font-family: var(--font-sans);
+  }
+
+  /* shared UI */
+  .ui {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .head {
+    position: absolute;
+    top: 4.5%;
+    left: 5%;
+    right: 5%;
+    display: flex;
+    align-items: center;
+    gap: 2.4cqw;
+    font-size: 3.6cqw;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  }
+  .av {
+    display: grid;
+    place-items: center;
+    width: 8cqw;
+    height: 8cqw;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff2e7e, #ff7a1a);
+    border: 0.5cqw solid rgba(255, 255, 255, 0.9);
+    font-weight: 800;
+    font-size: 3.8cqw;
+    text-shadow: none;
+  }
+  .follow {
+    padding: 0.8cqw 2.6cqw;
+    border: 0.4cqw solid rgba(255, 255, 255, 0.85);
+    border-radius: 1.6cqw;
+    font-size: 3cqw;
+    font-weight: 700;
+  }
+  .rail {
+    position: absolute;
+    right: 3%;
+    bottom: 15%;
+    display: grid;
+    gap: 3.6cqw;
+    width: 9cqw;
+    justify-items: center;
+    font-size: 2.7cqw;
+    font-weight: 700;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+  }
+  .rail span {
+    display: grid;
+    justify-items: center;
+    gap: 0.6cqw;
+  }
+  .rail svg {
+    width: 7cqw;
+    height: 7cqw;
+  }
+  .cap-line {
+    position: absolute;
+    left: 5%;
+    right: 16%;
+    bottom: 4.5%;
+    margin: 0;
+    font-size: 3.3cqw;
+    line-height: 1.3;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* three-phase segments (0–3 s, 3–6 s, 6–9 s) */
+  .seg,
+  .cap {
+    animation: seg var(--loop) ease infinite both;
+    animation-delay: calc(var(--n) * 3s + var(--off));
+  }
+  .seg:not([style*='--n:0']),
+  .cap:not([style*='--n:0']) {
+    opacity: 0;
+  }
+  /* appear at --d, stay until the loop ends */
+  .ex-steps li,
+  .save,
+  .st-calls li {
+    opacity: 0;
+    animation: in1 var(--loop) cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+    animation-delay: var(--off);
+  }
+  .ex-steps li:nth-child(2),
+  .st-calls li:nth-child(2) {
+    animation-name: in2;
+  }
+  .ex-steps li:nth-child(3),
+  .st-calls li:nth-child(3) {
+    animation-name: in3;
+  }
+  .save {
+    animation-name: in4;
+  }
+
+  /* ---------- avatar ---------- */
+  .k-avatar .screen {
+    background: radial-gradient(120% 80% at 50% 30%, #f7e4d6, #e2b598 70%, #c98c66);
+  }
+  .ai-tag {
+    position: absolute;
+    top: 14%;
+    left: 5%;
+    padding: 0.8cqw 2.4cqw;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.55);
+    font-size: 2.8cqw;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .host {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 92%;
+    transform: translateX(-50%);
+  }
+  .mouth {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: talk 0.32s ease-in-out infinite alternate;
+  }
+  .eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 4.5s infinite;
+  }
+  .hand {
+    position: absolute;
+    right: 8%;
+    bottom: 22%;
+    width: 22%;
+    transform: rotate(10deg);
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
+  }
+  .hand :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .caps {
+    position: absolute;
+    left: 6%;
+    right: 14%;
+    top: 26%;
+    height: 12%;
+  }
+  .cap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .cap > span {
+    padding: 1.4cqw 3cqw;
+    border-radius: 2.2cqw;
+    background: #fff;
+    color: #121212;
+    font-size: 5.4cqw;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cap b {
+    color: #e0185f;
+  }
+
+  /* ---------- explainer ---------- */
+  .k-explainer .screen {
+    background: #f3eee4;
+    color: #121212;
+  }
+  .k-explainer .ui {
+    color: #121212;
+  }
+  .k-explainer .head,
+  .k-explainer .cap-line,
+  .k-explainer .rail {
+    text-shadow: none;
+    filter: none;
+  }
+  .k-explainer .follow {
+    border-color: #121212;
+  }
+  .ex-title {
+    position: absolute;
+    top: 15%;
+    left: 7%;
+    right: 7%;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 8.6cqw;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .ex-title b {
+    color: #f25c05;
+  }
+  .ex-steps {
+    position: absolute;
+    top: 38%;
+    left: 7%;
+    right: 16%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 3cqw;
+  }
+  .ex-steps li {
+    display: grid;
+    grid-template-columns: 9cqw 1fr;
+    column-gap: 3cqw;
+    align-items: center;
+    padding: 2.4cqw 3cqw;
+    border: 0.5cqw solid #121212;
+    border-radius: 3cqw;
+    background: #fff;
+    box-shadow: 0.8cqw 0.8cqw 0 #121212;
+    font-size: 4.8cqw;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .ex-steps i {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 9cqw;
+    height: 9cqw;
+    border-radius: 50%;
+    background: #ff2e7e;
+    color: #121212;
+    font-style: normal;
+    font-size: 4.6cqw;
+  }
+  .ex-steps small {
+    font-size: 3cqw;
+    font-weight: 500;
+    color: #55524c;
+    letter-spacing: 0;
+  }
+  .save {
+    position: absolute;
+    left: 7%;
+    bottom: 13%;
+    display: inline-flex;
+    align-items: center;
+    gap: 1.6cqw;
+    padding: 1.8cqw 3.4cqw;
+    border-radius: 99px;
+    background: #f25c05;
+    color: #fff;
+    font-size: 3.6cqw;
+    font-weight: 800;
+    transform: rotate(-4deg);
+  }
+  .save svg {
+    width: 3.8cqw;
+    height: 3.8cqw;
+  }
+
+  /* ---------- series ---------- */
+  .k-series .screen {
+    background: linear-gradient(180deg, #1a1430 0%, #3b1f4f 60%, #5a2a52 100%);
+  }
+  .lb {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 11%;
+    background: #000;
+    z-index: 1;
+  }
+  .lb-top {
+    top: 0;
+  }
+  .lb-bot {
+    bottom: 0;
+  }
+  .k-series .ui {
+    z-index: 2;
+  }
+  .se-scene {
+    position: absolute;
+    inset: 11% 0;
+  }
+  .moon {
+    position: absolute;
+    top: 10%;
+    left: 14%;
+    width: 13cqw;
+    height: 13cqw;
+    border-radius: 50%;
+    background: #ffe7b0;
+    box-shadow: 0 0 40px 6px rgba(255, 231, 176, 0.45);
+  }
+  .window {
+    position: absolute;
+    top: 6%;
+    left: 6%;
+    width: 36%;
+    height: 34%;
+    border: 1.2cqw solid #120d22;
+    border-radius: 2cqw;
+    background:
+      linear-gradient(#120d22, #120d22) center / 1.2cqw 100% no-repeat,
+      linear-gradient(#120d22, #120d22) center / 100% 1.2cqw no-repeat;
+  }
+  .mirror {
+    position: absolute;
+    right: 12%;
+    bottom: 12%;
+    width: 38%;
+    height: 52%;
+    border-radius: 40% 40% 6% 6%;
+    border: 1.2cqw solid #d6a75c;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.2));
+    display: grid;
+    align-items: end;
+    justify-items: center;
+    overflow: hidden;
+  }
+  .mirror svg {
+    width: 70%;
+  }
+  .se-card {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 40%;
+    display: grid;
+    gap: 2cqw;
+    justify-items: center;
+    text-align: center;
+    padding: 4cqw;
+    background: rgba(10, 6, 20, 0.72);
+    border-radius: 3cqw;
+  }
+  .se-show {
+    font-family: var(--font-display);
+    font-size: 8.4cqw;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    line-height: 0.95;
+    background: linear-gradient(90deg, #ff4d8d, #ff8a3d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .se-ep {
+    font-size: 3.6cqw;
+    opacity: 0.9;
+  }
+  .se-sub {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 22%;
+    text-align: center;
+    font-size: 4.6cqw;
+    font-weight: 600;
+    font-style: italic;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+  .se-strip {
+    position: absolute;
+    left: 5%;
+    right: 16%;
+    bottom: 12.5%;
+    display: flex;
+    gap: 1.2cqw;
+    z-index: 2;
+  }
+  .se-strip span {
+    flex: 1;
+    padding: 1cqw 0;
+    border-radius: 1.2cqw;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 2.6cqw;
+    font-weight: 700;
+    text-align: center;
+  }
+  .se-strip .now {
+    background: #ff2e7e;
+  }
+  .se-strip .next {
+    border: 0.4cqw dashed rgba(255, 255, 255, 0.6);
+    background: none;
+  }
+  .k-series .cap-line {
+    display: none;
+  }
+
+  /* ---------- poll / interaction ---------- */
+  .k-poll .screen {
+    background: linear-gradient(170deg, #ff2e7e, #ff7a1a);
+  }
+  .poll,
+  .reply {
+    position: absolute;
+    left: 9%;
+    right: 9%;
+    top: 26%;
+    padding: 4.4cqw;
+    border-radius: 4cqw;
+    background: #fff;
+    color: #121212;
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+  }
+  .poll {
+    display: grid;
+    gap: 2.6cqw;
+    animation: pollshow var(--loop) ease infinite both;
+    animation-delay: var(--off);
+  }
+  .poll p {
+    margin: 0 0 1cqw;
+    font-family: var(--font-display);
+    font-size: 6cqw;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-align: center;
+  }
+  .opt {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 2.4cqw 3.2cqw;
+    border-radius: 2.4cqw;
+    background: #eef0f6;
+    font-size: 4cqw;
+    overflow: hidden;
+  }
+  .opt b,
+  .opt em {
+    position: relative;
+    font-style: normal;
+  }
+  .opt em {
+    font-weight: 800;
+    animation: pollnum var(--loop) ease infinite both;
+    animation-delay: var(--off);
+  }
+  .fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    transform-origin: left;
+    animation: pollfill var(--loop) cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+    animation-delay: var(--off);
+  }
+  .f1 {
+    width: 64%;
+    background: linear-gradient(90deg, #ff9cc0, #ff2e7e);
+  }
+  .f2 {
+    width: 36%;
+    background: #c7d6ff;
+  }
+  .poll small {
+    text-align: center;
+    color: #6b6b74;
+    font-size: 3cqw;
+  }
+  .reply {
+    opacity: 0;
+    animation: replyshow var(--loop) ease infinite both;
+    animation-delay: var(--off);
+  }
+  .r-head {
+    display: flex;
+    align-items: center;
+    gap: 1.6cqw;
+    font-size: 3.2cqw;
+    color: #55524c;
+  }
+  .r-head i {
+    display: grid;
+    place-items: center;
+    width: 6cqw;
+    height: 6cqw;
+    border-radius: 50%;
+    background: #ffd2e2;
+    color: #c2185b;
+    font-style: normal;
+    font-weight: 800;
+    font-size: 3cqw;
+  }
+  .reply p {
+    margin: 1.8cqw 0 0;
+    font-size: 5.6cqw;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .r-ans {
+    position: absolute;
+    left: 9%;
+    top: 52%;
+    padding: 1.8cqw 3.6cqw;
+    border-radius: 99px;
+    background: #121212;
+    color: #fff;
+    font-size: 4cqw;
+    font-weight: 800;
+    opacity: 0;
+    animation: replyshow var(--loop) ease infinite both;
+    animation-delay: calc(0.5s + var(--off));
+  }
+
+  /* ---------- product story ---------- */
+  .k-story .screen {
+    background: radial-gradient(120% 70% at 30% 10%, #5a3214, #24150a 70%);
+  }
+  .st-title {
+    position: absolute;
+    top: 14%;
+    left: 7%;
+    right: 7%;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 8.4cqw;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .st-title b {
+    color: #ffb54d;
+  }
+  .rays {
+    position: absolute;
+    top: 22%;
+    left: -10%;
+    width: 70%;
+    height: 40%;
+  }
+  .rays i {
+    position: absolute;
+    left: 0;
+    height: 1cqw;
+    width: 100%;
+    border-radius: 1cqw;
+    background: linear-gradient(90deg, transparent, rgba(255, 220, 140, 0.8));
+    transform-origin: left;
+    animation: ray 1.8s ease-in-out infinite;
+  }
+  .rays i:nth-child(1) { top: 30%; transform: rotate(18deg); }
+  .rays i:nth-child(2) { top: 50%; transform: rotate(24deg); animation-delay: -0.6s; }
+  .rays i:nth-child(3) { top: 70%; transform: rotate(30deg); animation-delay: -1.2s; }
+  .st-prod {
+    position: absolute;
+    left: 14%;
+    top: 34%;
+    width: 44%;
+    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.5));
+    animation: bob 4.5s ease-in-out infinite;
+  }
+  .st-prod :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .st-calls {
+    position: absolute;
+    right: 5%;
+    top: 40%;
+    width: 44%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 3cqw;
+  }
+  .st-calls li {
+    padding: 2cqw 2.6cqw;
+    border-radius: 2.4cqw;
+    background: rgba(255, 255, 255, 0.95);
+    color: #24150a;
+    font-size: 3.5cqw;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- trend ---------- */
+  .k-trend .screen {
+    background: linear-gradient(180deg, #0e0e10, #1a2550);
+  }
+  .tr-title {
+    position: absolute;
+    top: 14%;
+    left: 7%;
+    right: 7%;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 7.6cqw;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .tr-title b {
+    background: linear-gradient(90deg, #ff4d8d, #ff8a3d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tiles {
+    position: absolute;
+    top: 34%;
+    left: 7%;
+    right: 16%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.6cqw;
+  }
+  .tiles span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 3cqw;
+    background: rgba(255, 255, 255, 0.08);
+    border: 0.4cqw solid rgba(255, 255, 255, 0.18);
+    font-family: var(--font-display);
+    font-size: 6.4cqw;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: rgba(255, 255, 255, 0.3);
+    animation: beat1 var(--loop) ease infinite both;
+    animation-delay: var(--off);
+  }
+  .tiles span:nth-child(2) {
+    animation-name: beat2;
+  }
+  .tiles span:nth-child(3) {
+    animation-name: beat3;
+  }
+  .tiles .fixed {
+    animation-name: beatfix;
+  }
+  .wave {
+    position: absolute;
+    left: 7%;
+    right: 16%;
+    bottom: 17%;
+    height: 7cqw;
+    display: flex;
+    align-items: center;
+    gap: 1cqw;
+  }
+  .wave i {
+    flex: 1;
+    height: 100%;
+    border-radius: 1cqw;
+    background: #ff2e7e;
+    transform-origin: center;
+    animation: wave 0.9s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.13s);
+  }
+  .audio {
+    position: absolute;
+    left: 7%;
+    bottom: 11%;
+    font-size: 3cqw;
+    opacity: 0.85;
+  }
+  .k-trend .cap-line {
+    display: none;
+  }
+
+  .cphone:global(.is-paused),
+  .cphone:global(.is-paused) * {
+    animation-play-state: paused !important;
+  }
+
+  @keyframes seg {
+    0% { opacity: 0; translate: 0 10%; }
+    3% { opacity: 1; translate: 0 0; }
+    30% { opacity: 1; translate: 0 0; }
+    33.4%, 100% { opacity: 0; translate: 0 -6%; }
+  }
+  @keyframes in1 {
+    0%, 6% { opacity: 0; translate: -8% 0; }
+    10%, 92% { opacity: 1; translate: 0 0; }
+    97%, 100% { opacity: 0; translate: 0 0; }
+  }
+  @keyframes in2 {
+    0%, 22% { opacity: 0; translate: -8% 0; }
+    26%, 92% { opacity: 1; translate: 0 0; }
+    97%, 100% { opacity: 0; translate: 0 0; }
+  }
+  @keyframes in3 {
+    0%, 38% { opacity: 0; translate: -8% 0; }
+    42%, 92% { opacity: 1; translate: 0 0; }
+    97%, 100% { opacity: 0; translate: 0 0; }
+  }
+  @keyframes in4 {
+    0%, 56% { opacity: 0; translate: 0 10%; }
+    60%, 92% { opacity: 1; translate: 0 0; }
+    97%, 100% { opacity: 0; translate: 0 0; }
+  }
+  @keyframes talk {
+    from { transform: scaleY(0.35); }
+    to { transform: scaleY(1.15); }
+  }
+  @keyframes blink {
+    0%, 94%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.1); }
+  }
+  @keyframes pollshow {
+    0%, 58% { opacity: 1; translate: 0 0; }
+    62%, 97% { opacity: 0; translate: 0 -6%; }
+    100% { opacity: 1; translate: 0 0; }
+  }
+  @keyframes pollfill {
+    0%, 10% { transform: scaleX(0); }
+    24%, 100% { transform: scaleX(1); }
+  }
+  @keyframes pollnum {
+    0%, 18% { opacity: 0; }
+    24%, 100% { opacity: 1; }
+  }
+  @keyframes replyshow {
+    0%, 60% { opacity: 0; translate: 0 8%; }
+    65%, 95% { opacity: 1; translate: 0 0; }
+    100% { opacity: 0; translate: 0 0; }
+  }
+  @keyframes ray {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  @keyframes bob {
+    0%, 100% { translate: 0 0; rotate: -3deg; }
+    50% { translate: 0 -3%; rotate: 2deg; }
+  }
+  @keyframes beat1 {
+    0%, 4% { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.3); scale: 1; }
+    7% { background: #fff; color: #121212; scale: 1.06; }
+    11%, 90% { background: rgba(255, 255, 255, 0.92); color: #121212; scale: 1; }
+    96%, 100% { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.3); scale: 1; }
+  }
+  @keyframes beat2 {
+    0%, 20% { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.3); scale: 1; }
+    23% { background: #fff; color: #121212; scale: 1.06; }
+    27%, 90% { background: rgba(255, 255, 255, 0.92); color: #121212; scale: 1; }
+    96%, 100% { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.3); scale: 1; }
+  }
+  @keyframes beat3 {
+    0%, 36% { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.3); scale: 1; }
+    39% { background: #fff; color: #121212; scale: 1.06; }
+    43%, 90% { background: rgba(255, 255, 255, 0.92); color: #121212; scale: 1; }
+    96%, 100% { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.3); scale: 1; }
+  }
+  @keyframes beatfix {
+    0%, 52% { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.3); scale: 1; }
+    55% { background: #ff2e7e; color: #fff; scale: 1.1; }
+    59%, 90% { background: #ff2e7e; color: #fff; scale: 1; }
+    96%, 100% { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.3); scale: 1; }
+  }
+  @keyframes wave {
+    from { transform: scaleY(0.25); }
+    to { transform: scaleY(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cphone *,
+    .cphone :global(*) {
+      animation: none !important;
+    }
+    .seg:not([style*='--n:0']),
+    .cap:not([style*='--n:0']),
+    .reply,
+    .r-ans {
+      display: none;
+    }
+    .ex-steps li,
+    .save,
+    .st-calls li {
+      opacity: 1;
+    }
+  }
+</style>

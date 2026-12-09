@@ -1,0 +1,386 @@
+[
+  {
+    "id": "w0",
+    "text": "This",
+    "start": 0,
+    "end": 0.24
+  },
+  {
+    "id": "w1",
+    "text": "ad",
+    "start": 0.24,
+    "end": 0.48
+  },
+  {
+    "id": "w2",
+    "text": "has",
+    "start": 0.48,
+    "end": 0.64
+  },
+  {
+    "id": "w3",
+    "text": "no",
+    "start": 0.64,
+    "end": 0.88
+  },
+  {
+    "id": "w4",
+    "text": "actors",
+    "start": 0.88,
+    "end": 1.44
+  },
+  {
+    "id": "w5",
+    "text": "no",
+    "start": 1.44,
+    "end": 1.6
+  },
+  {
+    "id": "w6",
+    "text": "camera",
+    "start": 1.6,
+    "end": 1.92
+  },
+  {
+    "id": "w7",
+    "text": "and",
+    "start": 2,
+    "end": 2.16
+  },
+  {
+    "id": "w8",
+    "text": "no",
+    "start": 2.16,
+    "end": 2.4
+  },
+  {
+    "id": "w9",
+    "text": "studio.",
+    "start": 2.4,
+    "end": 3.04
+  },
+  {
+    "id": "w10",
+    "text": "So",
+    "start": 3.04,
+    "end": 3.2
+  },
+  {
+    "id": "w11",
+    "text": "what",
+    "start": 3.28,
+    "end": 3.44
+  },
+  {
+    "id": "w12",
+    "text": "makes",
+    "start": 3.44,
+    "end": 3.68
+  },
+  {
+    "id": "w13",
+    "text": "an",
+    "start": 3.68,
+    "end": 3.76
+  },
+  {
+    "id": "w14",
+    "text": "ad",
+    "start": 3.76,
+    "end": 3.92
+  },
+  {
+    "id": "w15",
+    "text": "like",
+    "start": 3.92,
+    "end": 4.08
+  },
+  {
+    "id": "w16",
+    "text": "this",
+    "start": 4.08,
+    "end": 4.24
+  },
+  {
+    "id": "w17",
+    "text": "stop",
+    "start": 4.24,
+    "end": 4.48
+  },
+  {
+    "id": "w18",
+    "text": "the",
+    "start": 4.64,
+    "end": 4.72
+  },
+  {
+    "id": "w19",
+    "text": "scroll?",
+    "start": 4.72,
+    "end": 5.36
+  },
+  {
+    "id": "w20",
+    "text": "1.",
+    "start": 5.36,
+    "end": 5.84
+  },
+  {
+    "id": "w21",
+    "text": "A",
+    "start": 5.84,
+    "end": 6.08
+  },
+  {
+    "id": "w22",
+    "text": "face",
+    "start": 6.08,
+    "end": 6.4
+  },
+  {
+    "id": "w23",
+    "text": "and",
+    "start": 6.4,
+    "end": 6.56
+  },
+  {
+    "id": "w24",
+    "text": "the",
+    "start": 6.56,
+    "end": 6.72
+  },
+  {
+    "id": "w25",
+    "text": "product",
+    "start": 6.72,
+    "end": 7.04
+  },
+  {
+    "id": "w26",
+    "text": "in",
+    "start": 7.04,
+    "end": 7.2
+  },
+  {
+    "id": "w27",
+    "text": "the",
+    "start": 7.2,
+    "end": 7.28
+  },
+  {
+    "id": "w28",
+    "text": "very",
+    "start": 7.28,
+    "end": 7.52
+  },
+  {
+    "id": "w29",
+    "text": "first",
+    "start": 7.52,
+    "end": 7.84
+  },
+  {
+    "id": "w30",
+    "text": "second.",
+    "start": 7.84,
+    "end": 8.56
+  },
+  {
+    "id": "w31",
+    "text": "2.",
+    "start": 8.56,
+    "end": 9.2
+  },
+  {
+    "id": "w32",
+    "text": "The",
+    "start": 9.2,
+    "end": 9.36
+  },
+  {
+    "id": "w33",
+    "text": "logo",
+    "start": 9.36,
+    "end": 9.84
+  },
+  {
+    "id": "w34",
+    "text": "shows",
+    "start": 9.84,
+    "end": 10.08
+  },
+  {
+    "id": "w35",
+    "text": "up",
+    "start": 10.08,
+    "end": 10.24
+  },
+  {
+    "id": "w36",
+    "text": "before",
+    "start": 10.24,
+    "end": 10.48
+  },
+  {
+    "id": "w37",
+    "text": "second",
+    "start": 10.48,
+    "end": 10.8
+  },
+  {
+    "id": "w38",
+    "text": "3.",
+    "start": 10.88,
+    "end": 11.52
+  },
+  {
+    "id": "w39",
+    "text": "3.",
+    "start": 11.52,
+    "end": 12.16
+  },
+  {
+    "id": "w40",
+    "text": "Show",
+    "start": 12.16,
+    "end": 12.4
+  },
+  {
+    "id": "w41",
+    "text": "the",
+    "start": 12.4,
+    "end": 12.56
+  },
+  {
+    "id": "w42",
+    "text": "proof.",
+    "start": 12.56,
+    "end": 13.12
+  },
+  {
+    "id": "w43",
+    "text": "Don't",
+    "start": 13.12,
+    "end": 13.44
+  },
+  {
+    "id": "w44",
+    "text": "just",
+    "start": 13.44,
+    "end": 13.6
+  },
+  {
+    "id": "w45",
+    "text": "say",
+    "start": 13.6,
+    "end": 13.84
+  },
+  {
+    "id": "w46",
+    "text": "it.",
+    "start": 13.84,
+    "end": 14.32
+  },
+  {
+    "id": "w47",
+    "text": "4.",
+    "start": 14.32,
+    "end": 14.72
+  },
+  {
+    "id": "w48",
+    "text": "One",
+    "start": 14.88,
+    "end": 15.12
+  },
+  {
+    "id": "w49",
+    "text": "idea,",
+    "start": 15.12,
+    "end": 15.68
+  },
+  {
+    "id": "w50",
+    "text": "5",
+    "start": 15.68,
+    "end": 16
+  },
+  {
+    "id": "w51",
+    "text": "angles.",
+    "start": 16,
+    "end": 16.56
+  },
+  {
+    "id": "w52",
+    "text": "Test",
+    "start": 16.56,
+    "end": 16.88
+  },
+  {
+    "id": "w53",
+    "text": "them",
+    "start": 16.88,
+    "end": 17.04
+  },
+  {
+    "id": "w54",
+    "text": "all.",
+    "start": 17.04,
+    "end": 17.52
+  },
+  {
+    "id": "w55",
+    "text": "Want",
+    "start": 17.52,
+    "end": 17.76
+  },
+  {
+    "id": "w56",
+    "text": "us",
+    "start": 17.76,
+    "end": 17.92
+  },
+  {
+    "id": "w57",
+    "text": "to",
+    "start": 17.92,
+    "end": 18
+  },
+  {
+    "id": "w58",
+    "text": "break",
+    "start": 18,
+    "end": 18.24
+  },
+  {
+    "id": "w59",
+    "text": "down",
+    "start": 18.24,
+    "end": 18.4
+  },
+  {
+    "id": "w60",
+    "text": "your",
+    "start": 18.4,
+    "end": 18.56
+  },
+  {
+    "id": "w61",
+    "text": "ad?",
+    "start": 18.56,
+    "end": 19.04
+  },
+  {
+    "id": "w62",
+    "text": "Comment",
+    "start": 19.04,
+    "end": 19.28
+  },
+  {
+    "id": "w63",
+    "text": "audit.",
+    "start": 19.44,
+    "end": 19.92
+  }
+]

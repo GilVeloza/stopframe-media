@@ -1,0 +1,237 @@
+---
+// The mascot floating in the bottom-right corner of every page. It bobs, blinks and waves now and
+// then; after a few seconds a bubble offers the free ad audit. Closing the bubble keeps it closed
+// for the visit (sessionStorage). Tapping the mascot opens it again.
+import { stickerMascotSvg } from '../lib/mascot-sticker';
+
+const onContact = Astro.url.pathname.startsWith('/contact');
+---
+
+<div class:list={['mascot-dock', { 'no-bubble': onContact }]} data-mascot>
+  {
+    !onContact && (
+      <div class="mascot-bubble" id="mascot-bubble">
+        <a href="/contact/">Want a free ad audit?</a>
+        <button type="button" class="mascot-x" aria-label="Close the message">×</button>
+      </div>
+    )
+  }
+  <button type="button" class="mascot-btn" aria-label="Stopframe Media mascot. Show the free audit offer" aria-controls="mascot-bubble">
+    <Fragment set:html={stickerMascotSvg()} />
+  </button>
+</div>
+
+<script>
+  const dock = document.querySelector<HTMLElement>('[data-mascot]');
+  if (dock) {
+    const KEY = 'sf-mascot-closed';
+    let closed = false;
+    try {
+      closed = sessionStorage.getItem(KEY) === '1';
+    } catch {}
+    if (closed) dock.classList.add('is-closed');
+    // The bubble never covers the hero: on a computer it appears once the visitor scrolls past the
+    // first screen; on a phone only when they tap the mascot.
+    const mobile = window.matchMedia('(max-width: 640px)').matches;
+    if (!mobile && !closed) {
+      const onScroll = () => {
+        if (window.scrollY > window.innerHeight * 0.9) {
+          dock.classList.add('is-open');
+          window.removeEventListener('scroll', onScroll);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+    dock.querySelector('.mascot-x')?.addEventListener('click', () => {
+      dock.classList.remove('is-open');
+      dock.classList.add('is-closed');
+      try {
+        sessionStorage.setItem(KEY, '1');
+      } catch {}
+    });
+    dock.querySelector('.mascot-btn')?.addEventListener('click', () => {
+      dock.classList.remove('is-closed');
+      dock.classList.add('is-open');
+      try {
+        sessionStorage.removeItem(KEY);
+      } catch {}
+    });
+  }
+</script>
+
+<style>
+  .mascot-dock {
+    position: fixed;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 45;
+    display: grid;
+    justify-items: end;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .mascot-btn {
+    pointer-events: auto;
+    width: 104px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 14px rgba(28, 21, 48, 0.22));
+    transition: transform 0.2s ease;
+  }
+  .mascot-btn:hover {
+    transform: scale(1.05) rotate(-3deg);
+  }
+  .mascot-btn:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 4px;
+    border-radius: 24px;
+  }
+  .mascot-btn :global(.mascot-svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .mascot-bubble {
+    pointer-events: auto;
+    position: relative;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin-right: 30px;
+    padding: 10px 8px 10px 16px;
+    border-radius: 18px 18px 6px 18px;
+    background: #fff;
+    color: #1c1530;
+    border: 2px solid #1c1530;
+    box-shadow: 4px 4px 0 #1c1530;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    transform-origin: bottom right;
+  }
+  .is-open .mascot-bubble {
+    display: flex;
+    animation: bubble-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+  }
+  .mascot-bubble a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .mascot-bubble a::after {
+    content: ' →';
+    color: #f25c05;
+  }
+  .mascot-bubble a:hover {
+    text-decoration: underline;
+  }
+  .mascot-x {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 50%;
+    background: #f2f2f7;
+    color: #1c1530;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .is-closed .mascot-bubble {
+    display: none;
+  }
+
+  /* motion: bob, blink, wave every 9 s */
+  .mascot-btn :global(.m-float) {
+    animation: m-float 3.4s ease-in-out infinite;
+  }
+  .mascot-btn :global(.m-shadow) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m-shadow 3.4s ease-in-out infinite;
+  }
+  .mascot-btn :global(.m-eyes) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m-blink 4.6s infinite;
+  }
+  .mascot-btn :global(.m-rest) {
+    animation: m-rest 9s steps(1) infinite;
+  }
+  .mascot-btn :global(.m-wave) {
+    opacity: 0;
+    transform-box: view-box;
+    transform-origin: 214px 150px;
+    animation:
+      m-wave-show 9s steps(1) infinite,
+      m-wave-rot 9s ease-in-out infinite;
+  }
+
+  @keyframes bubble-in {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes m-float {
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes m-shadow {
+    50% { transform: scaleX(0.84); opacity: 0.1; }
+  }
+  @keyframes m-blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    93% { transform: scaleY(0.12); }
+  }
+  @keyframes m-rest {
+    0% { opacity: 1; }
+    62% { opacity: 0; }
+    94% { opacity: 1; }
+  }
+  @keyframes m-wave-show {
+    0% { opacity: 0; }
+    62% { opacity: 1; }
+    94% { opacity: 0; }
+  }
+  @keyframes m-wave-rot {
+    0%, 62% { transform: rotate(0deg); }
+    67% { transform: rotate(-16deg); }
+    72% { transform: rotate(4deg); }
+    77% { transform: rotate(-16deg); }
+    82% { transform: rotate(4deg); }
+    87% { transform: rotate(-12deg); }
+    93%, 100% { transform: rotate(0deg); }
+  }
+
+  @media (max-width: 640px) {
+    .mascot-btn {
+      width: 68px;
+    }
+    .mascot-bubble {
+      margin-right: 20px;
+      font-size: 14px;
+      padding: 8px 6px 8px 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mascot-btn :global(*) {
+      animation: none !important;
+    }
+    .mascot-btn :global(.m-wave) {
+      opacity: 0;
+    }
+    .is-open .mascot-bubble {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

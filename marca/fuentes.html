@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Stopframe Lab · fuentes para el logo</title>
+<!-- All ten are under the SIL Open Font License: free for commercial use, logos included. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;650&family=Geist:wght@600&family=Plus+Jakarta+Sans:wght@700&family=Manrope:wght@700&family=Sora:wght@600&family=Outfit:wght@600&family=Funnel+Display:wght@700&family=Bricolage+Grotesque:opsz,wght@96,700&family=Space+Grotesk:wght@600&family=Unbounded:wght@600&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e8e8ed; font-family: 'Inter Tight', -apple-system, sans-serif; color: #1d1d1f; padding: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; width: 1240px; }
+  .opt { border-radius: 26px; overflow: hidden; background: #fff; }
+  .dark { background: #0b0b0f; color: #fff; height: 190px; display: grid; place-items: center; position: relative; }
+  .dark::before { content: ''; position: absolute; inset: 0;
+    background: radial-gradient(260px 150px at 22% 20%, rgba(255, 46, 126, .22), transparent 70%), radial-gradient(280px 160px at 80% 85%, rgba(8, 102, 255, .24), transparent 70%); }
+  .light { background: #f5f5f7; height: 92px; display: grid; place-items: center; }
+  .lockup { position: relative; display: inline-flex; align-items: center; gap: .36em; line-height: 1; white-space: nowrap; }
+  .dark .lockup { font-size: 46px; }
+  .light .lockup { font-size: 26px; color: #1d1d1f; }
+  .lockup svg { width: 1.18em; height: 1.18em; flex: none; }
+  .caps .lockup { text-transform: uppercase; }
+  .caps .dark .lockup { font-size: 38px; }
+  .caps .light .lockup { font-size: 21px; }
+  .meta { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 16px 22px 20px; align-items: baseline; }
+  .num { font-weight: 650; color: #9b3dff; font-size: 14px; }
+  .meta b { font-weight: 650; font-size: 18px; letter-spacing: -0.02em; }
+  .meta span:last-child { grid-column: 2; font-size: 14px; color: #6e6e73; line-height: 1.35; margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="grid" id="grid"></div>
+  <template id="mark">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><linearGradient id="G" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF2E7E"/><stop offset=".55" stop-color="#A23BFF"/><stop offset="1" stop-color="#0866FF"/></linearGradient></defs>
+      <rect x="2.5" y="2.5" width="27" height="27" rx="8" fill="url(#G)"/>
+      <rect x="10" y="9" width="4.2" height="14" rx="2.1" fill="#fff"/>
+      <rect x="17.8" y="9" width="4.2" height="14" rx="2.1" fill="#fff"/>
+    </svg>
+  </template>
+  <script>
+    // [family, weight, letter-spacing, note, letter-spacing in capitals]
+    const FONTS = [
+      ['Inter Tight', 650, '-0.035em', 'La que usa ahora la web. Neutra y compacta, la más parecida a Apple.', '0.02em'],
+      ['Geist', 600, '-0.04em', 'De Vercel. Limpia y técnica, muy de startup.', '0.02em'],
+      ['Plus Jakarta Sans', 700, '-0.03em', 'Redondeada y amable, moderna sin ser fría.', '0.02em'],
+      ['Manrope', 700, '-0.03em', 'Geométrica con un punto técnico.', '0.03em'],
+      ['Sora', 600, '-0.04em', 'Ancha y tecnológica, se lee bien muy pequeña.', '0.01em'],
+      ['Outfit', 600, '-0.02em', 'Geométrica y redonda: rima con las esquinas del logo.', '0.03em'],
+      ['Funnel Display', 700, '-0.02em', 'Con carácter: curvas marcadas, más cálida que las neutras.', '0.02em'],
+      ['Bricolage Grotesque', 700, '-0.03em', 'La de los titulares de la web. Editorial y con personalidad.', '0.01em'],
+      ['Space Grotesk', 600, '-0.04em', 'Rara y con personalidad, estilo tech.', '0.02em'],
+      ['Unbounded', 600, '-0.05em', 'Ancha y redonda, de marca joven y atrevida.', '0em'],
+    ];
+    const mark = document.getElementById('mark').innerHTML;
+    const grid = document.getElementById('grid');
+    const CAPS = new URLSearchParams(location.search).has('caps');
+    if (CAPS) document.body.classList.add('caps');
+    FONTS.forEach(([f, w, ls, note, capsLs], i) => {
+      const id = 'G' + i;
+      const m = mark.replaceAll('id="G"', `id="${id}"`).replaceAll('url(#G)', `url(#${id})`);
+      const m2 = mark.replaceAll('id="G"', `id="${id}b"`).replaceAll('url(#G)', `url(#${id}b)`);
+      const style = `font-family:'${f}';font-weight:${w};letter-spacing:${CAPS ? capsLs : ls}`;
+      grid.insertAdjacentHTML('beforeend', `<div class="opt">
+        <div class="dark"><span class="lockup" style="${style}">${m}Stopframe Lab</span></div>
+        <div class="light"><span class="lockup" style="${style}">${m2}Stopframe Lab</span></div>
+        <div class="meta"><span class="num">${String(i + 1).padStart(2, '0')}</span><b>${f}</b><span>${note}</span></div>
+      </div>`);
+    });
+  </script>
+</body>
+</html>

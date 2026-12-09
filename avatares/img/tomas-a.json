@@ -1,0 +1,30 @@
+[
+  {
+    "created_at": "2026-12-08T17:48:13.529973Z",
+    "display_name": "Higgsfield Soul 2.0",
+    "id": "a6a28690-6f23-497a-8871-6fc2b14c76dc",
+    "job_type": "text2image_soul_v2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_174813_a6a28690-6f23-497a-8871-6fc2b14c76dc_min.webp",
+    "params": {
+      "batch_size": 1,
+      "enhance_prompt": false,
+      "height": 2048,
+      "prompt": "Tomás, a strikingly handsome 26-year-old Portuguese man from Lisbon, model-like face with a sharp jawline, warm hazel eyes, styled dark curly hair, neatly groomed short stubble, athletic build, confident charismatic expression, looking straight into the camera, mouth closed with a warm subtle smile, wearing a premium navy hoodie and a plain black cap, bright modern Lisbon apartment with white walls and a plant, soft morning window light. professional portrait photograph shot on a full-frame camera with a 50mm lens at eye level, vertical composition, chest-up framing, centred, real skin texture, flattering soft light, shallow depth of field with creamy background blur, photorealistic, magazine quality. Only the photograph: no user interface, no buttons, no icons, no captions, no text anywhere, no logos, no prints on clothing, no watermark",
+      "quality": "1080p",
+      "seed": 917258,
+      "style": {
+        "id": "3db34ab5-3439-4317-9e03-08dc30852e69",
+        "name": "General",
+        "strength": null,
+        "url": "https://cdn.higgsfield.ai/soul-v2-style/f33d85f2-6521-4fa8-8e8f-894cfbdee578.webp"
+      },
+      "style_id": "3db34ab5-3439-4317-9e03-08dc30852e69",
+      "style_strength": null,
+      "use_relax": false,
+      "use_sage_attention": false,
+      "width": 1152
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_174813_a6a28690-6f23-497a-8871-6fc2b14c76dc.png",
+    "status": "completed"
+  }
+]

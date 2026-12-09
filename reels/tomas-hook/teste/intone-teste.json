@@ -1,0 +1,44 @@
+[
+  {
+    "created_at": "2026-12-08T18:03:37.725775Z",
+    "display_name": "Higgsfield Intone",
+    "id": "1ab5e1ae-c761-4d1a-b4aa-19f0962d4038",
+    "job_type": "intone",
+    "min_result_url": null,
+    "params": {
+      "aspect_ratio": "9:16",
+      "batch_size": 1,
+      "bitrate_mode": "high",
+      "characters": 1,
+      "duration": 7,
+      "generate_audio": true,
+      "has_location": false,
+      "height": 854,
+      "medias": [
+        {
+          "data": {
+            "id": "18967c7e-40b0-4654-8000-a016980e95d7",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/18967c7e-40b0-4654-8000-a016980e95d7_resize.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "duration": 3.76,
+            "id": "ed941a44-9c17-44d4-a9c5-7bbe02774057",
+            "type": "audio_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/ed941a44-9c17-44d4-a9c5-7bbe02774057.mp3"
+          },
+          "role": "audio"
+        }
+      ],
+      "prompt": "The young man talks naturally and confidently straight to the camera in his bright apartment, casual creator energy, subtle head movements, natural blinks and small eyebrow raises on the emphasis, his face, cap and hoodie stay exactly as in the photo",
+      "resolution": "480p",
+      "width": 480
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_180337_1ab5e1ae-c761-4d1a-b4aa-19f0962d4038.mp4",
+    "status": "completed",
+    "thumbnail_url": "https://cdn.higgsfield.ai/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_180337_1ab5e1ae-c761-4d1a-b4aa-19f0962d4038_thumbnail.webp"
+  }
+]

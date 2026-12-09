@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PhoneAd from '../components/PhoneAd.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { BRAND } from '../brand.mjs';
+import { conceptAds } from '../lib/ads';
+import { breadcrumbLd } from '../lib/content';
+
+const title = `AI Video Ad Examples & Formats for Meta and Instagram | ${BRAND.name}`;
+const description =
+  'Concept AI video ads for Reels, Stories and Feed: UGC-style ads, product demos, cinematic films, motion design and founder stories.';
+
+const formats = [
+  { t: 'UGC-style creator ads', d: 'A relatable person talks about the problem and the product, filmed like a real phone video.' },
+  { t: 'Product demos', d: 'Show the product doing its job in seconds: texture, size, before and after, how it works.' },
+  { t: 'Cinematic product films', d: 'Premium, studio-look shots of your product that would cost a full shoot to film.' },
+  { t: 'Motion graphics & kinetic type', d: 'Bold text, numbers and shapes in motion, built to work with the sound off.' },
+  { t: 'Founder & brand stories', d: 'Why the product exists, told with an AI voiceover or your own voice.' },
+  { t: 'Problem → solution', d: 'Name the pain in the first second, then show the fix. A classic that still converts.' },
+  { t: 'Offer & seasonal ads', d: 'Launches, bundles, Black Friday and holidays, ready in days instead of weeks.' },
+  { t: 'Statics & carousels', d: 'Image ads for retargeting and catalogue campaigns, matched to your video angles.' },
+];
+
+const crumbs = breadcrumbLd(BRAND.url, [
+  { name: 'Home', path: '/' },
+  { name: 'Work', path: '/work/' },
+]);
+---
+
+<Layout title={title} description={description} jsonLd={[crumbs]}>
+  <section class="page-hero s-dark">
+    <div class="glow" style="width:600px;height:600px;right:-260px;top:-300px;opacity:.12"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Work</span></nav>
+      <span class="eyebrow">Concept work</span>
+      <h1>AI video ads, <em>built to sell.</em></h1>
+      <p class="lead">
+        Six concept ads for fictional brands, each built around one angle and one hook. They show the range we
+        produce for Meta, Instagram and Facebook: from creator-style ads to premium product films.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="work-grid">
+        {
+          conceptAds.map((ad, i) => (
+            <PhoneAd ad={ad} width={300} offset={(i * 1.5) % 9} uid={`w-${ad.id}`}>
+              <figcaption>
+                <span class="tag">{ad.category}</span>
+                <h2>{ad.brand}</h2>
+                <dl>
+                  <div>
+                    <dt>Format</dt>
+                    <dd>{ad.format}</dd>
+                  </div>
+                  <div>
+                    <dt>Angle</dt>
+                    <dd>{ad.angle}</dd>
+                  </div>
+                  <div>
+                    <dt>Hook</dt>
+                    <dd>“{ad.hook}”</dd>
+                  </div>
+                </dl>
+              </figcaption>
+            </PhoneAd>
+          ))
+        }
+      </div>
+      <p class="note">
+        All brands above are fictional and made for this site. Client work is shared privately on a call, with the
+        client’s permission.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="formats-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Formats</span>
+        <h2 id="formats-title">The formats <em>we produce.</em></h2>
+        <p class="lead">
+          Every ad is delivered in 9:16 for Reels and Stories, plus 4:5 and 1:1 for Feed, with captions burned in for
+          sound-off viewing.
+        </p>
+      </div>
+      <div class="grid grid-4">
+        {
+          formats.map((f, i) => (
+            <article class="card fmt">
+              <span class="fmt-n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{f.t}</h3>
+              <p class="muted">{f.d}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Want ads like these <em>for your product?</em>" />
+</Layout>
+
+<style>
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 56px 32px;
+    justify-items: center;
+  }
+  .work-grid :global(figcaption) {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    padding: 22px 4px 0;
+  }
+  .work-grid h2 {
+    font-size: 26px;
+  }
+  .work-grid :global(.phone) {
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  dl {
+    margin: 4px 0 0;
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 12px;
+  }
+  dt {
+    color: var(--faint);
+  }
+  dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .note {
+    margin-top: 56px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--faint);
+  }
+  .fmt {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .fmt-n {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--orange-ink);
+  }
+</style>

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "w0",
+    "text": "Esta",
+    "start": 0,
+    "end": 0.4
+  },
+  {
+    "id": "w1",
+    "text": "marca",
+    "start": 0.4,
+    "end": 0.72
+  },
+  {
+    "id": "w2",
+    "text": "pegou",
+    "start": 0.72,
+    "end": 1.2
+  },
+  {
+    "id": "w3",
+    "text": "num",
+    "start": 1.2,
+    "end": 1.36
+  },
+  {
+    "id": "w4",
+    "text": "formato",
+    "start": 1.44,
+    "end": 1.92
+  },
+  {
+    "id": "w5",
+    "text": "que",
+    "start": 1.92,
+    "end": 2.16
+  },
+  {
+    "id": "w6",
+    "text": "toda",
+    "start": 2.16,
+    "end": 2.32
+  },
+  {
+    "id": "w7",
+    "text": "a",
+    "start": 2.48,
+    "end": 2.64
+  },
+  {
+    "id": "w8",
+    "text": "gente",
+    "start": 2.64,
+    "end": 2.8
+  },
+  {
+    "id": "w9",
+    "text": "já",
+    "start": 2.8,
+    "end": 2.96
+  },
+  {
+    "id": "w10",
+    "text": "tinha",
+    "start": 2.96,
+    "end": 3.28
+  },
+  {
+    "id": "w11",
+    "text": "visto.",
+    "start": 3.28,
+    "end": 3.68
+  }
+]

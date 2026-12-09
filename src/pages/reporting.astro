@@ -1,0 +1,263 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ReportMock from '../components/ReportMock.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { BRAND } from '../brand.mjs';
+import { breadcrumbLd, faqLd, icons } from '../lib/content';
+
+const title = `Meta Ads Reporting: Hook Rate, Hold Rate & ROAS Explained | ${BRAND.name}`;
+const description =
+  'How we report on Meta ads: weekly, ad by ad, with hook rate, hold rate, CTR, CPA and ROAS, plus a plain-English glossary of each metric.';
+
+const metrics = [
+  {
+    name: 'Hook rate',
+    formula: '3-second video plays ÷ impressions',
+    what: 'How many people stopped scrolling. Shows whether the first seconds of the ad work.',
+  },
+  {
+    name: 'Hold rate',
+    formula: 'ThruPlays ÷ 3-second video plays',
+    what: 'Of those who stopped, how many kept watching. Shows whether the story holds attention.',
+  },
+  {
+    name: 'Link CTR',
+    formula: 'Link clicks ÷ impressions',
+    what: 'How many people cared enough to click. Shows whether the offer and call to action land.',
+  },
+  {
+    name: 'CPA',
+    formula: 'Ad spend ÷ purchases (or leads)',
+    what: 'What one customer costs you. The number to compare with your margin.',
+  },
+  {
+    name: 'ROAS',
+    formula: 'Purchase value ÷ ad spend',
+    what: 'Revenue for every dollar spent on ads. Useful, but always read it next to your margins.',
+  },
+  {
+    name: 'Frequency',
+    formula: 'Impressions ÷ reach',
+    what: 'How often the same person sees the ad. Rising frequency with falling CTR is an early sign of fatigue.',
+  },
+];
+
+const calls = [
+  {
+    k: 'Scale',
+    cls: 'scale',
+    d: 'The ad beats your target cost per purchase with enough data behind it. We raise its budget step by step and make new versions of the winning angle.',
+  },
+  {
+    k: 'Iterate',
+    cls: 'iterate',
+    d: 'Part of the ad works. A strong hook with weak clicks, or great clicks with a weak hook. We keep what works and rebuild the rest.',
+  },
+  {
+    k: 'Pause',
+    cls: 'pause',
+    d: 'The ad had a fair test and missed. We stop spending on it and write down why, so the next batch doesn’t repeat it.',
+  },
+];
+
+const faq = [
+  {
+    q: 'How often will I get a report?',
+    a: 'Every week on Growth and Scale, every month on Starter. Each report fits on one screen and ends with next week’s plan.',
+  },
+  {
+    q: 'Do I need to give you access to my ad account?',
+    a: 'Read-only access to Meta Ads Manager is enough for reporting. If we also manage your campaigns, we ask for advertiser access through Meta Business Manager. You stay the owner either way.',
+  },
+  {
+    q: 'Why do Meta’s numbers differ from my Shopify numbers?',
+    a: 'Meta counts sales it believes your ads influenced within its attribution window, while your store counts every order. They rarely match. We show both side by side, so decisions are based on real revenue.',
+  },
+  {
+    q: 'Which metric matters most?',
+    a: 'The one closest to your business goal, usually cost per purchase compared with your margin. Hook rate, hold rate and CTR explain why an ad is winning or losing, so we know what to change.',
+  },
+];
+
+const crumbs = breadcrumbLd(BRAND.url, [
+  { name: 'Home', path: '/' },
+  { name: 'Reporting', path: '/reporting/' },
+]);
+---
+
+<Layout title={title} description={description} jsonLd={[crumbs, faqLd(faq)]}>
+  <section class="page-hero s-dark">
+    <div class="glow" style="width:600px;height:600px;left:-300px;top:-320px;opacity:.12"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Reporting</span></nav>
+      <span class="eyebrow">Reporting</span>
+      <h1>Reports that end in <em>decisions.</em></h1>
+      <p class="lead">
+        Every week you see how each ad performed, why, and what we’re doing about it. Short, honest and written in
+        plain English.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="/contact/">Get a free ad audit <Fragment set:html={icons.arrow} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <ReportMock />
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="inside-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Inside every report</span>
+        <h2 id="inside-title">Four questions, <em>answered weekly.</em></h2>
+      </div>
+      <div class="grid grid-4">
+        <article class="card q"><span class="qn">1</span><h3>What happened?</h3><p class="muted">Spend, sales, cost per purchase and ROAS for the week, compared with the week before.</p></article>
+        <article class="card q"><span class="qn">2</span><h3>Which ads did it?</h3><p class="muted">Every ad ranked, with hook rate, hold rate, CTR and CPA side by side.</p></article>
+        <article class="card q"><span class="qn">3</span><h3>Why?</h3><p class="muted">What the winners have in common: the angle, the hook, the format, the offer.</p></article>
+        <article class="card q"><span class="qn">4</span><h3>What’s next?</h3><p class="muted">Budget moves and the next batch of ads, written down before we make them.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="glossary-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Glossary</span>
+        <h2 id="glossary-title">The metrics we track, <em>in plain English.</em></h2>
+        <p class="lead">
+          Meta doesn’t show hook rate or hold rate by default. We calculate them for every video ad, because they tell
+          you why an ad wins or loses.
+        </p>
+      </div>
+      <dl class="glossary">
+        {
+          metrics.map((m) => (
+            <div class="g-row">
+              <dt>{m.name}</dt>
+              <dd>
+                <code>{m.formula}</code>
+                <p>{m.what}</p>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="calls-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The call on every ad</span>
+        <h2 id="calls-title">Scale, iterate <em>or pause.</em></h2>
+      </div>
+      <div class="grid grid-3">
+        {
+          calls.map((c) => (
+            <article class="card call">
+              <span class={`pill ${c.cls}`}>{c.k}</span>
+              <p class="muted">{c.d}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="rfaq-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="rfaq-title">Reporting <em>questions.</em></h2>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  .q,
+  .call {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .qn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--pink);
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .glossary {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .g-row {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.4fr) 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .g-row dt {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .g-row dd {
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .g-row code {
+    justify-self: start;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line-2);
+    color: var(--accent-small);
+  }
+  .g-row p {
+    color: var(--muted);
+  }
+  .pill {
+    justify-self: start;
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .pill.scale {
+    color: var(--good);
+    background: color-mix(in srgb, var(--good) 14%, transparent);
+  }
+  .pill.iterate {
+    color: var(--warn);
+    background: color-mix(in srgb, var(--warn) 14%, transparent);
+  }
+  .pill.pause {
+    color: var(--bad);
+    background: color-mix(in srgb, var(--bad) 14%, transparent);
+  }
+  @media (max-width: 640px) {
+    .g-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+</style>

@@ -1,0 +1,253 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { BRAND } from '../brand.mjs';
+import { breadcrumbLd } from '../lib/content';
+
+const title = `Get a Free Ad Audit — Contact | ${BRAND.name}`;
+const description =
+  'Send us your store or product link and get three ad angles we’d test first, free. AI video ads for Meta, Instagram and YouTube.';
+
+const crumbs = breadcrumbLd(BRAND.url, [
+  { name: 'Home', path: '/' },
+  { name: 'Contact', path: '/contact/' },
+]);
+const contactLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Get a free ad audit',
+  url: `${BRAND.url}/contact/`,
+  mainEntity: { '@id': `${BRAND.url}/#org` },
+};
+---
+
+<Layout title={title} description={description} jsonLd={[crumbs, contactLd]}>
+  <section class="page-hero contact s-dark">
+    <div class="glow" style="width:600px;height:600px;left:-280px;top:-300px;opacity:.12"></div>
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Contact</span></nav>
+        <span class="eyebrow">Free ad audit</span>
+        <h1>Let’s find your <em>winning angle.</em></h1>
+        <p class="lead">
+          Tell us what you sell. Within 48 hours we’ll reply with the three ad angles we’d test first, and an honest
+          view on whether we’re the right fit.
+        </p>
+        <ol class="next-steps">
+          <li><b>You send the form.</b> Two minutes, no call needed.</li>
+          <li><b>We study your brand.</b> Your store, reviews and current ads.</li>
+          <li><b>You get three angles.</b> Free, yours to keep, no obligation.</li>
+        </ol>
+        <p class="micro">Prefer email? <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a></p>
+      </div>
+
+      <form class="form card s-light" data-form data-endpoint={BRAND.formEndpoint} data-email={BRAND.email} novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="f-email">Work email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="f-site">Store or website</label>
+          <input id="f-site" name="website" type="url" inputmode="url" placeholder="https://" autocomplete="url" required />
+        </div>
+        <div class="field">
+          <label for="f-spend">Monthly ad spend on Meta</label>
+          <select id="f-spend" name="spend" required>
+            <option value="">Choose one</option>
+            <option>Not running ads yet</option>
+            <option>Under $1,000</option>
+            <option>$1,000 – $5,000</option>
+            <option>$5,000 – $20,000</option>
+            <option>$20,000+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-plan">Interested in</label>
+          <select id="f-plan" name="plan">
+            <option value="not-sure">Not sure yet</option>
+            <option value="launch-pack">Launch Pack</option>
+            <option value="starter">Starter</option>
+            <option value="growth">Growth</option>
+            <option value="scale">Scale</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-msg">What do you sell, and what’s the goal?</label>
+          <textarea id="f-msg" name="message" rows="4" placeholder="e.g. Skincare, 3 hero products. We want to lower our cost per purchase."></textarea>
+        </div>
+        <button class="btn" type="submit">Get my free audit</button>
+        <p class="form-note">We only use your details to reply to you. See our <a href="/privacy/">privacy policy</a>.</p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  const status = form?.querySelector<HTMLElement>('.form-status');
+  const params = new URLSearchParams(location.search);
+  const plan = params.get('plan');
+  const planSelect = form?.querySelector<HTMLSelectElement>('#f-plan');
+  if (plan && planSelect && [...planSelect.options].some((o) => o.value === plan)) planSelect.value = plan;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const endpoint = form.dataset.endpoint;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    if (endpoint) {
+      btn.disabled = true;
+      status!.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status!.textContent = 'Thanks! We’ll reply within 48 hours.';
+      } catch {
+        status!.textContent = `Something went wrong. Please email us at ${form.dataset.email}.`;
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+    // No endpoint configured: open the visitor's email app with the details filled in.
+    const body = [
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Website: ${data.website}`,
+      `Monthly ad spend: ${data.spend}`,
+      `Interested in: ${data.plan}`,
+      '',
+      data.message || '',
+    ].join('\n');
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Free ad audit request')}&body=${encodeURIComponent(body)}`;
+    status!.textContent = 'Your email app should open with the details filled in.';
+  });
+</script>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  .contact-copy {
+    display: grid;
+    gap: 0;
+  }
+  .contact-copy h1 {
+    margin-top: 20px;
+  }
+  .next-steps {
+    list-style: none;
+    margin: 36px 0 28px;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    counter-reset: n;
+  }
+  .next-steps li {
+    counter-increment: n;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    align-items: center;
+    color: var(--muted);
+  }
+  .next-steps li::before {
+    content: counter(n);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .next-steps b {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .form {
+    display: grid;
+    gap: 18px;
+  }
+  .field {
+    display: grid;
+    gap: 8px;
+  }
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line-2);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea {
+    resize: vertical;
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23a6a5ae' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 40px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--faint);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+  .form .btn {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .form-note {
+    font-size: 13px;
+    color: var(--faint);
+    text-align: center;
+  }
+  .form-status {
+    font-size: 14px;
+    color: var(--accent-small);
+    text-align: center;
+    min-height: 1em;
+  }
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

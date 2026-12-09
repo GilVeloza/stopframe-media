@@ -1,0 +1,183 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PhoneAd from '../components/PhoneAd.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { BRAND } from '../brand.mjs';
+import { videoAds } from '../lib/ads';
+import { breadcrumbLd, faqLd, icons } from '../lib/content';
+
+const title = `AI Video Ads for Shopify Stores — Meta & Instagram | ${BRAND.name}`;
+const description =
+  'Video ads for Shopify stores, made with AI from your reviews, best sellers and product pages. Tested on Meta and Instagram, reported weekly.';
+
+// Real AI-made clips (fictional brand Bruma), like the homepage carousel.
+const ads = ['bruma-ugc', 'bruma-unbox', 'bruma-demo'].map((id) => videoAds.find((a) => a.id === id)!);
+
+const inputs = [
+  { t: 'Your reviews', d: 'The exact words happy customers use become hooks and captions.' },
+  { t: 'Your best sellers', d: 'We start where demand already exists, then expand to the rest of the catalogue.' },
+  { t: 'Your product pages', d: 'Benefits, specs and objections, turned into short, visual proof.' },
+  { t: 'Your offers', d: 'Bundles, free shipping, subscriptions and launches, each with its own ad set.' },
+];
+
+const types = [
+  { t: 'Product demo', d: 'The product in action in under 15 seconds.' },
+  { t: 'UGC-style review', d: 'A creator-style ad built on real customer feedback.' },
+  { t: 'Unboxing & first look', d: 'Packaging, texture and details, close up.' },
+  { t: 'Comparison', d: 'Your product versus the usual alternative, without naming competitors.' },
+  { t: 'Bundle & offer', d: 'Clear price, clear value, clear deadline.' },
+  { t: 'Retargeting', d: 'Reviews, guarantees and FAQs for people who visited but didn’t buy.' },
+];
+
+const faq = [
+  {
+    q: 'Do you work with any Shopify store?',
+    a: 'Yes, from new stores to established brands. AI video ads make the most sense once you have a product people already buy and you’re ready to spend on Meta ads every month.',
+  },
+  {
+    q: 'Can the ads work with my product catalogue?',
+    a: 'Yes. We make video and image ads for prospecting and retargeting, and can prepare creative for catalogue and Advantage+ shopping campaigns.',
+  },
+  {
+    q: 'Do you need access to my Shopify admin?',
+    a: 'No. Your store link, product photos and reviews are enough to start. For reporting, a read-only view of orders helps us compare Meta’s numbers with real sales.',
+  },
+  {
+    q: 'Do you handle regulated products?',
+    a: 'We check every script against Meta’s advertising standards. Supplements, health and finance products have stricter rules, so we review claims with you before production.',
+  },
+];
+
+const crumbs = breadcrumbLd(BRAND.url, [
+  { name: 'Home', path: '/' },
+  { name: 'Shopify video ads', path: '/shopify-video-ads/' },
+]);
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI video ads for Shopify stores',
+  serviceType: 'Ecommerce video advertising',
+  provider: { '@id': `${BRAND.url}/#org` },
+  areaServed: 'Worldwide',
+  audience: { '@type': 'BusinessAudience', name: 'Shopify and DTC ecommerce brands' },
+  description,
+};
+---
+
+<Layout title={title} description={description} jsonLd={[crumbs, serviceLd, faqLd(faq)]}>
+  <section class="page-hero s-dark">
+    <div class="glow" style="width:600px;height:600px;right:-260px;top:-300px;opacity:.12"></div>
+    <div class="container shop-hero">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Shopify video ads</span></nav>
+        <span class="eyebrow">For Shopify stores</span>
+        <h1>Video ads for Shopify stores, <em>made with AI.</em></h1>
+        <p class="lead">
+          Built from your reviews, best sellers and product pages. Tested on Meta and Instagram. Reported on every
+          week, next to your real Shopify sales.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="/contact/">Get a free ad audit <Fragment set:html={icons.arrow} /></a>
+          <a class="btn btn--ghost" href="/pricing/">See pricing</a>
+        </div>
+      </div>
+      <div class="shop-phones">
+        {ads.map((ad, i) => <PhoneAd ad={ad} width={210} offset={i * 2.4} uid={`s-${ad.id}`} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="inputs-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Built from your store</span>
+        <h2 id="inputs-title">Your store already knows <em>what sells.</em></h2>
+        <p class="lead">We don’t start from a blank page. We start from the data and language your store already has.</p>
+      </div>
+      <div class="grid grid-4">
+        {
+          inputs.map((x) => (
+            <article class="card simple">
+              <h3>{x.t}</h3>
+              <p class="muted">{x.d}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="types-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Ad types</span>
+        <h2 id="types-title">Ecommerce ads for every stage <em>of the funnel.</em></h2>
+      </div>
+      <div class="types">
+        {
+          types.map((t) => (
+            <div class="type">
+              <h3>{t.t}</h3>
+              <p class="muted">{t.d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="sfaq-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="sfaq-title">Shopify <em>questions.</em></h2>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title="Send us your store. <em>We’ll send three angles.</em>" />
+</Layout>
+
+<style>
+  .shop-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 48px;
+    align-items: center;
+  }
+  .shop-phones {
+    display: flex;
+    gap: 14px;
+  }
+  .shop-phones :global(.phone:nth-child(2)) {
+    margin-top: 48px;
+  }
+  .simple {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .type {
+    display: grid;
+    gap: 8px;
+    padding: 26px 24px 26px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 1100px) {
+    .shop-hero {
+      grid-template-columns: 1fr;
+    }
+    .shop-phones {
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+  }
+</style>

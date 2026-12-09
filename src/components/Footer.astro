@@ -1,0 +1,128 @@
+---
+import Logo from './Logo.astro';
+import { BRAND } from '../brand.mjs';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer s-dark">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <Logo size={32} id="footer" />
+        <p class="muted">AI video ads for Meta, Instagram and YouTube, with a report every week on what’s working.</p>
+        <a class="footer-mail" href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h2>Services</h2>
+          <ul>
+            <li><a href="/#services">AI video ads</a></li>
+            <li><a href="/shopify-video-ads/">Shopify video ads</a></li>
+            <li><a href="/reporting/">Performance reporting</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-giant" aria-hidden="true">{BRAND.name}</p>
+    <div class="footer-bottom">
+      <p>© {year} {BRAND.name}. All rights reserved.</p>
+      <p>
+        Not affiliated with Meta Platforms, Inc. or Google LLC. Meta, Facebook and Instagram are trademarks of Meta
+        Platforms, Inc. YouTube is a trademark of Google LLC. Shopify is a trademark of Shopify Inc.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: 72px 0 36px;
+    overflow: hidden;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+  }
+  .footer-brand {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+    max-width: 420px;
+  }
+  .footer-brand p {
+    font-size: 15px;
+  }
+  .footer-mail {
+    font-weight: 700;
+    color: var(--pink);
+  }
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .footer-cols h2 {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 16px;
+  }
+  .footer-cols ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .footer-cols a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .footer-cols a:hover {
+    color: var(--text);
+  }
+  .footer-giant {
+    margin-top: 56px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: none;
+    font-size: clamp(40px, 10.4vw, 150px);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--cream) 8%, transparent);
+  }
+  .footer-bottom {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    font-size: 13px;
+    color: var(--faint);
+  }
+  .footer-bottom p:last-child {
+    max-width: 60ch;
+  }
+  @media (max-width: 760px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+{
+  "voz": "Fij0Q07RV232HQv4oaiV",
+  "nota": "Tomás (Stopframe Media's AI avatar, drawn «plano» look), voice Lourenço (young man from Lisbon). Same structure as @robertmckeaveney's «Stealing content…» reel, with our own script: the ad that works → the format it borrowed → the proof → the lesson → us → CTA. Facts: Penrose Skin ad (Meta Ad Library id 1115168194428868), 3:26, «Started running on 21 Oct 2026», still active on 08/12/2026 = 48 days. Final version, Gil 08/12/2026: «buen hook, buen CTA para Stopframe».",
+  "blocos": [
+    { "id": "gancho", "texto": "[excited] Este anúncio está no ar há quarenta e oito dias… e a ideia nem sequer é nova." },
+    { "id": "formato", "texto": "A marca pegou num formato que toda a gente já viu, um desenho animado com uma história, e meteu lá o produto." },
+    { "id": "prova", "texto": "Três minutos, feitos com inteligência artificial. Sem atores, sem estúdio. [impressed] E quando uma marca deixa um anúncio a correr tanto tempo… normalmente é porque está a vender." },
+    { "id": "licao", "texto": "[curious] A lição? Não precisas de reinventar a roda. Pega num formato que já funciona, mete lá o teu produto… e faz dele teu." },
+    { "id": "nos", "texto": "É isto que fazemos na Stopframe Media: anúncios com inteligência artificial, a partir de formatos que já provaram que vendem." },
+    { "id": "cta", "texto": "[excited] Queres um anúncio assim para a tua marca? Link na bio." }
+  ]
+}

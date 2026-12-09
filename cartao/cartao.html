@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stopframe Media · business card</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  /* Business card 85 × 55 mm + 3 mm bleed on every side = 91 × 61 mm per page. Keep text 3 mm inside the trim. */
+  @page { size: 91mm 61mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #777; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .card { position: relative; width: 91mm; height: 61mm; overflow: hidden; break-after: page; }
+  .card:last-child { break-after: auto; }
+  .safe { position: absolute; inset: 7mm 8mm; } /* 3 mm bleed + 4–5 mm margin */
+
+  /* Front */
+  .front { background: #0b0b0f; color: #fff; }
+  .front .glow { position: absolute; inset: 0;
+    background:
+      radial-gradient(42mm 30mm at 26% 22%, rgba(255, 46, 126, .28), transparent 70%),
+      radial-gradient(46mm 32mm at 78% 82%, rgba(255, 122, 26, .24), transparent 70%); }
+  .front .center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4.2mm; }
+  .front .mark { width: 17mm; height: 17mm; filter: drop-shadow(0 1.6mm 3mm rgba(255, 82, 72, .42)); }
+  .front .word { font-size: 13pt; font-weight: 700; letter-spacing: -0.03em; }
+
+  /* Back */
+  .back { background: #f5f5f7; color: #1d1d1f; }
+  .back .safe { display: grid; grid-template-rows: auto 1fr auto; }
+  .back .top { display: flex; align-items: center; gap: 1.8mm; font-size: 8pt; font-weight: 700; letter-spacing: -0.03em; }
+  .back .top svg { width: 5mm; height: 5mm; }
+  .back .tag { align-self: center; font-size: 14pt; font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; }
+  .back .tagsvg { display: block; width: 75mm; height: 7.94mm; overflow: visible; }
+  .back .contact { display: flex; justify-content: space-between; align-items: end; font-size: 6.8pt; line-height: 1.5; color: #6e6e73; }
+  .back .contact b { color: #1d1d1f; font-weight: 600; }
+</style>
+</head>
+<body>
+  <section class="card front">
+    <div class="glow"></div>
+    <div class="center">
+      <svg class="mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stopframe Media logo">
+        <defs><linearGradient id="g1" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF2E7E"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs>
+        <rect x="2.5" y="2.5" width="27" height="27" rx="8" fill="url(#g1)"/>
+        <rect x="10" y="9" width="4.2" height="14" rx="2.1" fill="#fff"/>
+        <rect x="17.8" y="9" width="4.2" height="14" rx="2.1" fill="#fff"/>
+      </svg>
+      <div class="word">Stopframe Media</div>
+    </div>
+  </section>
+
+  <section class="card back">
+    <div class="safe">
+      <div class="top">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><linearGradient id="g2" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF2E7E"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs>
+          <rect x="2.5" y="2.5" width="27" height="27" rx="8" fill="url(#g2)"/>
+          <rect x="10" y="9" width="4.2" height="14" rx="2.1" fill="#fff"/>
+          <rect x="17.8" y="9" width="4.2" height="14" rx="2.1" fill="#fff"/>
+        </svg>
+        Stopframe Media
+      </div>
+      <div class="tag">
+        <svg class="tagsvg" viewBox="0 0 283.5 30" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Video that stops the scroll.">
+          <defs><linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="250" y2="0"><stop offset="0" stop-color="#FF2E7E"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs>
+          <text id="tl" x="0" y="21" font-family="Plus Jakarta Sans" font-size="18.67" font-weight="700" letter-spacing="-0.56" fill="#1d1d1f">Video that <tspan fill="url(#g4)">stops</tspan> the scroll.</text>
+        </svg>
+      </div>
+      <script>
+        // The gradient runs exactly across the word "stops" once the font has loaded.
+        document.fonts.ready.then(() => {
+          const t = document.getElementById('tl');
+          const start = t.getStartPositionOfChar(11).x;
+          const len = t.getSubStringLength(11, 5);
+          const g = document.getElementById('g4');
+          g.setAttribute('x1', start);
+          g.setAttribute('x2', start + len);
+          document.body.dataset.ready = '1';
+        });
+      </script>
+      <div class="contact">
+        <div><b>stopframe.media</b><br>hello@stopframe.media</div>
+        <div>@stopframemedia</div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,248 @@
+---
+// 16:9 in-stream concept ad (fictional brand) with a skip countdown. Pure CSS, 9 s loop.
+import { conceptAds } from '../lib/ads';
+import { productSvg } from '../lib/products';
+
+interface Props {
+  id?: string;
+  offset?: number;
+  class?: string;
+}
+
+const { id = 'sneaker', offset = 0, class: className = '' } = Astro.props;
+const ad = conceptAds.find((a) => a.id === id)!;
+const svg = productSvg(ad.product, `yt-${ad.id}`, { p1: ad.p1, p2: ad.p2, label: ad.label, sub: ad.labelSub });
+const style = `--c1:${ad.c1};--c2:${ad.c2};--ink:${ad.ink};--pop:${ad.pop};--off:${-offset}s`;
+---
+
+<figure class:list={['yt', className]} style={style} data-phone>
+  <div class="frame" role="img" aria-label={`Concept 16:9 in-stream video ad for ${ad.brand} (fictional brand): “${ad.hook}” ${ad.captions[1]}. ${ad.offer}. The brand and hook appear before the skip button.`}>
+    <div class="scene" aria-hidden="true">
+      <p class="hook">{ad.hook}</p>
+      <p class="sub">{ad.captions[1]}</p>
+      <div class="prod" set:html={svg} />
+      <div class="brandcard">
+        <span class="bav">{ad.brand.charAt(0)}</span>
+        <span><b>{ad.offer}</b><small>{ad.brand} · {ad.offerSub}</small></span>
+        <em>{ad.cta}</em>
+      </div>
+    </div>
+    <div class="ui" aria-hidden="true">
+      <span class="adlabel">Ad · 0:15 · {ad.brand}</span>
+      <span class="skip">
+        <i style="--k:0">Skip in 5</i><i style="--k:1">Skip in 4</i><i style="--k:2">Skip in 3</i><i style="--k:3">Skip in 2</i><i style="--k:4">Skip in 1</i><i class="go">Skip ›</i>
+      </span>
+      <span class="prog"><i></i></span>
+    </div>
+  </div>
+  <slot />
+</figure>
+
+<style>
+  .yt {
+    --loop: 9s;
+    margin: 0;
+    width: 100%;
+    padding: 10px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #26262d, #0b0b0e 40%);
+    border: 2px solid var(--ink, #121212);
+    border-color: #121212;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  }
+  .frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    container-type: inline-size;
+    background: radial-gradient(90% 120% at 70% 50%, color-mix(in srgb, var(--c1) 80%, #fff 6%), var(--c2));
+    color: #fff;
+  }
+  .hook {
+    position: absolute;
+    left: 6%;
+    top: 22%;
+    width: 46%;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 6.2cqw;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+    animation: hook var(--loop) cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+    animation-delay: var(--off);
+  }
+  .sub {
+    position: absolute;
+    left: 6%;
+    top: 58%;
+    width: 44%;
+    margin: 0;
+    font-size: 2.2cqw;
+    opacity: 0.85;
+    animation: hook var(--loop) ease infinite both;
+    animation-delay: calc(0.4s + var(--off));
+  }
+  .prod {
+    position: absolute;
+    right: 4%;
+    top: 8%;
+    width: 46%;
+    filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.45));
+    animation: prod var(--loop) cubic-bezier(0.7, 0, 0.2, 1) infinite both;
+    animation-delay: var(--off);
+  }
+  .prod :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .brandcard {
+    position: absolute;
+    left: 5%;
+    bottom: 13%;
+    display: flex;
+    align-items: center;
+    gap: 1.6cqw;
+    padding: 1.4cqw 1.6cqw;
+    border-radius: 1.4cqw;
+    background: rgba(255, 255, 255, 0.96);
+    color: #121212;
+    animation: card var(--loop) ease infinite both;
+    animation-delay: var(--off);
+  }
+  .bav {
+    display: grid;
+    place-items: center;
+    width: 4.4cqw;
+    height: 4.4cqw;
+    border-radius: 50%;
+    background: var(--pop);
+    color: #fff;
+    font-weight: 800;
+    font-size: 2cqw;
+  }
+  .brandcard b {
+    display: block;
+    font-size: 2cqw;
+    line-height: 1.1;
+  }
+  .brandcard small {
+    display: block;
+    font-size: 1.4cqw;
+    color: #55524c;
+  }
+  .brandcard em {
+    margin-left: 1cqw;
+    padding: 1cqw 1.8cqw;
+    border-radius: 99px;
+    background: #0866ff;
+    color: #fff;
+    font-style: normal;
+    font-weight: 800;
+    font-size: 1.6cqw;
+  }
+  .ui {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .adlabel {
+    position: absolute;
+    left: 2%;
+    bottom: 4%;
+    padding: 0.4cqw 1cqw;
+    border-radius: 0.6cqw;
+    background: rgba(0, 0, 0, 0.55);
+    font-size: 1.5cqw;
+    font-weight: 600;
+  }
+  .skip {
+    position: absolute;
+    right: 0;
+    bottom: 13%;
+    width: 15cqw;
+    height: 5cqw;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-right: 0;
+  }
+  .skip i {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-style: normal;
+    font-size: 1.8cqw;
+    font-weight: 600;
+    opacity: 0;
+    animation: tick var(--loop) steps(1) infinite;
+    animation-delay: calc(var(--k) * 1s + var(--off));
+  }
+  .skip .go {
+    font-size: 2cqw;
+    font-weight: 800;
+    animation: skipgo var(--loop) steps(1) infinite both;
+    animation-delay: var(--off);
+  }
+  .prog {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0.7cqw;
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .prog i {
+    display: block;
+    height: 100%;
+    background: #ffcc00;
+    transform-origin: left;
+    animation: progress var(--loop) linear infinite both;
+    animation-delay: var(--off);
+  }
+
+  .yt:global(.is-paused),
+  .yt:global(.is-paused) * {
+    animation-play-state: paused !important;
+  }
+
+  @keyframes hook {
+    0% { opacity: 0; translate: 0 12%; }
+    5%, 60% { opacity: 1; translate: 0 0; }
+    66%, 100% { opacity: 0; translate: 0 -8%; }
+  }
+  @keyframes prod {
+    0% { transform: translateX(40%) rotate(-8deg); opacity: 0; }
+    8% { transform: translateX(0) rotate(-4deg); opacity: 1; }
+    60% { transform: translateX(-3%) rotate(-1deg) scale(1.04); opacity: 1; }
+    70%, 100% { transform: translateX(-4%) rotate(0) scale(0.96); opacity: 1; }
+  }
+  @keyframes card {
+    0%, 62% { opacity: 0; translate: 0 20%; }
+    68%, 97% { opacity: 1; translate: 0 0; }
+    100% { opacity: 0; }
+  }
+  @keyframes tick {
+    0% { opacity: 1; }
+    11.1%, 100% { opacity: 0; }
+  }
+  @keyframes skipgo {
+    0% { opacity: 0; }
+    55.5%, 100% { opacity: 1; }
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .yt * {
+      animation: none !important;
+    }
+    .skip i { opacity: 0; }
+    .skip .go { opacity: 1; }
+    .brandcard { opacity: 1; }
+  }
+</style>

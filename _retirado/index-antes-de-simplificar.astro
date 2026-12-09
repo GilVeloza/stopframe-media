@@ -1,0 +1,1094 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PhoneAd from '../components/PhoneAd.astro';
+import ReportMock from '../components/ReportMock.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PricingCards from '../components/PricingCards.astro';
+import ContentPhone from '../components/ContentPhone.astro';
+import YouTubeAd from '../components/YouTubeAd.astro';
+import { BRAND } from '../brand.mjs';
+import { conceptAds, videoAds } from '../lib/ads';
+import { icons, services, audiences, homeFaq, faqLd, offer, contentFormats, contentWeek, contentPlan } from '../lib/content';
+import type { ContentKind } from '../components/ContentPhone.astro';
+
+const formatKinds: ContentKind[] = ['avatar', 'explainer', 'series', 'poll', 'story', 'trend'];
+
+const byId = Object.fromEntries(conceptAds.map((a) => [a.id, a]));
+// Hero reel: real AI-made clips (fictional brands Bruma and Forja), labelled "Made with AI" on screen.
+const reel = videoAds;
+// Starting arc before the script takes over (also the layout without JavaScript): k = slot from the centre.
+const reelArc = reel.map((ad, i) => ({ ad, k: i > reel.length / 2 ? i - reel.length : i }));
+const workAds = ['serum', 'sneaker', 'coffee', 'pet', 'candle', 'headphones', 'hairoil', 'bottle'].map((id) => byId[id]);
+
+const title = `AI Video Ads & Daily Content | ${BRAND.name}`;
+const description =
+  'AI video ads for Meta, Instagram and YouTube, plus daily brand content: AI UGC, explainers, series and polls. Weekly reports on what sells.';
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI video ads and daily social content for Meta, Instagram and YouTube',
+  serviceType: 'AI video advertising and social media content production',
+  provider: { '@id': `${BRAND.url}/#org` },
+  areaServed: 'Worldwide',
+  description,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.title, description: s.text },
+    })),
+  },
+};
+
+const stats = [
+  { big: '8–40+', label: 'new ads a month', text: 'Depending on your plan. Every one with its own hook or script.' },
+  { big: '30', label: 'posts a month', text: 'With Daily Content: one a day, planned a month ahead and approved by you.' },
+  { big: '3', label: 'platforms', text: 'Meta, Instagram and YouTube, in every size they need: 9:16, 4:5, 1:1 and 16:9.' },
+  { big: 'Weekly', label: 'performance report', text: 'A clear call on every ad: scale, iterate or pause.' },
+];
+
+const steps = [
+  {
+    title: 'Research',
+    text: 'We read your reviews, comments, competitor ads in the Meta Ad Library and your account history, and collect the exact words your customers use.',
+    tags: ['Reviews', 'Ad Library', 'Customer language'],
+  },
+  {
+    title: 'Strategy',
+    text: 'Angles, hooks and scripts. You approve every concept once, before anything is produced.',
+    tags: ['Angles', 'Hooks', 'You approve'],
+  },
+  {
+    title: 'Production',
+    text: 'AI video, avatars and voice, finished by human editors, checked against your brand rules and cut for every placement.',
+    tags: ['AI video', 'Human edit', '9:16 · 4:5 · 1:1 · 16:9'],
+  },
+  {
+    title: 'Launch & publish',
+    text: 'Ads go live in structured batches, so each test answers one clear question. Organic posts go out on the calendar you approved.',
+    tags: ['Ad batches', 'Daily posts'],
+  },
+  {
+    title: 'Report & repeat',
+    text: 'A weekly ad report and a monthly content report, then the next batch: more of what works, less of what doesn’t.',
+    tags: ['Weekly report', 'Scale · Iterate · Pause'],
+  },
+];
+---
+
+<Layout title={title} description={description} jsonLd={[serviceLd, faqLd(homeFaq)]}>
+  <!-- HERO -->
+  <section class="hero s-dark">
+    <div class="reel" role="group" aria-label="AI-made video ads for fictional brands" data-reel>
+      {reelArc.map(({ ad, k }) => <PhoneAd ad={ad} width={176} uid={`r-${ad.id}`} class="r" lazy style={`--k:${k};--k2:${k * k}`} />)}
+    </div>
+
+    <div class="container hero-copy">
+      <p class="eyebrow eyebrow--muted">Paid ads · Daily content · Meta, Instagram &amp; YouTube</p>
+      <h1>Video that <em>stops</em> the scroll.</h1>
+      <p class="lead">
+        Performance video ads for Meta, Instagram and YouTube, and, if you want it, a post a day for your brand’s
+        channels. Researched, produced with AI, finished by editors and measured every week.
+      </p>
+      <div class="btn-row btn-row--center">
+        <a class="btn" href="/contact/">Get a free ad audit <Fragment set:html={icons.arrow} /></a>
+        <a class="btn btn--ghost" href="#work">See the work</a>
+      </div>
+
+      <div class="feature s-light">
+        <div class="feature-left">
+          <p class="f-line">Ads monthly.</p>
+          <p class="f-line f-block">Content daily.</p>
+          <p class="f-line f-small">Reports every week.</p>
+          <a class="f-link" href="#how">
+            <svg viewBox="0 0 120 60" aria-hidden="true"><path d="M4 44 C 30 58, 70 54, 98 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path><path d="M84 18 L99 15 L102 31" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            See how it works
+          </a>
+        </div>
+        <div class="feature-right">
+          <PhoneAd ad={byId.bottle} width={230} offset={1} uid="feat" />
+          <span class="chip chip-a"><i></i>Week 4 report ready</span>
+          <span class="chip chip-b">Hook A vs Hook B</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER: PAID + ORGANIC -->
+  <section class="section s-light" aria-labelledby="offer-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">What we do</span>
+        <h2 id="offer-title">Ads that sell. <em>Content that stays.</em></h2>
+        <p class="lead">
+          Two services, one creative team. Start with paid ads, add daily organic content when you want your feed to
+          work as hard as your ad account.
+        </p>
+      </div>
+      <div class="offer">
+        {
+          offer.map((o) => (
+            <article class:list={['card', 'offer-card', `offer-${o.key}`]}>
+              <span class="tag">{o.tag}</span>
+              <h3>{o.title}</h3>
+              <p class="muted">{o.text}</p>
+              <ul class="check-list">
+                {o.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+              <a class="more" href={o.href}>
+                {o.cta} <Fragment set:html={icons.arrow} />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="section section--tight s-light" aria-labelledby="get-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">What you get</span>
+        <h2 id="get-title">More winning ads. <em>Less guessing.</em></h2>
+      </div>
+      <div class="grid grid-4">
+        {
+          stats.map((s) => (
+            <article class="card stat">
+              <span class="stat-big">{s.big}</span>
+              <span class="stat-label">{s.label}</span>
+              <p class="muted">{s.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <figure class="promise s-dark">
+        <blockquote>
+          “We don’t promise a ROAS. We promise the work: the research, the volume and an honest read on <em>every single ad.</em>”
+        </blockquote>
+        <figcaption>The {BRAND.name} promise</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section s-light work" id="work" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">The work</span>
+        <h2 id="work-title">Every angle. <em>Every format.</em></h2>
+        <p class="lead">
+          One winning ad wears out. A steady mix of angles, hooks and formats keeps your costs down. Here’s the range,
+          made for fictional brands.
+        </p>
+      </div>
+      <div class="panel panel--grad">
+        <p class="panel-title">New concepts, delivered every month.</p>
+        <div class="work-grid">
+          {workAds.map((ad, i) => <PhoneAd ad={ad} width={260} offset={(i * 1.9) % 9} uid={`w-${ad.id}`} />)}
+        </div>
+      </div>
+      <div class="btn-row btn-row--center work-more">
+        <a class="btn btn--ghost" href="/work/">See every format <Fragment set:html={icons.arrow} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <section class="section section--tight s-light" id="platforms" aria-labelledby="platforms-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Meta, Instagram &amp; YouTube</span>
+        <h2 id="platforms-title">One idea. <em>Every placement.</em></h2>
+        <p class="lead">
+          Each concept is cut for where it runs: vertical for Reels, Stories and Shorts, wide for YouTube in-stream,
+          with the hook and the brand inside the first five seconds.
+        </p>
+      </div>
+      <div class="platforms">
+        <div class="pf-tall">
+          <PhoneAd ad={byId.sneaker} width={250} offset={0} uid="pf-v" />
+          <p class="pf-cap"><b>9:16</b> Reels · Stories · Shorts</p>
+        </div>
+        <div class="pf-wide">
+          <YouTubeAd id="sneaker" />
+          <p class="pf-cap"><b>16:9</b> YouTube in-stream · skippable after 5 seconds</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY CONTENT -->
+  <section class="section s-dark" id="content" aria-labelledby="content-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Daily content · optional</span>
+        <h2 id="content-title">A post a day. <em>A feed that never goes quiet.</em></h2>
+        <p class="lead">
+          Ads bring people in. Content makes them stay, follow and come back. We plan, produce and publish a month of
+          organic video for Instagram, Facebook and YouTube Shorts, in the formats your audience actually watches.
+        </p>
+      </div>
+      <div class="formats">
+        {
+          contentFormats.map((f, i) => (
+            <article class="card format">
+              <div class="format-visual">
+                <ContentPhone kind={formatKinds[i]} width={200} offset={(i * 1.4) % 9} uid={`cf-${i}`} />
+              </div>
+              <span class="num-label">/{String(i + 1).padStart(2, '0')}</span>
+              <h3>{f.title}</h3>
+              <p class="muted">{f.text}</p>
+              <p class="format-ex">{f.example}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="formats-note">Concepts for a fictional brand. AI avatars are always labelled as AI, never presented as real customers.</p>
+
+      <div class="week" aria-labelledby="week-title">
+        <div class="week-head">
+          <h3 id="week-title">What a week looks like</h3>
+          <p class="muted">A sample calendar for a skincare brand. You approve the month before we produce it.</p>
+        </div>
+        <ol class="week-days">
+          {
+            contentWeek.map((d) => (
+              <li>
+                <span class="wd">{d.day}</span>
+                <span class="tag">{d.format}</span>
+                <b>{d.title}</b>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="week-cta">
+          <p>
+            <b>{contentPlan.name}</b> from <b class="hl">{contentPlan.price}{contentPlan.period}</b>, on its own or added to any
+            ad plan.
+          </p>
+          <a class="btn" href="/contact/?plan=daily-content">{contentPlan.cta} <Fragment set:html={icons.arrow} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI + PEOPLE -->
+  <section class="section section--tight s-light" aria-labelledby="ai-title">
+    <div class="container">
+      <div class="panel panel--blue ai">
+        <div class="ai-head">
+          <h2 id="ai-title">AI-made. <span class="ai-o">Human-approved.</span></h2>
+          <p>
+            AI gives us speed and range: studio-quality product shots, creators, voiceovers and motion in days, not
+            weeks. People give it judgment. Nothing ships without passing your brand rules.
+          </p>
+        </div>
+        <div class="ai-cards">
+          <article><span class="num-label">/01</span><h3>Strategists write it</h3><p>Every ad starts as a brief with one angle and one hook to test.</p></article>
+          <article><span class="num-label">/02</span><h3>AI renders it</h3><p>The latest video, avatar and voice models do the heavy lifting of production.</p></article>
+          <article><span class="num-label">/03</span><h3>Editors finish it</h3><p>Timing, captions, sound and brand checks, frame by frame.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section s-light" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Services</span>
+        <h2 id="services-title">Ads and content, <em>one team.</em></h2>
+        <p class="lead">
+          Strategy, AI production, publishing and reporting under one roof. Every ad and every post has a job, and a
+          number that tells us whether it did it.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {
+          services.map((s, i) => (
+            <article class="card service">
+              <span class="num-label">/{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <p class="muted">{s.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section s-dark" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2 id="how-title">From research to report. <em>Every month.</em></h2>
+        <p class="lead">One kickoff call and one approval round a month. After that, ads, posts and reports arrive on schedule.</p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li class:list={['card', 'step', { 'card--hl': i === 0 }]}>
+              <span class="step-n">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p class="muted">{s.text}</p>
+              <div class="step-tags">
+                {s.tags.map((t) => (
+                  <span class="tag">{t}</span>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="cycle"><span>Monthly cycle · Weekly reports</span></p>
+    </div>
+  </section>
+
+  <!-- REPORTING -->
+  <section class="section s-dark reporting" aria-labelledby="reporting-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow eyebrow--pill">Reporting</span>
+        <h2 id="reporting-title">Know which ad is <em>paying for itself.</em></h2>
+        <p class="lead">
+          A short weekly report that ends in decisions, not just charts: what to scale, what to fix and what we’re
+          making next.
+        </p>
+      </div>
+      <ReportMock />
+      <ul class="report-points">
+        <li>Hook rate, hold rate, CTR, CPA and ROAS for every ad</li>
+        <li>Platform numbers next to your store’s numbers</li>
+        <li>Organic reach, watch time, shares and follows</li>
+        <li>A clear call on each ad and next week’s plan</li>
+      </ul>
+      <div class="btn-row btn-row--center">
+        <a class="btn btn--ghost" href="/reporting/">How we report <Fragment set:html={icons.arrow} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCES -->
+  <section class="section s-light" aria-labelledby="who-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Who it’s for</span>
+        <h2 id="who-title">Any product. <em>One standard.</em></h2>
+        <p class="lead">If you sell something people can want, we can build ads for it. These are the businesses we help most.</p>
+      </div>
+      <div class="grid grid-4">
+        {
+          audiences.map((a) => (
+            <article class="card audience">
+              <span class="icon-badge" set:html={icons[a.icon as keyof typeof icons]} />
+              <h3>{a.title}</h3>
+              <p class="muted">{a.text}</p>
+              {a.href && (
+                <a class="more" href={a.href}>
+                  Learn more <Fragment set:html={icons.arrow} />
+                </a>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section s-light section--line" id="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Pricing</span>
+        <h2 id="pricing-title">Simple plans. <em>No lock-in.</em></h2>
+        <p class="lead">Pick a monthly ad volume, add daily content if you want it. Upgrade, downgrade or cancel any month.</p>
+      </div>
+      <PricingCards />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section s-light section--line" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">Questions, <em>answered.</em></h2>
+      </div>
+      <Faq items={homeFaq} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<script>
+  // Hero carousel: the phones roll past like a wheel. Each phone's tilt and drop follow its distance
+  // from the centre; only the phones on screen play their video. Hover pauses; reduced motion keeps
+  // the static arc with posters.
+  const reel = document.querySelector<HTMLElement>('[data-reel]');
+  if (reel) {
+    const items = Array.from(reel.querySelectorAll<HTMLElement>('.r'));
+    const vids = items.map((el) => el.querySelector('video'));
+    const playing = items.map(() => false);
+    const N = items.length;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = reel.clientWidth;
+    let S = items[0].offsetWidth + 16;
+    let offset = 0;
+    let speed = 0;
+    let target = 1;
+    let inView = true;
+    let last = 0;
+    let raf = 0;
+
+    const setPlay = (i: number, on: boolean) => {
+      const v = vids[i];
+      if (!v || playing[i] === on) return;
+      playing[i] = on;
+      if (on) v.play().catch(() => {});
+      else v.pause();
+    };
+
+    const place = () => {
+      const L = N * S;
+      const half = W / 2;
+      for (let i = 0; i < N; i++) {
+        let x = (((i * S - offset) % L) + L) % L;
+        if (x >= L / 2) x -= L;
+        const d = x / half;
+        const c = Math.max(-1.7, Math.min(1.7, d));
+        const y = Math.min(c * c * 30, 80);
+        items[i].style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(c * 8).toFixed(2)}deg)`;
+        const vis = Math.abs(x) < half + S;
+        items[i].style.visibility = vis ? '' : 'hidden';
+        setPlay(i, vis && inView && !reduce);
+      }
+    };
+
+    const pxPerSec = () => (W < 640 ? 26 : 34);
+    const tick = (t: number) => {
+      const dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
+      last = t;
+      speed += (target - speed) * Math.min(dt * 4, 1);
+      offset += speed * pxPerSec() * dt;
+      place();
+      raf = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (reduce || raf || !inView || document.hidden) return;
+      last = 0;
+      raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    place();
+    start();
+    reel.addEventListener('mouseenter', () => (target = 0));
+    reel.addEventListener('mouseleave', () => (target = 1));
+    window.addEventListener('resize', () => {
+      W = reel.clientWidth;
+      S = items[0].offsetWidth + 16;
+      place();
+    });
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) start();
+      else stop();
+      place();
+    }).observe(reel);
+  }
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 36px 0 clamp(64px, 8vw, 104px);
+    overflow: hidden;
+  }
+  /* Hero carousel: phones travel along an arc like a wheel (script below). */
+  .reel {
+    --rw: 176px;
+    position: relative;
+    height: calc(var(--rw) * 1.84 + 64px);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  }
+  .reel :global(.r) {
+    --w: var(--rw) !important;
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    margin-left: calc(var(--rw) / -2);
+    transform: translateX(calc(var(--k) * (var(--rw) + 16px))) translateY(calc(var(--k2) * 5px)) rotate(calc(var(--k) * 3deg));
+    will-change: transform;
+  }
+
+  .hero-copy {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+  .hero-copy h1 {
+    max-width: 15ch;
+  }
+  .hero-copy h1 em {
+    display: inline;
+  }
+  .hero-copy .lead {
+    margin-inline: auto;
+  }
+
+  .feature {
+    margin-top: 40px;
+    width: 100%;
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--cream);
+    text-align: left;
+    box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9);
+  }
+  .feature-left {
+    display: grid;
+    align-content: center;
+    gap: 6px;
+    padding: clamp(28px, 5vw, 56px);
+    color: var(--ink);
+  }
+  .f-line {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(34px, 4.6vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+  .f-block {
+    justify-self: start;
+    padding: 2px 14px 8px;
+    background: var(--grad);
+    color: #fff;
+    border: 2px solid var(--ink);
+  }
+  .f-small {
+    margin-top: 14px;
+    font-size: clamp(22px, 2.6vw, 30px);
+    letter-spacing: -0.03em;
+  }
+  .f-link {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .f-link svg {
+    width: 64px;
+    flex: none;
+    transform: scaleY(-1);
+  }
+  .feature-right {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 36px 24px;
+    background: var(--grad);
+    min-height: 460px;
+  }
+  .chip {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 var(--ink);
+    animation: float 6s ease-in-out infinite;
+  }
+  .chip i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1f9d55;
+  }
+  .chip-a {
+    left: 16px;
+    bottom: 40px;
+  }
+  .chip-b {
+    right: 16px;
+    top: 40px;
+    background: var(--pink);
+    animation-delay: -3s;
+  }
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+  }
+
+  /* ---------- Stats & promise ---------- */
+  .stat {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  .stat-big {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(40px, 4.4vw, 54px);
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+    color: var(--accent-text);
+    margin-bottom: 6px;
+  }
+  .promise {
+    margin: 28px 0 0;
+    padding: clamp(32px, 6vw, 64px);
+    border-radius: calc(var(--radius) + 6px);
+    text-align: center;
+  }
+  .promise blockquote {
+    margin: 0 auto;
+    max-width: 22ch;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+  .promise blockquote em {
+    font-style: normal;
+    color: var(--pink);
+  }
+  .promise figcaption {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* ---------- Work ---------- */
+  .work-grid {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    justify-items: center;
+  }
+  .work-grid :global(.phone) {
+    border-color: var(--ink);
+    border-width: 2px;
+  }
+  .work-more {
+    margin-top: 32px;
+  }
+
+  /* ---------- AI panel ---------- */
+  .ai {
+    display: grid;
+    gap: 32px;
+    padding: clamp(28px, 5vw, 56px);
+  }
+  .ai-head {
+    display: grid;
+    gap: 16px;
+    text-align: center;
+    justify-items: center;
+  }
+  .ai-head h2 {
+    color: #fff;
+  }
+  .ai-o {
+    display: inline-block;
+    padding: 0 0.18em 0.06em;
+    background: var(--pink);
+    color: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    transform: rotate(-1.5deg);
+  }
+  .ai-head p {
+    max-width: 62ch;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 18px;
+  }
+  .ai-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+  }
+  .ai-cards article {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 24px;
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .ai-cards p {
+    color: #55524c;
+    font-size: 15px;
+  }
+
+  /* ---------- Services / audiences ---------- */
+  .service,
+  .audience {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .audience .icon-badge {
+    margin-bottom: 4px;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--accent-small);
+    text-decoration: none;
+    margin-top: 4px;
+  }
+  .more :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* ---------- Steps ---------- */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 16px;
+  }
+  .step {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .step:first-child {
+    grid-column: 1 / -1;
+    background: color-mix(in srgb, var(--pink) 9%, var(--card-bg));
+  }
+  .step-n {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .step p {
+    font-size: 15px;
+    max-width: 70ch;
+  }
+  .step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .cycle {
+    margin-top: 32px;
+    text-align: center;
+  }
+  .cycle span {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid var(--pink);
+    border-radius: 6px;
+    color: var(--pink);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Reporting ---------- */
+  .reporting {
+    border-top: 1px solid var(--line);
+  }
+  .reporting :global(.report) {
+    border-color: var(--line-2);
+    box-shadow:
+      -40px 40px 120px -60px rgba(255, 46, 126, 0.45),
+      40px 40px 120px -60px rgba(255, 122, 26, 0.5);
+  }
+  .report-points {
+    list-style: none;
+    margin: 32px 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+  }
+  .report-points li {
+    padding: 16px 18px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .report-points li::before {
+    content: '✓';
+    color: var(--pink);
+    margin-right: 10px;
+    font-weight: 800;
+  }
+
+  /* ---------- Offer (paid + organic) ---------- */
+  .offer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 20px;
+  }
+  .offer-card {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    justify-items: start;
+    padding: clamp(24px, 3.6vw, 36px);
+  }
+  .offer-card h3 {
+    font-size: clamp(26px, 3vw, 34px);
+  }
+  .offer-card .check-list {
+    font-size: 15px;
+  }
+  .offer-ads {
+    border-top: 8px solid var(--orange);
+  }
+  .offer-content {
+    border-top: 8px solid var(--pink);
+  }
+
+  /* ---------- Platforms ---------- */
+  .platforms {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .platforms :global(.phone) {
+    border: 2px solid var(--ink);
+  }
+  .pf-wide {
+    display: grid;
+    gap: 14px;
+  }
+  .pf-cap {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .pf-wide .pf-cap {
+    margin-top: 0;
+  }
+  .pf-cap b {
+    margin-right: 6px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 12px;
+  }
+
+  /* ---------- Daily content ---------- */
+  .formats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 18px;
+  }
+  .format {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .format-visual {
+    display: grid;
+    place-items: center;
+    margin: -8px -8px 8px;
+    padding: 28px 16px;
+    border-radius: calc(var(--radius) - 4px);
+    background: var(--grad);
+  }
+  .format:nth-child(2n) .format-visual {
+    background: var(--orange-deep);
+  }
+  .format-ex {
+    margin-top: 4px;
+    padding-left: 12px;
+    border-left: 3px solid var(--pink);
+    font-size: 15px;
+    font-style: italic;
+  }
+  .formats-note {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--faint);
+    text-align: center;
+  }
+  .week {
+    margin-top: 48px;
+    padding: clamp(22px, 4vw, 40px);
+    border-radius: calc(var(--radius) + 6px);
+    border: 1px solid var(--line-2);
+    display: grid;
+    gap: 24px;
+  }
+  .week-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+  }
+  .week-head h3 {
+    font-size: clamp(24px, 2.8vw, 32px);
+  }
+  .week-days {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .week-days li {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    justify-items: start;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--cream) 6%, transparent);
+    border: 1px solid var(--line-2);
+    font-size: 14px;
+  }
+  .week-days .wd {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--pink);
+  }
+  .week-days .tag {
+    font-size: 11px;
+  }
+  .week-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .week-cta p {
+    font-size: 17px;
+  }
+
+  @media (max-width: 1080px) {
+    .week-days {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(150px, 1fr);
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scroll-snap-type: x mandatory;
+    }
+    .week-days li {
+      scroll-snap-align: start;
+    }
+  }
+  @media (max-width: 760px) {
+    .platforms {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+    .pf-wide {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .work-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .work-grid :global(.phone) {
+      width: 100%;
+    }
+  }
+  @media (max-width: 820px) {
+    .feature {
+      grid-template-columns: 1fr;
+    }
+    .feature-right {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .reel {
+      --rw: 132px;
+    }
+    .work-grid {
+      gap: 10px;
+    }
+    .chip-a {
+      left: 10px;
+      bottom: 16px;
+    }
+    .chip-b {
+      right: 10px;
+      top: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chip {
+      animation: none;
+    }
+  }
+</style>

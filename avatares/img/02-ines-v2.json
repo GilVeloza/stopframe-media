@@ -1,0 +1,30 @@
+[
+  {
+    "created_at": "2026-12-08T17:46:08.465041Z",
+    "display_name": "Higgsfield Soul 2.0",
+    "id": "be7a7232-65d5-4915-8ce6-b8a046eeab04",
+    "job_type": "text2image_soul_v2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_174608_be7a7232-65d5-4915-8ce6-b8a046eeab04_min.webp",
+    "params": {
+      "batch_size": 1,
+      "enhance_prompt": false,
+      "height": 2048,
+      "prompt": "Inês, 29-year-old Portuguese woman, content strategist, shoulder-length chestnut hair tucked behind one ear, small gold hoops, cream linen shirt, bright minimal home studio with warm wood shelf and soft beige tones behind her. clean vertical portrait photograph taken with a phone front camera at eye level, chest-up framing, looking straight into the lens, mouth closed with a slight natural smile, nothing in the mouth, relaxed shoulders, real skin texture, natural soft window light, shallow depth of field, photorealistic. The image is only the photo: no app interface, no buttons, no icons, no captions, no text anywhere, no logos, no prints on clothing, no watermark",
+      "quality": "1080p",
+      "seed": 334234,
+      "style": {
+        "id": "3db34ab5-3439-4317-9e03-08dc30852e69",
+        "name": "General",
+        "strength": null,
+        "url": "https://cdn.higgsfield.ai/soul-v2-style/f33d85f2-6521-4fa8-8e8f-894cfbdee578.webp"
+      },
+      "style_id": "3db34ab5-3439-4317-9e03-08dc30852e69",
+      "style_strength": null,
+      "use_relax": false,
+      "use_sage_attention": false,
+      "width": 1152
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_174608_be7a7232-65d5-4915-8ce6-b8a046eeab04.png",
+    "status": "completed"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "created_at": "2026-12-08T18:02:17.303133Z",
+    "display_name": "Text to Speech V2",
+    "id": "a58c0e56-8800-4b40-becf-e7f470fbf3ca",
+    "job_type": "text2speech_v2",
+    "min_result_url": null,
+    "params": {
+      "batch_size": 1,
+      "model": "elevenlabs",
+      "prompt": "Esta marca pegou num formato que toda a gente já tinha visto.",
+      "voice": {
+        "age": "young",
+        "gender": "male",
+        "id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
+        "name": "Leo",
+        "source": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice_preset/preview/65169043-8bf9-403e-84e4-0eb6262026fd.mp3",
+        "supported_models": [
+          "elevenlabs",
+          "minimax",
+          "seed_speech",
+          "qwen_audio"
+        ],
+        "thumbnail_url": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/thumbnail/bbf6963e-a335-40e8-b9f5-8b0127914e30.webp",
+        "type": "preset",
+        "waveform_url": "https://d1xarpci4ikg0w.cloudfront.net/waveform/3df71984-25d3-466d-ac1b-d0d5eabb9930.json"
+      },
+      "voice_id": "73a45c18-0c56-4642-a61e-f6b303f8ded1",
+      "voice_type": "preset"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_180217_a58c0e56-8800-4b40-becf-e7f470fbf3ca.mp3",
+    "status": "completed"
+  }
+]

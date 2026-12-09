@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-08T17:55:42.707014Z",
+    "display_name": "GPT Image 2.6",
+    "id": "dea6071d-5bde-4ba2-ad8b-c1bdc862453e",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_175542_dea6071d-5bde-4ba2-ad8b-c1bdc862453e_min.webp",
+    "params": {
+      "aspect_ratio": "9:16",
+      "height": 2688,
+      "medias": [
+        {
+          "data": {
+            "id": "2f68eb08-d02e-4ac8-bd13-7bec7f88edfe",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/2f68eb08-d02e-4ac8-bd13-7bec7f88edfe.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "jpeg",
+      "prompt": "Edit this photo. 1) Remove every app interface element: bars, buttons, icons, circles, grid lines and all overlaid text, so the image is only the photograph; continue the clothes and the room naturally to fill the whole frame. 2) Remove any print, logo or text from the clothes so they are plain. 3) Keep exactly the same person: identical face, eyes, eyebrows, nose, mouth, expression, hair, clothes, pose, framing, lighting and background. 4) It must look completely real, like an unedited photo taken at home or at work: natural skin texture with pores and tiny imperfections, soft real light, slight sensor grain, no retouching, no beauty filter.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 1520
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_33YVddWobTNWafVTRqhXracaXvM/hf_20261208_175542_dea6071d-5bde-4ba2-ad8b-c1bdc862453e.jpeg",
+    "status": "completed"
+  }
+]

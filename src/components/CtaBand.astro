@@ -1,0 +1,45 @@
+---
+import { icons } from '../lib/content';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Ready to stop <em>the scroll?</em>',
+  text = 'Send us your store or product link. Within 48 hours we’ll reply with the three ad angles we’d test first. Free, no obligation.',
+} = Astro.props;
+---
+
+<section class="section cta-band s-dark" aria-labelledby="cta-title">
+  <div class="container cta-inner">
+    <span class="eyebrow">Next step</span>
+    <h2 id="cta-title" set:html={title} />
+    <p class="lead">{text}</p>
+    <div class="btn-row btn-row--center">
+      <a class="btn" href="/contact/">Get my free ad audit <Fragment set:html={icons.arrow} /></a>
+      <a class="btn btn--ghost" href="/pricing/">See pricing</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    border-top: 1px solid var(--line);
+  }
+  .cta-inner {
+    display: grid;
+    gap: 22px;
+    justify-items: center;
+    text-align: center;
+  }
+  .cta-inner h2 {
+    font-size: clamp(38px, 6vw, 72px);
+    max-width: 14ch;
+  }
+  .cta-inner .lead {
+    margin-inline: auto;
+  }
+  .btn-row {
+    margin-top: 8px;
+  }
+</style>

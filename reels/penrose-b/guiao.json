@@ -1,0 +1,46 @@
+{
+  "voz": "ypzPnczkFfKmfLDAmV0l",
+  "nota": "Locução pt-PT da mascote (voz desenhada B-mulher-3). Um bloco por momento do reel. As [etiquetas] são para a eleven_v3 e não entram nas legendas.",
+  "blocos": [
+    {
+      "id": "hook",
+      "texto": "[excited] Este anúncio dura TRÊS minutos. [gasps] Foi feito com inteligência artificial! E a marca continua a pagar para o mostrar. [curious] Porquê?"
+    },
+    {
+      "id": "gancho",
+      "texto": "Um: abre com um insulto. [disgusted] «Desculpa, mas cheiras mal.» [laughs] Ninguém faz scroll depois disto!"
+    },
+    {
+      "id": "dor",
+      "texto": "Dois: a dor. Gozam com ele e expulsam-no do ginásio. [sad] Não vende um cheiro… vende fugir da vergonha."
+    },
+    {
+      "id": "segredo",
+      "texto": "Três: mistério. [whispers] O produto só aparece ao minuto um e vinte e um. Sem rótulo. Como um segredo roubado."
+    },
+    {
+      "id": "mecanismo",
+      "texto": "Quatro: o mecanismo. Explica porque é que o perfume falha: é quase tudo álcool, e evapora!"
+    },
+    {
+      "id": "prova",
+      "texto": "Cinco: prova. Dia um. Dia quatro. Dia nove. [excited] Não diz que funciona: mostra!"
+    },
+    {
+      "id": "volta",
+      "texto": "Seis: a volta. A rapariga do insulto volta… com a mesma frase! [laughs]"
+    },
+    {
+      "id": "preco",
+      "texto": "Sete: o preço, só no fim. Ao lado de perfumes de trezentos dólares, custa trinta e cinco."
+    },
+    {
+      "id": "licao",
+      "texto": "[serious] A inteligência artificial fez as imagens. Mas a história é que vende."
+    },
+    {
+      "id": "fim",
+      "texto": "[excited] Queres um anúncio assim para a tua marca? Nós fazemos, com inteligência artificial! Link na bio."
+    }
+  ]
+}
