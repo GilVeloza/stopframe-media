@@ -47,7 +47,7 @@ Precisas de Node.js 22 ou mais recente e de Python 3. Os scripts Python só usam
 A voz precisa da chave ElevenLabs numa variável de ambiente. Ela nunca vai para o repositório, nem para logs ou mensagens.
 
 ```bash
-export ELEVENLABS_API_KEY=…   # pedir ao Gil; no Claude na nuvem, pôr nas variáveis do ambiente
+export ELEVENLABS_API_KEY=…   # a chave da tua conta; no Mac, melhor no Porta-chaves (ver CLAUDE.md)
 ```
 
 ## Passo a passo para um reel novo

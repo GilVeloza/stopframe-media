@@ -20,7 +20,7 @@ Este repositório tem o site da Stopframe Media e tudo o que usamos para fazer o
 | FFmpeg / FFprobe | Cortes, som, cópia leve; vêm com `npm install` em `reels/` | grátis |
 | Chrome headless | O HyperFrames usa-o para renderizar (`sh reels/hf browser ensure`) | grátis |
 | Parakeet | Transcrição local dos anúncios originais (`sh reels/hf models install parakeet`) | grátis |
-| ElevenLabs | Voz do Tomás: «Lucas», pt-BR, modelo eleven_v3, cerca de 700 caracteres por reel | pago; pede a chave ao Gil |
+| ElevenLabs | Voz do Tomás: «Lucas», pt-BR, modelo eleven_v3, cerca de 700 caracteres por reel | a tua conta ElevenLabs (o teu Claude ensina-te a criar a chave) |
 | Biblioteca de Anúncios da Meta | Prova de que o anúncio está no ar e desde quando | grátis |
 | GetHookd | De onde vêm os anúncios que analisamos (folha em `reels/gethookd/anuncios.csv`) | conta do Gil |
 
@@ -38,6 +38,7 @@ O que te pode pedir:
 
 - aceitar autorizações;
 - autorizar o GitHub no browser com um código;
+- criar a tua chave ElevenLabs, com ajuda dele;
 - correr um comando no Terminal, só se o Mac pedir a palavra-passe.
 
 ## Prompt para colar no Claude
@@ -64,9 +65,14 @@ Faz isto por ordem:
 - sh ../../hf render --crf 12 -o out/teste.mp4
 Compara out/teste.mp4 com out/stopframe-tomas-br-luz.mp4 com o filtro ssim do ffmpeg (tem de dar perto de 1,0) e abre os dois vídeos para eu ver.
 
-6. FIM. Numa mensagem curta, diz-me o que ficou instalado, se o teste passou e como peço um reel novo (por exemplo: «faz o reel 1 do plano»). Diz-me também que, para os próximos reels, abro o Claude na secção Code com a pasta Documentos/stopframe-media.
+6. CHAVE DA ELEVENLABS (a voz do Tomás). Uso a minha própria conta ElevenLabs, nunca a do Gil. Ensina-me passo a passo, um passo de cada vez:
+- Antes de me explicar, abre https://elevenlabs.io/pricing e https://elevenlabs.io/pricing/api e confirma os preços de hoje. Explica-me em 3 linhas: quantos créditos tem o plano Free, quanto gasta mais ou menos um reel (cerca de 700 caracteres de texto) e se o plano Free permite uso comercial (os reels são para uma empresa). A escolha do plano é minha; nunca escolhas nem pagues nada por mim.
+- Se eu ainda não tiver conta, diz-me para a criar em https://elevenlabs.io. Talvez já tenha uma, da transcrição dos meus reels: nesse caso uso essa.
+- Diz-me para abrir https://elevenlabs.io/app/settings/api-keys, clicar em «Create API Key», dar-lhe o nome Stopframe e ligar a permissão «Text to Speech» (e «Voices: Read», se aparecer). Depois copio a chave.
+- Abre-me a janela descrita no CLAUDE.md para eu colar a chave. Ela fica guardada no Porta-chaves do Mac e nunca aparece no chat.
+- Testa com uma frase curta na voz do Tomás (Lucas, id 7lu3ze7orhWaNeSPowWx, modelo eleven_v3, pt-BR), que gasta só uns 30 créditos, e põe-me a ouvir. Se der erro por causa do plano ou da voz, explica-me o que diz o erro e o que posso fazer, sem mudar nada por mim.
 
-A chave da ElevenLabs (a voz do Tomás) não é precisa para nada disto. Só na primeira vez que formos gerar uma voz: nessa altura abre-me a janela descrita no CLAUDE.md para eu colar a chave que o Gil me der.
+7. FIM. Numa mensagem curta, diz-me o que ficou instalado, se o teste do vídeo e o da voz passaram, e como peço um reel novo (por exemplo: «faz o reel 1 do plano»). Diz-me também que, para os próximos reels, abro o Claude na secção Code com a pasta Documentos/stopframe-media.
 ```
 
 ## Onde estão os anúncios originais

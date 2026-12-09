@@ -33,7 +33,9 @@ Fala sempre na língua de quem te escreve: com a Joana, português de Portugal e
 
 ## Chave da ElevenLabs
 
-Usa-se o Porta-chaves do Mac. Fica guardada só no Porta-chaves. Na primeira vez, pede à pessoa para a colar numa janela:
+Cada pessoa usa a **sua própria** conta e chave ElevenLabs. A Joana usa a dela e nunca a do Gil.
+
+A chave fica guardada só no Porta-chaves do Mac. Na primeira vez, pede à pessoa para a colar numa janela:
 
 ```bash
 K=$(osascript -e 'text returned of (display dialog "Cola aqui a chave da ElevenLabs" default answer "" with hidden answer buttons {"OK"} default button "OK")') && security add-generic-password -U -a stopframe -s elevenlabs_api_key_stopframe -w "$K"; unset K
