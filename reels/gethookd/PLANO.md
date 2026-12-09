@@ -97,6 +97,15 @@ Em todos os anúncios de saúde, o Tomás fala da **técnica** (gancho, formato,
 3. **Fim em loop:** o último plano volta ao primeiro fotograma do anúncio.
 4. **O CTA continua «link na bio»**, porque o Gil o escolheu. «Comenta X» só se ele quiser.
 
+## Reel 2: feito (9/12/2026)
+
+Pasta `reels/gh-02-sacred-roots`. Mostra a Sacred Roots: 4 anúncios ativos do mesmo produto, cada um com um gancho diferente. Os 4 foram vistos ativos na Biblioteca a 9/12.
+
+- **Estilo:** o do @thepostprotocol, com autocolantes, ícones de traço, a prova logo no início e o fim em loop. O Tomás aparece numa janelinha no canto inferior esquerdo (pedido do Gil).
+- **Master:** `reel/out/stopframe-gh02-4-ganchos.mp4`, 53,5 s, −14 LUFS. Há também uma cópia `-movil`.
+- **Cortes:** `scripts/cortar.sh`.
+- **Build:** `reel/build.mjs`, com as funções `vid`, `img`, `chip`, `num` e `icon`, presas às palavras. Serve de molde para os próximos reels neste estilo.
+
 ## Reel 1: feito (9/12/2026)
 
 Pasta `reels/gh-01-nuclever`:

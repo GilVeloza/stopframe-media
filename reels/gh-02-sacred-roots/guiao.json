@@ -1,0 +1,36 @@
+{
+ "voz": "7lu3ze7orhWaNeSPowWx",
+ "idioma": "pt-BR",
+ "anuncio": "Sacred Roots, 4 anúncios ativos do mesmo produto (Meta 2112131829467209 desde 3/11, 2073626333358861 desde 26/10, 1445496297555865 desde 29/10, 1156390716898956 desde 24/10; vistos ativos a 9/12/2026). Estilo: @thepostprotocol DgrhP8QNZrt (sem cara, autocolantes e ícones de traço, prova cedo, fim em loop).",
+ "gancho_do_anuncio": "GetHookd 28, 0 a 5,6 s em ecrã inteiro com o som dele (prensa a esmagar o pacote)",
+ "blocos": [
+  {
+   "id": "gancho",
+   "texto": "[excited] Achei quatro anúncios dessa marca no ar… e todos são do mesmo produto."
+  },
+  {
+   "id": "prova",
+   "texto": "Nenhum é novo: o mais antigo tá rodando há quarenta e seis dias. O mais novo, há trinta e seis."
+  },
+  {
+   "id": "formato",
+   "texto": "Três deles contam quase a mesma história no meio. O que muda… é o começo."
+  },
+  {
+   "id": "ganchos",
+   "texto": "Um: uma prensa esmagando o pacote. Dois: um homem segurando o produto. E os dois começam igual: não compre. Três: um desenho que fala com a esposa, não com o doente. E quatro: o esqueleto transparente."
+  },
+  {
+   "id": "licao",
+   "texto": "[curious] A lição? Não procura o anúncio perfeito. Conta a mesma história com quatro começos… e deixa o público escolher."
+  },
+  {
+   "id": "nos",
+   "texto": "É isso que a gente faz na Stopframe Media: anúncios com inteligência artificial, a partir de formatos que já provaram que vendem."
+  },
+  {
+   "id": "cta",
+   "texto": "[excited] Quer um anúncio assim pra sua marca? Link na bio."
+  }
+ ]
+}
