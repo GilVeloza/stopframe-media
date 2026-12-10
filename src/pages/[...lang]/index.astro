@@ -86,7 +86,7 @@ const steps = [
   <!-- HERO -->
   <section class="hero s-dark">
     <div class="reel" role="group" aria-label={L('AI video ads by other brands that are live on Meta right now', 'Anúncios em vídeo com IA de outras marcas que estão no ar na Meta agora')} data-reel>
-      {reelArc.map(({ ad, k }) => <PhoneAd ad={ad} width={176} uid={`r-${ad.id}`} class="r" lazy near={Math.abs(k) <= 5} style={`--k:${k};--k2:${k * k}`} />)}
+      {reelArc.map(({ ad, k }) => <PhoneAd ad={ad} width={176} uid={`r-${ad.id}`} class="r" lazy near={Math.abs(k) <= 1} style={`--k:${k};--k2:${k * k}`} />)}
     </div>
 
     <div class="container hero-copy">
@@ -198,6 +198,12 @@ const steps = [
   if (reel) {
     const items = Array.from(reel.querySelectorAll<HTMLElement>('.r'));
     const vids = items.map((el) => el.querySelector('video'));
+    // Each phone shows its poster image until its video really plays, then the video fades in over it.
+    vids.forEach((v) => {
+      if (!v) return;
+      if (v.paused || v.readyState < 3) v.style.opacity = '0';
+      v.addEventListener('playing', () => (v.style.opacity = ''));
+    });
     const pending = items.map(() => false);
     const N = items.length;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -241,7 +247,8 @@ const steps = [
         items[i].style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(c * 8).toFixed(2)}deg)`;
         const vis = Math.abs(x) < half + S;
         items[i].style.visibility = vis ? '' : 'hidden';
-        setPlay(i, vis && inView);
+        // Only phones at least half on screen play (fewer videos at once on phones and slow connections).
+        setPlay(i, Math.abs(x) < half + S / 2 && inView);
       }
     };
 

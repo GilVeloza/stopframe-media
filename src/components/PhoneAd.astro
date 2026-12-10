@@ -35,7 +35,12 @@ const style = [
       ad.video ? (
         <>
           {lazy ? (
-            <video class="vid" src={ad.video} poster={ad.poster} muted loop playsinline autoplay={near} preload={near ? 'auto' : 'none'} />
+            <>
+              {/* The poster is a real image under the video, so a phone is never empty while its video loads (Instagram's
+                  in-app browser on iPhone, Gil 10/12/2026). The page script fades the video in once it plays. */}
+              {ad.poster && <img class="vid poster" src={ad.poster} alt="" loading={near ? 'eager' : 'lazy'} decoding="async" fetchpriority={near ? 'high' : 'auto'} />}
+              <video class="vid" src={ad.video} muted loop playsinline autoplay={near} preload={near ? 'auto' : 'none'} />
+            </>
           ) : (
             <video class="vid" src={ad.video} poster={ad.poster} autoplay muted loop playsinline preload="metadata" />
           )}
@@ -128,6 +133,7 @@ const style = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: opacity 0.3s ease;
   }
   .aitag {
     position: absolute;
