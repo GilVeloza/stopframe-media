@@ -1,33 +1,39 @@
 ---
 // Illustrative weekly report. All figures are sample data, labelled as such on screen.
+import { getLang, say } from '../i18n';
+const lang = getLang(Astro.url);
+const L = say(lang);
 const kpis = [
-  { label: 'Spend', value: '$12,480', delta: '+18%', dir: 'flat' },
-  { label: 'ROAS', value: '3.4×', delta: '+0.4×', dir: 'up' },
-  { label: 'Cost per purchase', value: '$21.82', delta: '−$3.10', dir: 'up' },
-  { label: 'Hook rate', value: '31.2%', delta: '+4.1 pts', dir: 'up' },
-  { label: 'Hold rate', value: '44.0%', delta: '+1.8 pts', dir: 'up' },
-  { label: 'Link CTR', value: '1.9%', delta: '−0.1 pts', dir: 'down' },
+  { label: L('Spend', 'Investimento'), value: L('$12,480', 'US$ 12.480'), delta: '+18%', dir: 'flat' },
+  { label: 'ROAS', value: L('3.4×', '3,4×'), delta: L('+0.4×', '+0,4×'), dir: 'up' },
+  { label: L('Cost per purchase', 'Custo por compra'), value: L('$21.82', 'US$ 21,82'), delta: L('−$3.10', '−US$ 3,10'), dir: 'up' },
+  { label: 'Hook rate', value: L('31.2%', '31,2%'), delta: L('+4.1 pts', '+4,1 p.p.'), dir: 'up' },
+  { label: 'Hold rate', value: L('44.0%', '44,0%'), delta: L('+1.8 pts', '+1,8 p.p.'), dir: 'up' },
+  { label: L('Link CTR', 'CTR do link'), value: L('1.9%', '1,9%'), delta: L('−0.1 pts', '−0,1 p.p.'), dir: 'down' },
 ];
+const W = L('W', 'S');
 const weeks = [
-  { w: 'W1', roas: 2.1 },
-  { w: 'W2', roas: 2.6 },
-  { w: 'W3', roas: 3.0 },
-  { w: 'W4', roas: 3.4 },
+  { w: `${W}1`, roas: 2.1 },
+  { w: `${W}2`, roas: 2.6 },
+  { w: `${W}3`, roas: 3.0 },
+  { w: `${W}4`, roas: 3.4 },
 ];
 const max = 4;
+const fmt = (n: number) => (lang === 'pt' ? n.toFixed(1).replace('.', ',') : n.toFixed(1));
+const CALL = { scale: L('Scale', 'Escalar'), iterate: L('Iterate', 'Ajustar'), pause: L('Pause', 'Pausar') };
 const rows = [
-  { name: 'Hook A · “I stopped buying five serums”', hook: '38%', hold: '47%', ctr: '2.4%', cpa: '$16.20', roas: '4.1×', status: 'Scale' },
-  { name: 'Demo · Texture close-up', hook: '33%', hold: '52%', ctr: '2.0%', cpa: '$19.40', roas: '3.6×', status: 'Scale' },
-  { name: 'Hook B · “Dermatologist breaks it down”', hook: '29%', hold: '41%', ctr: '1.7%', cpa: '$24.90', roas: '2.8×', status: 'Iterate' },
-  { name: 'Static · Shelf comparison', hook: '—', hold: '—', ctr: '0.9%', cpa: '$41.00', roas: '1.5×', status: 'Pause' },
-];
+  { name: L('Hook A · “I stopped buying five serums”', 'Hook A · “Parei de comprar cinco séruns”'), hook: '38%', hold: '47%', ctr: L('2.4%', '2,4%'), cpa: L('$16.20', 'US$ 16,20'), roas: L('4.1×', '4,1×'), status: 'scale' },
+  { name: L('Demo · Texture close-up', 'Demo · Close da textura'), hook: '33%', hold: '52%', ctr: L('2.0%', '2,0%'), cpa: L('$19.40', 'US$ 19,40'), roas: L('3.6×', '3,6×'), status: 'scale' },
+  { name: L('Hook B · “Dermatologist breaks it down”', 'Hook B · “A dermatologista explica”'), hook: '29%', hold: '41%', ctr: L('1.7%', '1,7%'), cpa: L('$24.90', 'US$ 24,90'), roas: L('2.8×', '2,8×'), status: 'iterate' },
+  { name: L('Static · Shelf comparison', 'Estático · Comparação na prateleira'), hook: '—', hold: '—', ctr: L('0.9%', '0,9%'), cpa: L('$41.00', 'US$ 41,00'), roas: L('1.5×', '1,5×'), status: 'pause' },
+] as const;
 ---
 
-<div class="report" role="figure" aria-label="Sample weekly ad performance report with illustrative data">
+<div class="report" role="figure" aria-label={L('Sample weekly ad performance report with illustrative data', 'Exemplo de relatório semanal de desempenho de anúncios, com dados ilustrativos')}>
   <div class="report-top">
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="report-title">Weekly creative report · Lumen Skin · Week 4</span>
-    <span class="sample">Sample data</span>
+    <span class="report-title">{L('Weekly creative report · Lumen Skin · Week 4', 'Relatório criativo semanal · Lumen Skin · Semana 4')}</span>
+    <span class="sample">{L('Sample data', 'Dados de exemplo')}</span>
   </div>
 
   <div class="kpis">
@@ -36,7 +42,7 @@ const rows = [
         <div class="kpi">
           <span class="kpi-label">{k.label}</span>
           <span class="kpi-value">{k.value}</span>
-          <span class={`kpi-delta ${k.dir}`}>{k.delta} vs last week</span>
+          <span class={`kpi-delta ${k.dir}`}>{k.delta} {L('vs last week', 'vs semana passada')}</span>
         </div>
       ))
     }
@@ -45,14 +51,14 @@ const rows = [
   <div class="mid">
     <div class="chart">
       <div class="chart-head">
-        <span>ROAS by week</span>
-        <span class="muted">Meta-reported, 7-day click</span>
+        <span>{L('ROAS by week', 'ROAS por semana')}</span>
+        <span class="muted">{L('Meta-reported, 7-day click', 'Reportado pela Meta, clique em 7 dias')}</span>
       </div>
       <div class="bars">
         {
           weeks.map((w, i) => (
             <div class="bar-col">
-              <span class="bar-val">{w.roas.toFixed(1)}×</span>
+              <span class="bar-val">{fmt(w.roas)}×</span>
               <span class:list={['bar', { last: i === weeks.length - 1 }]} style={`--h:${(w.roas / max) * 100}%`} />
               <span class="bar-label">{w.w}</span>
             </div>
@@ -61,26 +67,26 @@ const rows = [
       </div>
     </div>
     <div class="next">
-      <span class="next-title">Next week’s plan</span>
+      <span class="next-title">{L('Next week’s plan', 'Plano da próxima semana')}</span>
       <ol>
-        <li>Raise budget on Hook A by 20% while CPA stays under $20.</li>
-        <li>Brief 4 new hooks on the “one bottle” angle.</li>
-        <li>Pause the static set; test a carousel version instead.</li>
+        <li>{L('Raise budget on Hook A by 20% while CPA stays under $20.', 'Aumentar em 20% o orçamento do Hook A enquanto o CPA ficar abaixo de US$ 20.')}</li>
+        <li>{L('Brief 4 new hooks on the “one bottle” angle.', 'Criar 4 ganchos novos no ângulo “um frasco só”.')}</li>
+        <li>{L('Pause the static set; test a carousel version instead.', 'Pausar os estáticos e testar uma versão em carrossel.')}</li>
       </ol>
     </div>
   </div>
 
-  <div class="table-wrap" tabindex="0" aria-label="Results by creative">
+  <div class="table-wrap" tabindex="0" aria-label={L('Results by creative', 'Resultados por criativo')}>
     <table>
       <thead>
         <tr>
-          <th scope="col">Creative</th>
+          <th scope="col">{L('Creative', 'Criativo')}</th>
           <th scope="col">Hook</th>
           <th scope="col">Hold</th>
           <th scope="col">CTR</th>
           <th scope="col">CPA</th>
           <th scope="col">ROAS</th>
-          <th scope="col">Call</th>
+          <th scope="col">{L('Call', 'Decisão')}</th>
         </tr>
       </thead>
       <tbody>
@@ -94,7 +100,7 @@ const rows = [
               <td>{r.cpa}</td>
               <td>{r.roas}</td>
               <td>
-                <span class={`pill ${r.status.toLowerCase()}`}>{r.status}</span>
+                <span class={`pill ${r.status}`}>{CALL[r.status]}</span>
               </td>
             </tr>
           ))

@@ -1,0 +1,205 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PricingCards from '../../components/PricingCards.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { BRAND } from '../../brand.mjs';
+import { breadcrumbLd, faqLd, plans, plansFor, icons } from '../../lib/content';
+import { getLang, href, say, langPaths } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.url);
+const L = say(lang);
+const u = (p: string) => href(lang, p);
+
+const title = L(`Pricing — AI Video Ad Plans | ${BRAND.name}`, `Preços — Planos de Anúncios em Vídeo com IA | ${BRAND.name}`);
+const description = L(
+  'AI video ad plans from $1,490 a month, or a one-off Launch Pack. Strategy, production and weekly reports. Month to month.',
+  'Planos de anúncios em vídeo com IA a partir de US$ 1.490 por mês, ou um Launch Pack avulso. Estratégia, produção e relatórios semanais. Mês a mês.',
+);
+
+const included = L(
+  [
+    'Strategy and scripts before production',
+    'Human editing and brand checks on every ad',
+    '9:16, 4:5, 1:1 and 16:9 versions with captions',
+    'Full usage rights on every final ad',
+    'Shared folder with ready-to-upload files',
+    'Month to month, cancel with 30 days’ notice',
+  ],
+  [
+    'Estratégia e roteiros antes da produção',
+    'Edição humana e revisão de marca em todo anúncio',
+    'Versões 9:16, 4:5, 1:1 e 16:9 com legendas',
+    'Direitos de uso completos de todo anúncio final',
+    'Pasta compartilhada com arquivos prontos para subir',
+    'Mês a mês, cancele com 30 dias de aviso',
+  ],
+);
+
+const faq = L(
+  [
+    {
+      q: 'Is ad spend included?',
+      a: 'No. Ad spend is paid directly to Meta or Google from your own ad accounts. Our fee covers strategy, production and reporting (and campaign management on Scale).',
+    },
+    {
+      q: 'What counts as one ad?',
+      a: 'One finished video with its own hook or script, delivered in all three sizes. Changing only the size doesn’t count as a new ad.',
+    },
+    {
+      q: 'Can I change plans?',
+      a: 'Yes, from one month to the next. Most brands start on Starter or with a Launch Pack and move up once they see which angles work.',
+    },
+    {
+      q: 'Do you offer a trial?',
+      a: 'The Launch Pack is the closest thing: six ads for one product, paid once, no subscription. If you continue, we credit it against your first month.',
+    },
+  ],
+  [
+    {
+      q: 'O investimento em mídia está incluído?',
+      a: 'Não. O investimento em mídia é pago direto à Meta ou ao Google, nas suas próprias contas de anúncios. Nossa taxa cobre estratégia, produção e relatórios (e a gestão de campanhas no Scale).',
+    },
+    {
+      q: 'O que conta como um anúncio?',
+      a: 'Um vídeo pronto com o seu próprio gancho ou roteiro, entregue nos três tamanhos. Mudar só o tamanho não conta como anúncio novo.',
+    },
+    {
+      q: 'Posso trocar de plano?',
+      a: 'Sim, de um mês para o outro. A maioria das marcas começa no Starter ou com um Launch Pack e sobe quando vê quais ângulos funcionam.',
+    },
+    {
+      q: 'Vocês têm período de teste?',
+      a: 'O Launch Pack é o mais perto disso: seis anúncios para um produto, pagos uma vez, sem assinatura. Se você continuar, descontamos o valor do primeiro mês.',
+    },
+  ],
+);
+
+const crumbs = breadcrumbLd(BRAND.url, [
+  { name: L('Home', 'Início'), path: u('/') },
+  { name: L('Pricing', 'Preços'), path: u('/pricing/') },
+]);
+
+const offersLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: L('AI video ad production and reporting', 'Produção de anúncios em vídeo com IA e relatórios'),
+  provider: { '@id': `${BRAND.url}/#org` },
+  offers: [
+    ...plans
+      .map((p, i) => ({ p, pitch: plansFor(lang)[i].pitch }))
+      .filter(({ p }) => p.price.startsWith('$'))
+      .map(({ p, pitch }) => ({
+        '@type': 'Offer',
+        name: L(`${p.name} plan`, `Plano ${p.name}`),
+        price: p.price.replace(/[^0-9.]/g, ''),
+        priceCurrency: 'USD',
+        description: pitch,
+      })),
+    { '@type': 'Offer', name: 'Launch Pack', price: '790', priceCurrency: 'USD', description: L('Six video ads for one product, one-off.', 'Seis anúncios em vídeo para um produto, avulso.') },
+  ],
+};
+---
+
+<Layout title={title} description={description} jsonLd={[crumbs, offersLd, faqLd(faq)]}>
+  <section class="page-hero s-dark">
+    <div class="glow" style="width:600px;height:600px;left:30%;top:-420px;opacity:.12"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label={L('Breadcrumb', 'Navegação')}><a href={u('/')}>{L('Home', 'Início')}</a><span>/</span><span>{L('Pricing', 'Preços')}</span></nav>
+      <span class="eyebrow">{L('Pricing', 'Preços')}</span>
+      <h1 set:html={L('Pay for ads, <em>not overhead.</em>', 'Pague por anúncios, <em>não por estrutura.</em>')} />
+      <p class="lead">
+        {
+          L(
+            'Three monthly ad plans and a one-off Launch Pack. Every plan includes strategy, AI production with human editing and a performance report.',
+            'Três planos mensais e um Launch Pack avulso. Todo plano inclui estratégia, produção com IA e edição humana, e um relatório de desempenho.',
+          )
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <PricingCards />
+
+      <div class="pack">
+        <div>
+          <span class="tag">{L('One-off', 'Avulso')}</span>
+          <h2>Launch Pack <span class="pack-price">{L('$790', 'US$ 790')}</span></h2>
+          <p class="muted">
+            {
+              L(
+                'Six video ads for one product (two angles × three hooks), delivered in about 7 business days. A low-risk way to see our work before committing to a plan, credited against your first month if you continue.',
+                'Seis anúncios em vídeo para um produto (dois ângulos × três ganchos), entregues em cerca de 7 dias úteis. Um jeito de baixo risco de ver nosso trabalho antes de assinar um plano, descontado do primeiro mês se você continuar.',
+              )
+            }
+          </p>
+        </div>
+        <a class="btn" href={u('/contact/?plan=launch-pack')}>{L('Get the Launch Pack', 'Quero o Launch Pack')} <Fragment set:html={icons.arrow} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="incl-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{L('In every plan', 'Em todo plano')}</span>
+        <h2 id="incl-title" set:html={L('What you always <em>get.</em>', 'O que você sempre <em>recebe.</em>')} />
+      </div>
+      <ul class="check-list incl">
+        {included.map((i) => <li>{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="pfaq-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">{L('FAQ', 'Perguntas')}</span>
+        <h2 id="pfaq-title" set:html={L('Pricing <em>questions.</em>', 'Perguntas sobre <em>preços.</em>')} />
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  .pack {
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px 48px;
+    flex-wrap: wrap;
+    padding: clamp(24px, 4vw, 40px);
+    border-radius: var(--radius);
+    border: 2px dashed var(--ink);
+    background: var(--surface);
+  }
+  .pack > div {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    max-width: 640px;
+  }
+  .pack h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .pack-price {
+    color: var(--accent-text);
+  }
+  .incl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 18px 32px;
+    font-size: 18px;
+  }
+</style>

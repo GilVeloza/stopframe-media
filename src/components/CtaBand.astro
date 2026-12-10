@@ -1,23 +1,29 @@
 ---
 import { icons } from '../lib/content';
+import { getLang, href, say } from '../i18n';
 interface Props {
   title?: string;
   text?: string;
 }
+const lang = getLang(Astro.url);
+const L = say(lang);
 const {
-  title = 'Ready to stop <em>the scroll?</em>',
-  text = 'Send us your store or product link. Within 48 hours we’ll reply with the three ad angles we’d test first. Free, no obligation.',
+  title = L('Ready to stop <em>the scroll?</em>', 'Pronto para <em>parar o scroll?</em>'),
+  text = L(
+    'Book a free call. We look at your product and your ads with you, and you leave with the three ad angles we’d test first. Free, no obligation.',
+    'Agende uma call grátis. Olhamos o seu produto e os seus anúncios com você, e você sai com os três ângulos de anúncio que testaríamos primeiro. Grátis e sem compromisso.',
+  ),
 } = Astro.props;
 ---
 
 <section class="section cta-band s-dark" aria-labelledby="cta-title">
   <div class="container cta-inner">
-    <span class="eyebrow">Next step</span>
+    <span class="eyebrow">{L('Next step', 'Próximo passo')}</span>
     <h2 id="cta-title" set:html={title} />
     <p class="lead">{text}</p>
     <div class="btn-row btn-row--center">
-      <a class="btn" href="/contact/">Get my free ad audit <Fragment set:html={icons.arrow} /></a>
-      <a class="btn btn--ghost" href="/pricing/">See pricing</a>
+      <a class="btn" href={href(lang, '/contact/')}>{L('Book my free call', 'Quero marcar minha call')} <Fragment set:html={icons.arrow} /></a>
+      <a class="btn btn--ghost" href={href(lang, '/pricing/')}>{L('See pricing', 'Ver preços')}</a>
     </div>
   </div>
 </section>

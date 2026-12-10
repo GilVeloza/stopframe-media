@@ -1,21 +1,29 @@
 ---
 import Logo from './Logo.astro';
 import { BRAND } from '../brand.mjs';
+import { getLang, href, basePath, say } from '../i18n';
 
+const lang = getLang(Astro.url);
+const L = say(lang);
+const u = (p: string) => href(lang, p);
 const links = [
   // Gil, 26/11/2026: only Ads and Reporting in the menu.
-  { href: '/#services', label: 'Ads' },
-  { href: '/reporting/', label: 'Reporting' },
+  { href: u('/#services'), label: L('Ads', 'Anúncios') },
+  { href: u('/reporting/'), label: L('Reporting', 'Relatórios') },
 ];
 const path = Astro.url.pathname;
+// the same page in the other language (Gil, 10/12/2026)
+const other = lang === 'pt' ? basePath(Astro.url) : `/pt${basePath(Astro.url)}`;
+const cta = L('Book a free call', 'Agendar call grátis');
+const menu = { open: L('Open menu', 'Abrir menu'), close: L('Close menu', 'Fechar menu') };
 ---
 
 <header class="nav" data-nav>
   <div class="container nav-inner">
-    <a href="/" class="nav-logo" aria-label={`${BRAND.name} home`}>
+    <a href={u('/')} class="nav-logo" aria-label={L(`${BRAND.name} home`, `${BRAND.name}, início`)}>
       <Logo size={30} id="nav" />
     </a>
-    <nav aria-label="Main">
+    <nav aria-label={L('Main', 'Principal')}>
       <ul class="nav-links" id="nav-menu">
         {
           links.map((l) => (
@@ -26,12 +34,15 @@ const path = Astro.url.pathname;
             </li>
           ))
         }
-        <li class="nav-cta-mobile"><a class="btn" href="/contact/">Get a free audit</a></li>
+        <li class="nav-cta-mobile"><a class="btn" href={u('/contact/')}>{cta}</a></li>
       </ul>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn--sm nav-cta" href="/contact/">Get a free audit</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <a class="nav-lang" href={other} hreflang={lang === 'pt' ? 'en' : 'pt-BR'} lang={lang === 'pt' ? 'en' : 'pt-BR'} aria-label={L('Ver em português', 'View in English')}>
+        <span class:list={{ on: lang === 'en' }}>EN</span><span class:list={{ on: lang === 'pt' }}>PT</span>
+      </a>
+      <a class="btn btn--sm nav-cta" href={u('/contact/')}>{cta}</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label={menu.open} data-open={menu.open} data-close={menu.close}>
         <span></span><span></span>
       </button>
     </div>
@@ -44,13 +55,13 @@ const path = Astro.url.pathname;
   const close = () => {
     nav?.classList.remove('is-open');
     toggle?.setAttribute('aria-expanded', 'false');
-    toggle?.setAttribute('aria-label', 'Open menu');
+    toggle?.setAttribute('aria-label', toggle.dataset.open!);
     document.body.style.overflow = '';
   };
   toggle?.addEventListener('click', () => {
     const open = nav!.classList.toggle('is-open');
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', open ? toggle.dataset.close! : toggle.dataset.open!);
     document.body.style.overflow = open ? 'hidden' : '';
   });
   nav?.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', close));
@@ -104,6 +115,36 @@ const path = Astro.url.pathname;
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+  .nav-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 36px;
+    padding: 3px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    border-radius: 99px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+  }
+  .nav-lang span {
+    padding: 5px 9px;
+    border-radius: 99px;
+  }
+  .nav-lang .on {
+    background: #fff;
+    color: var(--ink);
+  }
+  .nav-lang:hover {
+    border-color: #fff;
+    color: #fff;
+  }
+  .nav-lang:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 3px;
   }
   .nav .btn {
     border-color: var(--ink);
@@ -194,6 +235,28 @@ const path = Astro.url.pathname;
   @media (max-width: 420px) {
     .nav-logo :global(.logo) {
       --logo-size: 24px !important;
+    }
+  }
+  /* phones: the language switch and the menu button fit next to the logo (Gil, 10/12/2026) */
+  @media (max-width: 640px) {
+    .nav-inner {
+      gap: 12px;
+      height: 62px;
+    }
+    .nav-actions {
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nav-lang {
+      min-height: 34px;
+      padding: 2px;
+      font-size: 11px;
+    }
+    .nav-lang span {
+      padding: 6px 8px;
+    }
+    .nav-logo {
+      min-width: 0;
     }
   }
 </style>

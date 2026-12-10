@@ -618,3 +618,40 @@ p {
   opacity: 0.14;
   background: var(--pink);
 }
+
+/* ---------- Phones (Gil, 10/12/2026): less scrolling, big tap targets, nothing past the edge ---------- */
+@media (max-width: 640px) {
+  .section {
+    padding-block: 56px;
+  }
+  .section--tight {
+    padding-block: 36px;
+  }
+  .section-head {
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .page-hero {
+    padding-top: 40px;
+    padding-bottom: 44px;
+  }
+  .page-hero .lead {
+    margin-top: 16px;
+  }
+  .page-hero .btn-row {
+    margin-top: 24px;
+  }
+  .lead {
+    font-size: 16.5px;
+    line-height: 1.5;
+  }
+  .btn-row {
+    width: 100%;
+  }
+  .btn-row .btn {
+    flex: 1 1 100%;
+  }
+  .card {
+    padding: 20px;
+  }
+}

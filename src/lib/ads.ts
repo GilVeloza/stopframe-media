@@ -268,3 +268,46 @@ export const videoAds: ConceptAd[] = CLIPS.map(([id, brand, category, format, ca
   video: `/work/${id}.mp4`,
   poster: `/work/${id}.jpg`,
 }));
+
+// Brazilian Portuguese for the /pt/ pages (Gil, 10/12/2026): same clips, translated labels.
+const PT: Record<string, string> = {
+  'Creator to camera': 'Criador para a câmera', 'AI UGC': 'UGC com IA', 'Local business story': 'História de negócio local',
+  'Problem to fix': 'Problema a resolver', 'Result shot': 'Cena de resultado', 'Founder to camera': 'Fundador para a câmera',
+  'Product demo': 'Demonstração do produto', Cinematic: 'Cinematográfico', Unboxing: 'Unboxing', Story: 'História',
+  'Expert to camera': 'Especialista para a câmera', 'Testimonial-style': 'Estilo depoimento', Lifestyle: 'Lifestyle',
+  'Welcome video': 'Vídeo de boas-vindas',
+  'Learn more': 'Saiba mais', 'Shop now': 'Comprar agora', 'Book a class': 'Agendar aula', 'Order now': 'Pedir agora',
+  'Join the course': 'Entrar no curso', Download: 'Baixar', 'Get the recipe': 'Ver a receita', 'Watch more': 'Assistir mais',
+  'Book a call': 'Agendar call', 'Start free': 'Começar grátis', 'Plan a trip': 'Planejar viagem', 'Shop gear': 'Ver equipamentos',
+  'Visit us': 'Venha nos ver',
+  'Made with AI': 'Feito com IA', 'AI-generated person': 'Pessoa gerada com IA', 'Fictional brand': 'Marca fictícia',
+  'Fictional gym': 'Academia fictícia', 'Fictional bakery': 'Padaria fictícia', 'Fictional course': 'Curso fictício',
+  'Fictional app': 'App fictício',
+  'Filmed in the car, phone in hand': 'Gravado no carro, celular na mão', 'A creator shows the bottle': 'Uma criadora mostra a garrafa',
+  'A member outside the gym': 'Um aluno na porta da academia', 'The owner with a fresh tray': 'O dono com uma fornada fresquinha',
+  'Cold coffee on the morning train': 'Café frio no trem da manhã', 'The report, finished on time': 'O relatório pronto no prazo',
+  'The founder shows the app': 'A fundadora mostra o app', 'Steam, light, one product': 'Vapor, luz, um produto',
+  'Three ingredients, ten minutes': 'Três ingredientes, dez minutos', 'A night in Lisbon': 'Uma noite em Lisboa',
+  'The order arrives': 'O pedido chega', 'The January promise': 'A promessa de janeiro',
+  'One tip, straight to camera': 'Uma dica, direto para a câmera', 'It goes everywhere with me': 'Vai comigo para todo lado',
+  'Three chords and a favourite song': 'Três acordes e uma música favorita', 'A car, a wet street, one take': 'Um carro, uma rua molhada, uma tomada',
+  'A calm review to camera': 'Uma avaliação tranquila para a câmera', 'The trainer explains the shortcut': 'O instrutor explica o atalho',
+  'Bills sorted at the desk': 'Contas em dia na mesa', 'Still hot on the train': 'Ainda quente no trem',
+  'First stop: the best coffee': 'Primeira parada: o melhor café', 'Welcome to the client portal': 'Boas-vindas ao portal do cliente',
+  'Logo in the first seconds': 'Logo nos primeiros segundos', 'Up at five for the sunrise': 'De pé às cinco para o nascer do sol',
+  'Closing time at the corner shop': 'Hora de fechar na lojinha da esquina', '7 pm and the sheet is not done': '19h e a planilha não está pronta',
+  'Forty minutes, no excuses': 'Quarenta minutos, sem desculpas', 'Sunset over the city': 'Pôr do sol sobre a cidade',
+  'Late night, phone in hand': 'Tarde da noite, celular na mão',
+};
+const tr = (s: string) => PT[s] ?? s;
+export const videoAdsPt: ConceptAd[] = videoAds.map((a) => ({
+  ...a,
+  format: tr(a.format),
+  angle: tr(a.angle),
+  hook: tr(a.hook),
+  captions: a.captions.map(tr) as [string, string, string],
+  cta: tr(a.cta),
+  badge: 'Gerado com IA',
+  offerSub: 'Marca fictícia',
+}));
+export const adsFor = (lang: 'en' | 'pt') => (lang === 'pt' ? videoAdsPt : videoAds);

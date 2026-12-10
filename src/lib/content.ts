@@ -299,6 +299,100 @@ export const homeFaq = [
   },
 ];
 
+// Brazilian Portuguese for the /pt/ pages (Gil, 10/12/2026). Same order as plans and homeFaq.
+export const plansPt: typeof plans = [
+  {
+    name: 'Starter',
+    price: 'US$ 1.490',
+    period: '/mês',
+    pitch: 'Para marcas que estão começando a testar vídeo na Meta.',
+    features: [
+      '8 anúncios em vídeo por mês (2 conceitos × 4 ganchos)',
+      'Nos formatos de Reels, Stories, Feed e YouTube Shorts',
+      'Roteiros e textos na tela',
+      'Relatório mensal de desempenho',
+      '1 rodada de ajustes por conceito',
+    ],
+    cta: 'Começar com o Starter',
+  },
+  {
+    name: 'Growth',
+    price: 'US$ 2.990',
+    period: '/mês',
+    pitch: 'Para marcas prontas para testar toda semana e escalar o que vende.',
+    featured: true,
+    features: [
+      '20 anúncios em vídeo + 10 estáticos por mês',
+      'Pesquisa de clientes e concorrentes',
+      'Estrategista criativo dedicado',
+      'Relatório semanal de desempenho',
+      'Plano de testes de ganchos e ângulos',
+      '2 rodadas de ajustes por conceito',
+    ],
+    cta: 'Escolher o Growth',
+  },
+  {
+    name: 'Scale',
+    price: 'A partir de US$ 5.500',
+    period: '/mês',
+    pitch: 'Para marcas com vários produtos que querem criação e mídia no mesmo time.',
+    features: [
+      'Mais de 40 anúncios por mês entre produtos',
+      'Gestão de campanhas na Meta e no YouTube (opcional)',
+      'Versões em outros idiomas',
+      'Call semanal e canal compartilhado no Slack',
+      'Painel de resultados ao vivo',
+    ],
+    cta: 'Falar com a gente',
+  },
+];
+
+export const homeFaqPt: typeof homeFaq = [
+  {
+    q: 'Anúncios em vídeo com IA funcionam mesmo na Meta?',
+    a: 'Funcionam quando a estratégia está certa. O sistema de entrega da Meta premia anúncios que prendem a atenção e geram cliques, não importa como foram feitos. A IA nos deixa produzir mais versões dos ângulos que importam, para você achar os vencedores mais rápido. O que faz um anúncio vender continua sendo a mensagem: o problema, a promessa e a prova.',
+  },
+  {
+    q: 'Vocês também fazem anúncios para o YouTube?',
+    a: 'Sim. Cada conceito pode ser cortado para YouTube Shorts (9:16) e in-stream (16:9), com o gancho e a marca nos primeiros cinco segundos, antes do botão de pular.',
+  },
+  {
+    q: 'Vai dar para perceber que foi feito com IA?',
+    a: 'Alguns formatos parecem filmes de produto premium, outros parecem conteúdo de criador. Em todos seguimos uma regra: nunca apresentamos um avatar de IA como cliente real, nunca inventamos avaliações nem resultados e seguimos as regras da Meta e do YouTube sobre conteúdo gerado com IA, incluindo os selos de IA.',
+  },
+  {
+    q: 'Vocês precisam do meu produto físico?',
+    a: 'Normalmente não. Trabalhamos com as fotos do produto, os arquivos da embalagem e as páginas do produto. Para closes de textura ou demonstrações, uma amostra ou alguns vídeos de celular ajudam a manter o produto fiel à realidade.',
+  },
+  {
+    q: 'Vocês também rodam os anúncios?',
+    a: 'Podemos rodar. No Starter e no Growth entregamos anúncios prontos para subir e um plano de testes para você ou seu gestor de tráfego. No Scale podemos gerenciar as campanhas na sua conta de anúncios da Meta. Em qualquer caso, a conta e o investimento continuam sendo seus.',
+  },
+  {
+    q: 'O que os relatórios mostram?',
+    a: 'Investimento, ROAS, custo por compra, hook rate, hold rate, taxa de cliques e frequência, anúncio por anúncio, com uma decisão clara para cada um: escalar, ajustar ou pausar. Sempre que dá, mostramos os números da Meta ao lado dos números da sua loja, para nada parecer maior do que é.',
+  },
+  {
+    q: 'Em quanto tempo recebo os primeiros anúncios?',
+    a: 'Cerca de 7 dias úteis depois do início para o primeiro lote. Depois disso, anúncios novos chegam todo mês, em datas fixas.',
+  },
+  {
+    q: 'De quem são os anúncios?',
+    a: 'Seus. Depois de pagos, todos os arquivos finais são seus para usar em qualquer canal, sem taxas extras de licença.',
+  },
+  {
+    q: 'Vocês garantem resultados?',
+    a: 'Nenhuma agência honesta pode prometer um ROAS: o resultado depende da sua oferta, do preço, das margens e do mercado. O que garantimos é o trabalho: o volume, a pesquisa por trás de cada anúncio e um relatório claro do que aconteceu e do que vamos fazer em seguida.',
+  },
+  {
+    q: 'Tem contrato longo?',
+    a: 'Não. Os planos são mês a mês e você pode cancelar com 30 dias de aviso.',
+  },
+];
+
+export const plansFor = (lang: 'en' | 'pt') => (lang === 'pt' ? plansPt : plans);
+export const homeFaqFor = (lang: 'en' | 'pt') => (lang === 'pt' ? homeFaqPt : homeFaq);
+
 export const faqLd = (items: { q: string; a: string }[]) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',

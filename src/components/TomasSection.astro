@@ -4,41 +4,64 @@
 // brands' ads: the caption says so, and the web copy of the reel starts after the full-screen ad.
 import Tomas from './Tomas.astro';
 import voice from '../lib/tomas-voice.json';
+import { getLang, say } from '../i18n';
 
+const lang = getLang(Astro.url);
+const L = say(lang);
 const EN = 'That’s what we do at Stopframe Media: AI ads built on formats that have already proven they sell.';
+const ui = {
+  hear: L('Hear Tomás', 'Ouvir o Tomás'),
+  stop: L('Stop', 'Parar'),
+  on: L('Sound on', 'Com som'),
+  off: L('Sound off', 'Sem som'),
+};
 ---
 
-<section class="section s-light tomas-sec" id="tomas" aria-labelledby="tomas-title" data-tomas-sec>
+<section class="section s-light tomas-sec" id="tomas" aria-labelledby="tomas-title" data-tomas-sec data-ui={JSON.stringify(ui)}>
   <div class="container">
     <div class="section-head section-head--center">
-      <span class="eyebrow">Meet Tomás</span>
-      <h2 id="tomas-title">Our presenter is <em>drawn in code.</em></h2>
-      <p class="lead">Tomás breaks down ads that are already working, in Brazilian Portuguese, on Instagram. No actor, no studio: he’s drawn in code and voiced with AI.</p>
+      <span class="eyebrow">{L('Meet Tomás', 'Conheça o Tomás')}</span>
+      <h2 id="tomas-title" set:html={L('Our presenter is <em>drawn in code.</em>', 'O nosso apresentador é <em>desenhado em código.</em>')} />
+      <p class="lead">
+        {
+          L(
+            'Tomás breaks down ads that are already working, in Brazilian Portuguese, on Instagram. No actor, no studio: he’s drawn in code and voiced with AI.',
+            'O Tomás destrincha anúncios que já estão funcionando, no Instagram. Sem ator, sem estúdio: ele é desenhado em código e tem voz feita com IA.',
+          )
+        }
+      </p>
     </div>
 
     <div class="t-stage">
       <figure class="t-talk">
-        <div class="t-cam" role="img" aria-label="Tomás, the Stopframe Media presenter: a drawn young man in a navy cap and hoodie.">
+        <div class="t-cam" role="img" aria-label={L('Tomás, the Stopframe Media presenter: a drawn young man in a navy cap and hoodie.', 'Tomás, o apresentador da Stopframe Media: um jovem desenhado, de boné e moletom azul-marinho.')}>
           <Tomas uid="sec" viewBox="130 150 820 1060" />
         </div>
-        <button class="btn t-say" type="button" data-say aria-label="Hear Tomás say hello, with sound">
+        <button class="btn t-say" type="button" data-say aria-label={L('Hear Tomás say hello, with sound', 'Ouvir o Tomás, com som')}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-          <span data-say-label>Hear Tomás</span>
+          <span data-say-label>{ui.hear}</span>
         </button>
         <figcaption class="t-sub">
           <span class="t-pt" lang="pt-BR">{voice.words.map(([t, w]) => <span class="t-w" data-t={t}>{w} </span>)}</span>
-          <span class="t-en">{EN}</span>
+          {lang === 'en' && <span class="t-en">{EN}</span>}
         </figcaption>
         <audio src="/tomas/ola.mp3" preload="none" data-voice></audio>
       </figure>
 
       <figure class="t-reel">
         <div class="t-phone">
-          <video src="/tomas/reel.mp4" poster="/tomas/reel.jpg" muted loop playsinline preload="none" aria-label="Tomás’s latest breakdown on Instagram, in Brazilian Portuguese with captions" data-t-reel></video>
-          <span class="t-aitag" aria-hidden="true">Made with AI</span>
-          <button class="t-sound" type="button" aria-pressed="false" data-sound>Sound on</button>
+          <video src="/tomas/reel.mp4" poster="/tomas/reel.jpg" muted loop playsinline preload="none" aria-label={L('Tomás’s latest breakdown on Instagram, in Brazilian Portuguese with captions', 'A análise mais recente do Tomás no Instagram, com legendas')} data-t-reel></video>
+          <span class="t-aitag" aria-hidden="true">{L('Made with AI', 'Feito com IA')}</span>
+          <button class="t-sound" type="button" aria-pressed="false" data-sound>{ui.on}</button>
         </div>
-        <figcaption class="t-note">His latest breakdown, in Portuguese. The ads he reviews belong to their brands, not to us.</figcaption>
+        <figcaption class="t-note">
+          {
+            L(
+              'His latest breakdown, in Portuguese. The ads he reviews belong to their brands, not to us.',
+              'A análise mais recente dele. Os anúncios que ele analisa são das respectivas marcas, não nossos.',
+            )
+          }
+        </figcaption>
       </figure>
     </div>
   </div>
@@ -50,6 +73,7 @@ const EN = 'That’s what we do at Stopframe Media: AI ads built on formats that
 
   const sec = document.querySelector<HTMLElement>('[data-tomas-sec]');
   if (sec) {
+    const ui = JSON.parse(sec.dataset.ui!);
     const audio = sec.querySelector<HTMLAudioElement>('[data-voice]')!;
     const say = sec.querySelector<HTMLButtonElement>('[data-say]')!;
     const label = sec.querySelector<HTMLElement>('[data-say-label]')!;
@@ -89,7 +113,7 @@ const EN = 'That’s what we do at Stopframe Media: AI ads built on formats that
       cancelAnimationFrame(raf);
       setMouth('X');
       sec.classList.remove('is-talking');
-      label.textContent = 'Hear Tomás';
+      label.textContent = ui.hear;
     };
     say.addEventListener('click', () => {
       if (!audio.paused) {
@@ -99,14 +123,14 @@ const EN = 'That’s what we do at Stopframe Media: AI ads built on formats that
       }
       reel.muted = true;
       sound.setAttribute('aria-pressed', 'false');
-      sound.textContent = 'Sound on';
+      sound.textContent = ui.on;
       audio.currentTime = 0;
       lastWord = -1;
       lastNod = -1;
       words.forEach((el) => el.classList.remove('is-said'));
       audio.play().then(() => {
         sec.classList.add('is-talking');
-        label.textContent = 'Stop';
+        label.textContent = ui.stop;
         tick();
       }, stop);
     });
@@ -127,7 +151,7 @@ const EN = 'That’s what we do at Stopframe Media: AI ads built on formats that
       const on = reel.muted;
       reel.muted = !on;
       sound.setAttribute('aria-pressed', String(on));
-      sound.textContent = on ? 'Sound off' : 'Sound on';
+      sound.textContent = on ? ui.off : ui.on;
       if (on) {
         if (!audio.paused) {
           audio.pause();
@@ -267,11 +291,25 @@ const EN = 'That’s what we do at Stopframe Media: AI ads built on formats that
   }
 
   @media (max-width: 640px) {
+    .t-stage {
+      gap: 40px;
+    }
     .t-talk {
-      width: min(320px, 100%);
+      width: min(270px, 100%);
+      gap: 18px;
+    }
+    .t-cam {
+      border-width: 6px;
+      border-radius: 28px;
+    }
+    .t-pt {
+      font-size: 16px;
     }
     .t-reel {
-      width: min(260px, 100%);
+      width: min(240px, 100%);
+    }
+    .t-sound {
+      min-height: 40px;
     }
   }
   @media (prefers-reduced-motion: reduce) {

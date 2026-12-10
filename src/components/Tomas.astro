@@ -2,15 +2,25 @@
 // Tomás drawn live (see src/lib/tomas.ts). Idle motion is CSS: a slow head sway, blinks and a glance now and then.
 // Talking is driven by the page with mouthSetter() from src/lib/tomas-talk.ts.
 import { tomasSvg } from '../lib/tomas';
+import { tomasFullSvg, TOMAS_FULL } from '../lib/tomas-body';
 
 interface Props {
   uid: string;
-  viewBox: string;
+  viewBox?: string; // the bust (cam window) crop; ignored with `full`
+  full?: boolean; // full body, standing (the corner of every page)
 }
-const { uid, viewBox } = Astro.props;
+const { uid, viewBox = '130 150 820 1060', full = false } = Astro.props;
+const [px, py] = TOMAS_FULL.armPivot;
+const [fx, fy] = TOMAS_FULL.forearmPivot;
 ---
 
-<Fragment set:html={tomasSvg(uid, viewBox)} />
+{
+  full ? (
+    <Fragment set:html={tomasFullSvg(uid).replace('<svg ', `<svg style="--arm-x:${px}px;--arm-y:${py}px;--fore-x:${fx}px;--fore-y:${fy}px" `)} />
+  ) : (
+    <Fragment set:html={tomasSvg(uid, viewBox)} />
+  )
+}
 
 <style is:global>
   .tomas {
@@ -34,6 +44,14 @@ const { uid, viewBox } = Astro.props;
   }
   .tomas .irisg {
     animation: tomas-look 11s ease-in-out infinite;
+  }
+  .tomas [id$='-arm-wave'] {
+    transform-box: view-box;
+    transform-origin: var(--arm-x) var(--arm-y);
+  }
+  .tomas [id$='-arm-wave-fore'] {
+    transform-box: view-box;
+    transform-origin: var(--fore-x) var(--fore-y);
   }
   @keyframes tomas-sway {
     from {

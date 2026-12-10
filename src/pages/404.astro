@@ -3,16 +3,17 @@ import Layout from '../layouts/Layout.astro';
 import { BRAND } from '../brand.mjs';
 ---
 
-<Layout title={`Page not found | ${BRAND.name}`} description="This page doesn’t exist." noindex>
+<Layout title={`Page not found · Página não encontrada | ${BRAND.name}`} description="This page doesn’t exist." noindex>
   <section class="page-hero nf s-dark">
     <div class="glow" style="width:500px;height:500px;left:50%;top:-260px;translate:-50% 0;opacity:.14"></div>
     <div class="container">
       <span class="eyebrow">404</span>
       <h1>This frame <em>didn’t load.</em></h1>
       <p class="lead">The page you’re looking for has moved or never existed.</p>
+      <p class="lead" lang="pt-BR">Esta página mudou de lugar ou nunca existiu.</p>
       <div class="btn-row">
         <a class="btn" href="/">Back to home</a>
-        <a class="btn btn--ghost" href="/contact/">Get a free ad audit</a>
+        <a class="btn btn--ghost" href="/pt/" lang="pt-BR">Voltar ao início</a>
       </div>
     </div>
   </section>

@@ -1,6 +1,10 @@
 ---
 import Logo from './Logo.astro';
 import { BRAND } from '../brand.mjs';
+import { getLang, href, say } from '../i18n';
+const lang = getLang(Astro.url);
+const L = say(lang);
+const u = (p: string) => href(lang, p);
 const year = new Date().getFullYear();
 ---
 
@@ -9,35 +13,39 @@ const year = new Date().getFullYear();
     <div class="footer-top">
       <div class="footer-brand">
         <Logo size={32} id="footer" />
-        <p class="muted">AI video ads for Meta, Instagram and YouTube, with a report every week on what’s working.</p>
+        <p class="muted">{L('AI video ads for Meta, Instagram and YouTube, with a report every week on what’s working.', 'Anúncios em vídeo com IA para Meta, Instagram e YouTube, com um relatório toda semana sobre o que está funcionando.')}</p>
         <a class="footer-mail" href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
       </div>
-      <nav class="footer-cols" aria-label="Footer">
+      <nav class="footer-cols" aria-label={L('Footer', 'Rodapé')}>
         <div>
-          <h2>Services</h2>
+          <h2>{L('Services', 'Serviços')}</h2>
           <ul>
-            <li><a href="/#services">AI video ads</a></li>
-            <li><a href="/shopify-video-ads/">Shopify video ads</a></li>
-            <li><a href="/reporting/">Performance reporting</a></li>
+            <li><a href={u('/#services')}>{L('AI video ads', 'Anúncios em vídeo com IA')}</a></li>
+            <li><a href={u('/shopify-video-ads/')}>{L('Shopify video ads', 'Anúncios para Shopify')}</a></li>
+            <li><a href={u('/reporting/')}>{L('Performance reporting', 'Relatórios de desempenho')}</a></li>
           </ul>
         </div>
         <div>
-          <h2>Company</h2>
+          <h2>{L('Company', 'Empresa')}</h2>
           <ul>
-            <li><a href="/pricing/">Pricing</a></li>
-            <li><a href="/#faq">FAQ</a></li>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href={u('/pricing/')}>{L('Pricing', 'Preços')}</a></li>
+            <li><a href={u('/#faq')}>{L('FAQ', 'Perguntas frequentes')}</a></li>
+            <li><a href={u('/contact/')}>{L('Contact', 'Contato')}</a></li>
+            <li><a href={u('/privacy/')}>{L('Privacy', 'Privacidade')}</a></li>
           </ul>
         </div>
       </nav>
     </div>
     <p class="footer-giant" aria-hidden="true">{BRAND.name}</p>
     <div class="footer-bottom">
-      <p>© {year} {BRAND.name}. All rights reserved.</p>
+      <p>© {year} {BRAND.name}. {L('All rights reserved.', 'Todos os direitos reservados.')}</p>
       <p>
-        Not affiliated with Meta Platforms, Inc. or Google LLC. Meta, Facebook and Instagram are trademarks of Meta
-        Platforms, Inc. YouTube is a trademark of Google LLC. Shopify is a trademark of Shopify Inc.
+        {
+          L(
+            'Not affiliated with Meta Platforms, Inc. or Google LLC. Meta, Facebook and Instagram are trademarks of Meta Platforms, Inc. YouTube is a trademark of Google LLC. Shopify is a trademark of Shopify Inc.',
+            'Sem vínculo com a Meta Platforms, Inc. ou a Google LLC. Meta, Facebook e Instagram são marcas da Meta Platforms, Inc. YouTube é marca da Google LLC. Shopify é marca da Shopify Inc.',
+          )
+        }
       </p>
     </div>
   </div>

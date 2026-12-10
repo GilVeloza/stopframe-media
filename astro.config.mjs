@@ -8,6 +8,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/brand-options/') && !page.includes('/character-options/'),
+      i18n: { defaultLocale: 'en', locales: { en: 'en', pt: 'pt-BR' } },
     }),
   ],
   build: { inlineStylesheets: 'auto' },

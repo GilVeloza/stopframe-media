@@ -26,7 +26,8 @@ ${plans.map((p) => `- ${p.name}: ${p.price}${p.period}. ${p.pitch}`).join('\n')}
 - [Reporting](${u('/reporting/')})
 - [Video ads for Shopify stores](${u('/shopify-video-ads/')})
 - [Pricing](${u('/pricing/')})
-- [Contact / free ad audit](${u('/contact/')})
+- [Contact / book a free call](${u('/contact/')})
+- [Site in Brazilian Portuguese](${u('/pt/')})
 
 Contact: ${BRAND.email}
 `;

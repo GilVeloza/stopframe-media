@@ -1,0 +1,138 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CallForm from '../../components/CallForm.astro';
+import { BRAND } from '../../brand.mjs';
+import { breadcrumbLd } from '../../lib/content';
+import { getLang, href, say, langPaths } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.url);
+const L = say(lang);
+const u = (p: string) => href(lang, p);
+
+// Gil, 10/12/2026: the offer is a free call (it was a free ad audit).
+const title = L(`Book a Free Call — Contact | ${BRAND.name}`, `Agende uma Call Grátis — Contato | ${BRAND.name}`);
+const description = L(
+  'Book a free call: we look at your product and your ads with you and show you the three ad angles we’d test first. AI video ads for Meta, Instagram and YouTube.',
+  'Agende uma call grátis: olhamos o seu produto e os seus anúncios com você e mostramos os três ângulos de anúncio que testaríamos primeiro. Anúncios em vídeo com IA para Meta, Instagram e YouTube.',
+);
+
+const crumbs = breadcrumbLd(BRAND.url, [
+  { name: L('Home', 'Início'), path: u('/') },
+  { name: L('Contact', 'Contato'), path: u('/contact/') },
+]);
+const contactLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: L('Book a free call', 'Agende uma call grátis'),
+  url: new URL(u('/contact/'), BRAND.url).href,
+  mainEntity: { '@id': `${BRAND.url}/#org` },
+};
+const steps = L(
+  [
+    ['You send the form.', 'Two minutes.'],
+    ['We confirm a time.', 'By email, within 48 hours.'],
+    ['We talk.', 'Your brand, your ads and three angles to test. Free, no obligation.'],
+  ],
+  [
+    ['Você envia o formulário.', 'Leva dois minutos.'],
+    ['Confirmamos o horário.', 'Por e-mail, em até 48 horas.'],
+    ['A gente conversa.', 'Sua marca, seus anúncios e três ângulos para testar. Grátis e sem compromisso.'],
+  ],
+);
+---
+
+<Layout title={title} description={description} jsonLd={[crumbs, contactLd]}>
+  <section class="page-hero contact s-dark">
+    <div class="glow" style="width:600px;height:600px;left:-280px;top:-300px;opacity:.12"></div>
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <nav class="breadcrumbs" aria-label={L('Breadcrumb', 'Navegação')}><a href={u('/')}>{L('Home', 'Início')}</a><span>/</span><span>{L('Contact', 'Contato')}</span></nav>
+        <span class="eyebrow">{L('Free call', 'Call grátis')}</span>
+        <h1 set:html={L('Let’s find your <em>winning angle.</em>', 'Vamos achar o seu <em>ângulo vencedor.</em>')} />
+        <p class="lead">
+          {
+            L(
+              'Tell us what you sell and when suits you. On the call we look at your product and your ads together, and you leave with the three angles we’d test first and an honest view on whether we’re the right fit.',
+              'Conte o que você vende e qual horário é melhor. Na call olhamos juntos o seu produto e os seus anúncios, e você sai com os três ângulos que testaríamos primeiro e uma opinião honesta sobre se somos a agência certa para você.',
+            )
+          }
+        </p>
+        <ol class="next-steps">
+          {
+            steps.map(([b, t]) => (
+              <li>
+                <span>
+                  <b>{b}</b> {t}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="micro">{L('Prefer email?', 'Prefere e-mail?')} <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a></p>
+      </div>
+
+      <div class="card s-light contact-form">
+        <CallForm uid="c" />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  .contact-copy {
+    display: grid;
+    gap: 0;
+  }
+  .contact-copy h1 {
+    margin-top: 20px;
+  }
+  .next-steps {
+    list-style: none;
+    margin: 36px 0 28px;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    counter-reset: n;
+  }
+  .next-steps li {
+    counter-increment: n;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    align-items: center;
+    color: var(--muted);
+  }
+  .next-steps li::before {
+    content: counter(n);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .next-steps b {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .contact-form {
+    padding: clamp(20px, 3vw, 32px);
+  }
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+    .next-steps {
+      margin: 28px 0 20px;
+    }
+  }
+</style>

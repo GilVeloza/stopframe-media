@@ -1,0 +1,238 @@
+---
+// The form to book a free call (Gil, 10/12/2026: «free call», not «free audit»). Used on /contact/ and in the
+// window that opens when the visitor taps Tomás. Sends to BRAND.formEndpoint; with no endpoint it opens the
+// visitor's email app with the details filled in. `uid` keeps the field ids unique when two forms share a page.
+import { BRAND } from '../brand.mjs';
+import { getLang, href, say } from '../i18n';
+
+interface Props {
+  uid: string;
+  class?: string;
+}
+const { uid, class: cls = '' } = Astro.props;
+const lang = getLang(Astro.url);
+const L = say(lang);
+const id = (f: string) => `${uid}-${f}`;
+const msg = {
+  sending: L('Sending…', 'Enviando…'),
+  ok: L('Thanks! We’ll email you within 48 hours to confirm a time.', 'Obrigado! Respondemos por e-mail em até 48 horas para confirmar o horário.'),
+  fail: L(`Something went wrong. Please email us at ${BRAND.email}.`, `Algo deu errado. Escreva para ${BRAND.email}.`),
+  mail: L('Your email app should open with the details filled in.', 'O seu app de e-mail deve abrir com os dados preenchidos.'),
+  subject: L('Free call request', 'Pedido de call grátis'),
+};
+---
+
+<form
+  class:list={['form', 'call-form', cls]}
+  data-call-form
+  data-endpoint={BRAND.formEndpoint}
+  data-email={BRAND.email}
+  data-msg={JSON.stringify(msg)}
+  novalidate
+>
+  <div class="field">
+    <label for={id('name')}>{L('Your name', 'Seu nome')}</label>
+    <input id={id('name')} name="name" type="text" autocomplete="name" required />
+  </div>
+  <div class="field">
+    <label for={id('email')}>{L('Work email', 'E-mail profissional')}</label>
+    <input id={id('email')} name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="field">
+    <label for={id('site')}>{L('Store, website or Instagram', 'Loja, site ou Instagram')}</label>
+    <input id={id('site')} name="website" type="text" inputmode="url" autocapitalize="off" placeholder={L('https:// or @yourbrand', 'https:// ou @suamarca')} required />
+  </div>
+  <div class="row2">
+    <div class="field">
+      <label for={id('spend')}>{L('Monthly ad spend', 'Investimento mensal em anúncios')}</label>
+      <select id={id('spend')} name="spend" required>
+        <option value="">{L('Choose one', 'Escolha')}</option>
+        <option value="none">{L('Not running ads yet', 'Ainda não anuncio')}</option>
+        <option value="<1k">{L('Under $1,000', 'Menos de US$ 1.000')}</option>
+        <option value="1k-5k">{L('$1,000 – $5,000', 'US$ 1.000 – 5.000')}</option>
+        <option value="5k-20k">{L('$5,000 – $20,000', 'US$ 5.000 – 20.000')}</option>
+        <option value="20k+">{L('$20,000+', 'Mais de US$ 20.000')}</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for={id('time')}>{L('Best time for a call', 'Melhor horário para a call')}</label>
+      <select id={id('time')} name="time" required>
+        <option value="">{L('Choose one', 'Escolha')}</option>
+        <option value="morning">{L('Morning', 'Manhã')}</option>
+        <option value="afternoon">{L('Afternoon', 'Tarde')}</option>
+        <option value="evening">{L('Evening', 'Noite')}</option>
+      </select>
+    </div>
+  </div>
+  <div class="row2">
+    <div class="field">
+      <label for={id('phone')}>{L('Phone or WhatsApp (optional)', 'Telefone ou WhatsApp (opcional)')}</label>
+      <input id={id('phone')} name="phone" type="tel" autocomplete="tel" />
+    </div>
+    <div class="field">
+      <label for={id('plan')}>{L('Interested in', 'Tenho interesse em')}</label>
+      <select id={id('plan')} name="plan">
+        <option value="not-sure">{L('Not sure yet', 'Ainda não sei')}</option>
+        <option value="launch-pack">Launch Pack</option>
+        <option value="starter">Starter</option>
+        <option value="growth">Growth</option>
+        <option value="scale">Scale</option>
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for={id('msg')}>{L('What do you sell, and what’s the goal?', 'O que você vende e qual é o objetivo?')}</label>
+    <textarea
+      id={id('msg')}
+      name="message"
+      rows="3"
+      placeholder={L('e.g. Skincare, 3 hero products. We want to lower our cost per purchase.', 'Ex.: skincare, 3 produtos principais. Queremos baixar o custo por compra.')}></textarea>
+  </div>
+  <input type="hidden" name="timezone" value="" />
+  <input type="hidden" name="language" value={lang} />
+  <button class="btn" type="submit">{L('Book my free call', 'Quero marcar minha call')}</button>
+  <p class="form-note">
+    {L('We only use your details to arrange the call. See our', 'Usamos os seus dados só para marcar a call. Veja a nossa')}
+    <a href={href(lang, '/privacy/')}>{L('privacy policy', 'política de privacidade')}</a>.
+  </p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-call-form]').forEach((form) => {
+    const msg = JSON.parse(form.dataset.msg!);
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const tz = form.querySelector<HTMLInputElement>('[name=timezone]')!;
+    try {
+      tz.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    } catch {}
+    // ?plan=growth (from the pricing cards) picks the plan
+    const plan = new URLSearchParams(location.search).get('plan');
+    const planSelect = form.querySelector<HTMLSelectElement>('[name=plan]');
+    if (plan && planSelect && [...planSelect.options].some((o) => o.value === plan)) planSelect.value = plan;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      const endpoint = form.dataset.endpoint;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      if (endpoint) {
+        btn.disabled = true;
+        status.textContent = msg.sending;
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(data),
+          });
+          if (!res.ok) throw new Error(String(res.status));
+          form.reset();
+          status.textContent = msg.ok;
+        } catch {
+          status.textContent = msg.fail;
+        } finally {
+          btn.disabled = false;
+        }
+        return;
+      }
+      // No endpoint configured: open the visitor's email app with the details filled in.
+      const body = [
+        `Name: ${data.name}`,
+        `Email: ${data.email}`,
+        `Website: ${data.website}`,
+        `Phone: ${data.phone || '-'}`,
+        `Monthly ad spend: ${data.spend}`,
+        `Best time: ${data.time} (${data.timezone})`,
+        `Interested in: ${data.plan}`,
+        `Language: ${data.language}`,
+        '',
+        data.message || '',
+      ].join('\n');
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = msg.mail;
+    });
+  });
+</script>
+
+<style>
+  .call-form {
+    display: grid;
+    gap: 16px;
+  }
+  .field {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+  }
+  .row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line-2);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  textarea {
+    resize: vertical;
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23a6a5ae' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 40px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--faint);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+  .call-form .btn {
+    width: 100%;
+    margin-top: 4px;
+  }
+  .form-note {
+    font-size: 13px;
+    color: var(--faint);
+    text-align: center;
+  }
+  .form-status {
+    font-size: 14px;
+    color: var(--accent-small);
+    text-align: center;
+    min-height: 1em;
+  }
+  @media (max-width: 520px) {
+    .row2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

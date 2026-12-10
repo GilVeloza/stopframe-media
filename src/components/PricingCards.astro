@@ -1,12 +1,16 @@
 ---
-import { plans } from '../lib/content';
+import { plansFor } from '../lib/content';
+import { getLang, href, say } from '../i18n';
+const lang = getLang(Astro.url);
+const L = say(lang);
+const plans = plansFor(lang);
 ---
 
 <div class="plans">
   {
     plans.map((p) => (
       <article class:list={['plan', { featured: p.featured }]}>
-        {p.featured && <span class="plan-flag">Most popular</span>}
+        {p.featured && <span class="plan-flag">{L('Most popular', 'Mais escolhido')}</span>}
         <h3>{p.name}</h3>
         <p class="plan-pitch">{p.pitch}</p>
         <p class="plan-price">
@@ -18,7 +22,7 @@ import { plans } from '../lib/content';
             <li>{f}</li>
           ))}
         </ul>
-        <a class:list={['btn', { 'btn--ghost': !p.featured }]} href={`/contact/?plan=${p.name.toLowerCase()}`}>
+        <a class:list={['btn', { 'btn--ghost': !p.featured }]} href={href(lang, `/contact/?plan=${p.name.toLowerCase()}`)}>
           {p.cta}
         </a>
       </article>
@@ -26,7 +30,12 @@ import { plans } from '../lib/content';
   }
 </div>
 <p class="plans-note">
-  Ad spend is paid directly to Meta or Google and isn’t included. Month to month, cancel with 30 days’ notice. You own every ad.
+  {
+    L(
+      'Ad spend is paid directly to Meta or Google and isn’t included. Month to month, cancel with 30 days’ notice. You own every ad.',
+      'O investimento em mídia é pago direto à Meta ou ao Google e não está incluído. Mês a mês, cancele com 30 dias de aviso. Todo anúncio é seu.',
+    )
+  }
 </p>
 
 <style>

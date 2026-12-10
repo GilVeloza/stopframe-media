@@ -1,6 +1,7 @@
 ---
 import type { ConceptAd } from '../lib/ads';
 import { productSvg } from '../lib/products';
+import { getLang, say } from '../i18n';
 
 interface Props {
   ad: ConceptAd;
@@ -14,6 +15,7 @@ interface Props {
 }
 
 const { ad, width = 270, offset = 0, uid = ad.id, class: className = '', style: extraStyle = '', lazy = false, near = false } = Astro.props;
+const L = say(getLang(Astro.url));
 const words = ad.hook.split(' ');
 const svg = productSvg(ad.product, uid, { p1: ad.p1, p2: ad.p2, label: ad.label, sub: ad.labelSub });
 const style = [
@@ -27,7 +29,7 @@ const style = [
 ---
 
 <figure class:list={['phone', className]} style={style} data-phone>
-  <div class="screen" role="img" aria-label={ad.video ? `AI-generated video ad for ${ad.brand} (fictional brand), ${ad.format.toLowerCase()}: ${ad.captions.join('. ')}.` : `Concept video ad for ${ad.brand} (fictional brand): “${ad.hook}” ${ad.captions.join('. ')}. ${ad.offer}.`}>
+  <div class="screen" role="img" aria-label={ad.video ? L(`AI-generated video ad for ${ad.brand} (fictional brand), ${ad.format.toLowerCase()}: ${ad.captions.join('. ')}.`, `Anúncio em vídeo gerado com IA para ${ad.brand} (marca fictícia), ${ad.format.toLowerCase()}: ${ad.captions.join('. ')}.`) : L(`Concept video ad for ${ad.brand} (fictional brand): “${ad.hook}” ${ad.captions.join('. ')}. ${ad.offer}.`, `Conceito de anúncio em vídeo para ${ad.brand} (marca fictícia): “${ad.hook}” ${ad.captions.join('. ')}. ${ad.offer}.`)}>
     {
       ad.video ? (
         <>
@@ -36,7 +38,7 @@ const style = [
           ) : (
             <video class="vid" src={ad.video} poster={ad.poster} autoplay muted loop playsinline preload="metadata" />
           )}
-          <span class="aitag" aria-hidden="true">Made with AI</span>
+          <span class="aitag" aria-hidden="true">{L('Made with AI', 'Feito com IA')}</span>
         </>
       ) : (
         <>
@@ -66,7 +68,7 @@ const style = [
       <div class="bar"><i></i></div>
       <div class="head">
         <span class="av">{ad.brand.charAt(0)}</span>
-        <span class="who"><b>{ad.brand}</b><small>Sponsored</small></span>
+        <span class="who"><b>{ad.brand}</b><small>{L('Sponsored', 'Patrocinado')}</small></span>
         <span class="dots">•••</span>
       </div>
       <div class="rail">

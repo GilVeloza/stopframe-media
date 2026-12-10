@@ -1,63 +1,97 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import PhoneAd from '../components/PhoneAd.astro';
-import ReportMock from '../components/ReportMock.astro';
-import Faq from '../components/Faq.astro';
-import CtaBand from '../components/CtaBand.astro';
-import PricingCards from '../components/PricingCards.astro';
-import TomasSection from '../components/TomasSection.astro';
-import { BRAND } from '../brand.mjs';
-import { videoAds } from '../lib/ads';
-import { icons, homeFaq, faqLd } from '../lib/content';
+import Layout from '../../layouts/Layout.astro';
+import PhoneAd from '../../components/PhoneAd.astro';
+import ReportMock from '../../components/ReportMock.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PricingCards from '../../components/PricingCards.astro';
+import TomasSection from '../../components/TomasSection.astro';
+import { BRAND } from '../../brand.mjs';
+import { adsFor } from '../../lib/ads';
+import { icons, homeFaq, homeFaqFor, faqLd } from '../../lib/content';
+import { getLang, href, say, langPaths } from '../../i18n';
 
-// Short FAQ on the homepage: the questions people ask before an audit.
+export const getStaticPaths = langPaths;
+const lang = getLang(Astro.url);
+const L = say(lang);
+const u = (p: string) => href(lang, p);
+
+// Short FAQ on the homepage: the questions people ask before a call.
 const KEEP_FAQ = ['Do AI video ads actually work on Meta?', 'Will people be able to tell it’s made with AI?', 'Do you need my physical product?', 'How fast will I get the first ads?', 'Who owns the ads?', 'Is there a long contract?'];
-const faq = homeFaq.filter((f) => KEEP_FAQ.includes(f.q));
+const faq = homeFaq.flatMap((f, i) => (KEEP_FAQ.includes(f.q) ? [homeFaqFor(lang)[i]] : []));
 
 // Simple, direct homepage (Gil, 26/11/2026): only ads like the ones in the carousel, and reporting.
 // The previous, longer version is in _retirado/index-antes-de-simplificar.astro.
 
 // Hero reel: real AI-made clips (fictional brands), labelled "Made with AI" on screen.
-const reel = videoAds;
+const reel = adsFor(lang);
 // Starting arc before the script takes over (also the layout without JavaScript): k = slot from the centre.
 const reelArc = reel.map((ad, i) => ({ ad, k: i > reel.length / 2 ? i - reel.length : i }));
 
-const title = `AI Video Ads for Meta, Instagram & YouTube | ${BRAND.name}`;
-const description = 'AI video ads for Meta, Instagram and YouTube. New ads every month and a weekly report on what sells.';
+const title = L(`AI Video Ads for Meta, Instagram & YouTube | ${BRAND.name}`, `Anúncios em Vídeo com IA para Meta, Instagram e YouTube | ${BRAND.name}`);
+const description = L(
+  'AI video ads for Meta, Instagram and YouTube. New ads every month and a weekly report on what sells.',
+  'Anúncios em vídeo com IA para Meta, Instagram e YouTube. Anúncios novos todo mês e um relatório semanal do que vende.',
+);
 
 const serviceLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'AI video ads for Meta, Instagram and YouTube',
-  serviceType: 'AI video advertising',
+  name: L('AI video ads for Meta, Instagram and YouTube', 'Anúncios em vídeo com IA para Meta, Instagram e YouTube'),
+  serviceType: L('AI video advertising', 'Publicidade em vídeo com IA'),
   provider: { '@id': `${BRAND.url}/#org` },
   areaServed: 'Worldwide',
   description,
 };
 
+// Gil, 10/12/2026: the first step is a free call (not a free audit).
 const steps = [
-  { title: 'Free audit', text: 'Send us your product. We look at your ads, your store and what your customers say, and pick the angles worth testing.' },
-  { title: 'New ads every month', text: 'AI video ads like these, made for your product and cut for every placement. You approve them before they go live.' },
-  { title: 'A weekly report', text: 'What sold, what to fix and what we make next. Then the next batch: more of what works.' },
+  {
+    title: L('Free call', 'Call grátis'),
+    text: L(
+      'Book a call and show us your product. We look at your ads, your store and what your customers say, and pick the angles worth testing.',
+      'Marque uma call e mostre o seu produto. Olhamos os seus anúncios, a sua loja e o que os seus clientes dizem, e escolhemos os ângulos que valem o teste.',
+    ),
+  },
+  {
+    title: L('New ads every month', 'Anúncios novos todo mês'),
+    text: L(
+      'AI video ads like these, made for your product and cut for every placement. You approve them before they go live.',
+      'Anúncios em vídeo com IA como estes, feitos para o seu produto e cortados para cada posicionamento. Você aprova antes de irem ao ar.',
+    ),
+  },
+  {
+    title: L('A weekly report', 'Um relatório semanal'),
+    text: L(
+      'What sold, what to fix and what we make next. Then the next batch: more of what works.',
+      'O que vendeu, o que ajustar e o que fazemos em seguida. Depois, o próximo lote: mais do que funciona.',
+    ),
+  },
 ];
 ---
 
 <Layout title={title} description={description} jsonLd={[serviceLd, faqLd(faq)]}>
   <!-- HERO -->
   <section class="hero s-dark">
-    <div class="reel" role="group" aria-label="AI-made video ads for fictional brands" data-reel>
+    <div class="reel" role="group" aria-label={L('AI-made video ads for fictional brands', 'Anúncios em vídeo feitos com IA para marcas fictícias')} data-reel>
       {reelArc.map(({ ad, k }) => <PhoneAd ad={ad} width={176} uid={`r-${ad.id}`} class="r" lazy near={Math.abs(k) <= 5} style={`--k:${k};--k2:${k * k}`} />)}
     </div>
 
     <div class="container hero-copy">
-      <p class="eyebrow eyebrow--muted">AI video ads · Meta, Instagram &amp; YouTube</p>
-      <h1>Video that <em>stops</em> the scroll.</h1>
-      <p class="lead">Ads like these, made for your product. New AI video ads every month and a weekly report on what sells.</p>
+      <p class="eyebrow eyebrow--muted">{L('AI video ads · Meta, Instagram & YouTube', 'Anúncios em vídeo com IA · Meta, Instagram e YouTube')}</p>
+      <h1 set:html={L('Video that <em>stops</em> the scroll.', 'Vídeo que <em>para</em> o scroll.')} />
+      <p class="lead">
+        {
+          L(
+            'Ads like these, made for your product. New AI video ads every month and a weekly report on what sells.',
+            'Anúncios como estes, feitos para o seu produto. Anúncios novos com IA todo mês e um relatório semanal do que vende.',
+          )
+        }
+      </p>
       <div class="btn-row btn-row--center">
-        <a class="btn" href="/contact/">Get a free ad audit <Fragment set:html={icons.arrow} /></a>
-        <a class="btn btn--ghost" href="#services">How it works</a>
+        <a class="btn" href={u('/contact/')}>{L('Book a free call', 'Agende uma call grátis')} <Fragment set:html={icons.arrow} /></a>
+        <a class="btn btn--ghost" href="#services">{L('How it works', 'Como funciona')}</a>
       </div>
-
     </div>
   </section>
 
@@ -68,8 +102,8 @@ const steps = [
   <section class="section s-light section--line" id="services" aria-labelledby="services-title">
     <div class="container">
       <div class="section-head section-head--center">
-        <span class="eyebrow">Ads</span>
-        <h2 id="services-title">Three steps. <em>Every month.</em></h2>
+        <span class="eyebrow">{L('Ads', 'Anúncios')}</span>
+        <h2 id="services-title" set:html={L('Three steps. <em>Every month.</em>', 'Três passos. <em>Todo mês.</em>')} />
       </div>
       <ol class="steps3">
         {
@@ -89,21 +123,25 @@ const steps = [
   <section class="section s-dark reporting" aria-labelledby="reporting-title">
     <div class="container">
       <div class="section-head section-head--center">
-        <span class="eyebrow eyebrow--pill">Reporting</span>
-        <h2 id="reporting-title">Know which ad is <em>paying for itself.</em></h2>
+        <span class="eyebrow eyebrow--pill">{L('Reporting', 'Relatórios')}</span>
+        <h2 id="reporting-title" set:html={L('Know which ad is <em>paying for itself.</em>', 'Saiba qual anúncio <em>se paga.</em>')} />
         <p class="lead">
-          A short weekly report that ends in decisions, not just charts: what to scale, what to fix and what we’re
-          making next.
+          {
+            L(
+              'A short weekly report that ends in decisions, not just charts: what to scale, what to fix and what we’re making next.',
+              'Um relatório semanal curto que termina em decisões, não só em gráficos: o que escalar, o que ajustar e o que vamos produzir em seguida.',
+            )
+          }
         </p>
       </div>
       <ReportMock />
       <ul class="report-points">
-        <li>Hook rate, hold rate, CTR, CPA and ROAS for every ad</li>
-        <li>Platform numbers next to your store’s numbers</li>
-        <li>A clear call on each ad and next week’s plan</li>
+        <li>{L('Hook rate, hold rate, CTR, CPA and ROAS for every ad', 'Hook rate, hold rate, CTR, CPA e ROAS de cada anúncio')}</li>
+        <li>{L('Platform numbers next to your store’s numbers', 'Os números da plataforma ao lado dos números da sua loja')}</li>
+        <li>{L('A clear call on each ad and next week’s plan', 'Uma decisão clara para cada anúncio e o plano da próxima semana')}</li>
       </ul>
       <div class="btn-row btn-row--center">
-        <a class="btn btn--ghost" href="/reporting/">How we report <Fragment set:html={icons.arrow} /></a>
+        <a class="btn btn--ghost" href={u('/reporting/')}>{L('How we report', 'Como fazemos os relatórios')} <Fragment set:html={icons.arrow} /></a>
       </div>
     </div>
   </section>
@@ -112,9 +150,16 @@ const steps = [
   <section class="section s-light section--line" id="pricing" aria-labelledby="pricing-title">
     <div class="container">
       <div class="section-head section-head--center">
-        <span class="eyebrow">Pricing</span>
-        <h2 id="pricing-title">Simple plans. <em>No lock-in.</em></h2>
-        <p class="lead">Pick how many ads you want a month. Upgrade, downgrade or cancel any month.</p>
+        <span class="eyebrow">{L('Pricing', 'Preços')}</span>
+        <h2 id="pricing-title" set:html={L('Simple plans. <em>No lock-in.</em>', 'Planos simples. <em>Sem fidelidade.</em>')} />
+        <p class="lead">
+          {
+            L(
+              'Pick how many ads you want a month. Upgrade, downgrade or cancel any month.',
+              'Escolha quantos anúncios quer por mês. Suba, desça ou cancele o plano em qualquer mês.',
+            )
+          }
+        </p>
       </div>
       <PricingCards />
     </div>
@@ -124,8 +169,8 @@ const steps = [
   <section class="section s-light section--line" id="faq" aria-labelledby="faq-title">
     <div class="container">
       <div class="section-head section-head--center">
-        <span class="eyebrow">FAQ</span>
-        <h2 id="faq-title">Questions, <em>answered.</em></h2>
+        <span class="eyebrow">{L('FAQ', 'Perguntas')}</span>
+        <h2 id="faq-title" set:html={L('Questions, <em>answered.</em>', 'Perguntas, <em>respondidas.</em>')} />
       </div>
       <Faq items={faq} />
     </div>
@@ -337,8 +382,24 @@ const steps = [
   }
 
   @media (max-width: 640px) {
+    /* phones: the headline and the button show on the first screen */
+    .hero {
+      padding-top: 12px;
+      padding-bottom: 56px;
+    }
     .reel {
-      --rw: 132px;
+      --rw: 116px;
+      height: calc(var(--rw) * 1.84 + 40px);
+    }
+    .hero-copy {
+      gap: 16px;
+    }
+    .step3 {
+      padding: 20px;
+      gap: 8px;
+    }
+    .step3 h3 {
+      font-size: 20px;
     }
   }
 </style>
