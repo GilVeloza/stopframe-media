@@ -1,6 +1,6 @@
 // Hero carousel (Gil, 10/12/2026): AI-made ads by other brands that are running on Meta, from the GetHookd list
 // Joana collected (reels/gethookd/anuncios.csv; the files are on the NAS «Anuncios GetHookd»). They are NOT our
-// work: each phone shows the brand's name and how long the ad has been live, the hero copy says they are other
+// work: each phone shows only how long the ad has been live (no brand header: we have no real logos), the hero copy says they are other
 // brands' ads, and the footer says they are examples we did not make. No label over the video (Gil: it looked ugly).
 // Gil asked for every ad that is made with AI and has a great opening hook. Left out: real people on camera
 // (11, 19, 30, 40, 51), weaker openings (06, 18, 24, 25, 26, 43, 50) and the «Evitar» list of the plan, which
