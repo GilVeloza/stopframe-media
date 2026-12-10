@@ -5,6 +5,7 @@ import ReportMock from '../components/ReportMock.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import PricingCards from '../components/PricingCards.astro';
+import TomasSection from '../components/TomasSection.astro';
 import { BRAND } from '../brand.mjs';
 import { videoAds } from '../lib/ads';
 import { icons, homeFaq, faqLd } from '../lib/content';
@@ -60,8 +61,11 @@ const steps = [
     </div>
   </section>
 
+  <!-- TOMÁS, OUR PRESENTER -->
+  <TomasSection />
+
   <!-- ADS: HOW IT WORKS -->
-  <section class="section s-light" id="services" aria-labelledby="services-title">
+  <section class="section s-light section--line" id="services" aria-labelledby="services-title">
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow">Ads</span>

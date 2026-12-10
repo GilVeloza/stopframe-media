@@ -1,0 +1,282 @@
+---
+// Homepage section «Meet Tomás» (Gil, 10/12/2026): Tomás drawn live, who says his line with lip sync when asked
+// (reel 2 voice, see scripts/tomas-web.mjs), and a phone playing his latest breakdown. The ads he reviews are other
+// brands' ads: the caption says so, and the web copy of the reel starts after the full-screen ad.
+import Tomas from './Tomas.astro';
+import voice from '../lib/tomas-voice.json';
+
+const EN = 'That’s what we do at Stopframe Media: AI ads built on formats that have already proven they sell.';
+---
+
+<section class="section s-light tomas-sec" id="tomas" aria-labelledby="tomas-title" data-tomas-sec>
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">Meet Tomás</span>
+      <h2 id="tomas-title">Our presenter is <em>drawn in code.</em></h2>
+      <p class="lead">Tomás breaks down ads that are already working, in Brazilian Portuguese, on Instagram. No actor, no studio: he’s drawn in code and voiced with AI.</p>
+    </div>
+
+    <div class="t-stage">
+      <figure class="t-talk">
+        <div class="t-cam" role="img" aria-label="Tomás, the Stopframe Media presenter: a drawn young man in a navy cap and hoodie.">
+          <Tomas uid="sec" viewBox="130 150 820 1060" />
+        </div>
+        <button class="btn t-say" type="button" data-say aria-label="Hear Tomás say hello, with sound">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <span data-say-label>Hear Tomás</span>
+        </button>
+        <figcaption class="t-sub">
+          <span class="t-pt" lang="pt-BR">{voice.words.map(([t, w]) => <span class="t-w" data-t={t}>{w} </span>)}</span>
+          <span class="t-en">{EN}</span>
+        </figcaption>
+        <audio src="/tomas/ola.mp3" preload="none" data-voice></audio>
+      </figure>
+
+      <figure class="t-reel">
+        <div class="t-phone">
+          <video src="/tomas/reel.mp4" poster="/tomas/reel.jpg" muted loop playsinline preload="none" aria-label="Tomás’s latest breakdown on Instagram, in Brazilian Portuguese with captions" data-t-reel></video>
+          <span class="t-aitag" aria-hidden="true">Made with AI</span>
+          <button class="t-sound" type="button" aria-pressed="false" data-sound>Sound on</button>
+        </div>
+        <figcaption class="t-note">His latest breakdown, in Portuguese. The ads he reviews belong to their brands, not to us.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mouthSetter, nod } from '../lib/tomas-talk';
+  import voice from '../lib/tomas-voice.json';
+
+  const sec = document.querySelector<HTMLElement>('[data-tomas-sec]');
+  if (sec) {
+    const audio = sec.querySelector<HTMLAudioElement>('[data-voice]')!;
+    const say = sec.querySelector<HTMLButtonElement>('[data-say]')!;
+    const label = sec.querySelector<HTMLElement>('[data-say-label]')!;
+    const words = [...sec.querySelectorAll<HTMLElement>('.t-w')];
+    const reel = sec.querySelector<HTMLVideoElement>('[data-t-reel]')!;
+    const sound = sec.querySelector<HTMLButtonElement>('[data-sound]')!;
+    const setMouth = mouthSetter(sec, 'sec');
+    const keys = voice.keys as [number, string][];
+    const starts = voice.words.map(([t]) => t as number);
+
+    // --- Tomás says his line: mouth from the lip-sync keys, a nod on longer words, words light up as he says them
+    let raf = 0;
+    let lastWord = -1;
+    let lastNod = -1;
+    const tick = () => {
+      const t = audio.currentTime;
+      let s = 'X';
+      for (const [k, sh] of keys) {
+        if (k > t) break;
+        s = sh;
+      }
+      setMouth(s);
+      let w = -1;
+      while (w + 1 < starts.length && starts[w + 1] <= t) w++;
+      if (w !== lastWord) {
+        words.forEach((el, i) => el.classList.toggle('is-said', i <= w));
+        const text = voice.words[w]?.[1] as string | undefined;
+        if (text && text.replace(/\W/g, '').length >= 5 && t - lastNod > 0.6) {
+          nod(sec, 'sec');
+          lastNod = t;
+        }
+        lastWord = w;
+      }
+      if (!audio.paused) raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      setMouth('X');
+      sec.classList.remove('is-talking');
+      label.textContent = 'Hear Tomás';
+    };
+    say.addEventListener('click', () => {
+      if (!audio.paused) {
+        audio.pause();
+        stop();
+        return;
+      }
+      reel.muted = true;
+      sound.setAttribute('aria-pressed', 'false');
+      sound.textContent = 'Sound on';
+      audio.currentTime = 0;
+      lastWord = -1;
+      lastNod = -1;
+      words.forEach((el) => el.classList.remove('is-said'));
+      audio.play().then(() => {
+        sec.classList.add('is-talking');
+        label.textContent = 'Stop';
+        tick();
+      }, stop);
+    });
+    audio.addEventListener('ended', stop);
+
+    // --- the reel: plays muted while on screen (not with reduced motion); «Sound on» restarts it with sound
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false;
+    new IntersectionObserver(
+      ([e]) => {
+        seen = e.isIntersecting;
+        if (seen && (!still || !reel.muted)) reel.play().catch(() => {});
+        else reel.pause();
+      },
+      { threshold: 0.35 },
+    ).observe(reel);
+    sound.addEventListener('click', () => {
+      const on = reel.muted;
+      reel.muted = !on;
+      sound.setAttribute('aria-pressed', String(on));
+      sound.textContent = on ? 'Sound off' : 'Sound on';
+      if (on) {
+        if (!audio.paused) {
+          audio.pause();
+          stop();
+        }
+        reel.currentTime = 0;
+        reel.play().catch(() => {});
+      } else if (still) reel.pause();
+    });
+  }
+</script>
+
+<style>
+  .t-stage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(36px, 6vw, 88px);
+  }
+  figure {
+    margin: 0;
+  }
+
+  /* Tomás in a camera window, as in the reels */
+  .t-talk {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+    width: min(380px, 100%);
+  }
+  .t-cam {
+    width: 100%;
+    aspect-ratio: 820 / 1060;
+    overflow: hidden;
+    border: 8px solid #fff;
+    border-radius: 34px;
+    background: #d5d9df;
+    box-shadow:
+      0 0 0 2px var(--ink),
+      8px 8px 0 2px var(--ink);
+    transform: rotate(-2deg);
+  }
+  .t-say {
+    min-width: 190px;
+  }
+  .is-talking .t-say {
+    background: #fff;
+  }
+  .t-sub {
+    display: grid;
+    gap: 8px;
+    max-width: 36ch;
+    text-align: center;
+  }
+  .t-pt {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .t-w {
+    transition: opacity 0.12s;
+  }
+  .is-talking .t-w:not(.is-said) {
+    opacity: 0.35;
+  }
+  .t-en {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* the phone */
+  .t-reel {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    width: min(300px, 100%);
+  }
+  .t-phone {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border: 8px solid var(--ink);
+    border-radius: 36px;
+    background: #0b0912;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .t-phone video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .t-aitag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 650;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .t-sound {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 2px solid var(--ink);
+    border-radius: 99px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .t-sound[aria-pressed='true'] {
+    background: var(--pink);
+  }
+  .t-sound:focus-visible,
+  .t-say:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+  }
+  .t-note {
+    max-width: 30ch;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .t-talk {
+      width: min(320px, 100%);
+    }
+    .t-reel {
+      width: min(260px, 100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .t-cam {
+      transform: none;
+    }
+  }
+</style>

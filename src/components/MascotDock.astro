@@ -1,8 +1,9 @@
 ---
-// The mascot floating in the bottom-right corner of every page. It bobs, blinks and waves now and
-// then; after a few seconds a bubble offers the free ad audit. Closing the bubble keeps it closed
-// for the visit (sessionStorage). Tapping the mascot opens it again.
-import { stickerMascotSvg } from '../lib/mascot-sticker';
+// Tomás, our presenter, in a small camera window in the bottom-right corner of every page (Gil, 10/12/2026;
+// before, the logo with arms and legs from src/lib/mascot-sticker.ts). He sways and blinks; once the visitor
+// scrolls past the first screen a bubble offers the free ad audit and he says it. Closing the bubble keeps it
+// closed for the visit (sessionStorage). Tapping Tomás opens it again.
+import Tomas from './Tomas.astro';
 
 const onContact = Astro.url.pathname.startsWith('/contact');
 ---
@@ -16,12 +17,14 @@ const onContact = Astro.url.pathname.startsWith('/contact');
       </div>
     )
   }
-  <button type="button" class="mascot-btn" aria-label="Stopframe Media mascot. Show the free audit offer" aria-controls="mascot-bubble">
-    <Fragment set:html={stickerMascotSvg()} />
+  <button type="button" class="mascot-btn" aria-label="Tomás, the Stopframe Media presenter. Show the free audit offer" aria-controls="mascot-bubble">
+    <span class="dock-cam"><Tomas uid="dock" viewBox="292 200 496 580" /></span>
   </button>
 </div>
 
 <script>
+  import { mouthSetter, chatter, nod } from '../lib/tomas-talk';
+
   const dock = document.querySelector<HTMLElement>('[data-mascot]');
   if (dock) {
     const KEY = 'sf-mascot-closed';
@@ -33,10 +36,18 @@ const onContact = Astro.url.pathname.startsWith('/contact');
     // The bubble never covers the hero: on a computer it appears once the visitor scrolls past the
     // first screen; on a phone only when they tap the mascot.
     const mobile = window.matchMedia('(max-width: 640px)').matches;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const setMouth = mouthSetter(dock, 'dock');
+    const hello = () => {
+      if (still) return;
+      nod(dock, 'dock', 8);
+      chatter(setMouth);
+    };
     if (!mobile && !closed) {
       const onScroll = () => {
         if (window.scrollY > window.innerHeight * 0.9) {
           dock.classList.add('is-open');
+          hello();
           window.removeEventListener('scroll', onScroll);
         }
       };
@@ -53,6 +64,7 @@ const onContact = Astro.url.pathname.startsWith('/contact');
     dock.querySelector('.mascot-btn')?.addEventListener('click', () => {
       dock.classList.remove('is-closed');
       dock.classList.add('is-open');
+      hello();
       try {
         sessionStorage.removeItem(KEY);
       } catch {}
@@ -73,27 +85,32 @@ const onContact = Astro.url.pathname.startsWith('/contact');
   }
   .mascot-btn {
     pointer-events: auto;
-    width: 104px;
     padding: 0;
     border: 0;
     background: none;
     cursor: pointer;
-    filter: drop-shadow(0 8px 14px rgba(28, 21, 48, 0.22));
     transition: transform 0.2s ease;
   }
   .mascot-btn:hover {
-    transform: scale(1.05) rotate(-3deg);
+    transform: scale(1.05) rotate(2deg);
   }
   .mascot-btn:focus-visible {
     outline: 3px solid var(--orange);
     outline-offset: 4px;
     border-radius: 24px;
   }
-  .mascot-btn :global(.mascot-svg) {
+  .dock-cam {
     display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
+    width: 84px;
+    aspect-ratio: 496 / 580;
+    overflow: hidden;
+    border: 4px solid #fff;
+    border-radius: 22px;
+    background: #d5d9df;
+    box-shadow:
+      0 0 0 1.5px #1c1530,
+      0 10px 18px rgba(28, 21, 48, 0.28);
+    transform: rotate(-3deg);
   }
 
   .mascot-bubble {
@@ -149,71 +166,18 @@ const onContact = Astro.url.pathname.startsWith('/contact');
     display: none;
   }
 
-  /* motion: bob, blink, wave every 9 s */
-  .mascot-btn :global(.m-float) {
-    animation: m-float 3.4s ease-in-out infinite;
-  }
-  .mascot-btn :global(.m-shadow) {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: m-shadow 3.4s ease-in-out infinite;
-  }
-  .mascot-btn :global(.m-eyes) {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: m-blink 4.6s infinite;
-  }
-  .mascot-btn :global(.m-rest) {
-    animation: m-rest 9s steps(1) infinite;
-  }
-  .mascot-btn :global(.m-wave) {
-    opacity: 0;
-    transform-box: view-box;
-    transform-origin: 214px 150px;
-    animation:
-      m-wave-show 9s steps(1) infinite,
-      m-wave-rot 9s ease-in-out infinite;
-  }
-
   @keyframes bubble-in {
     to {
       opacity: 1;
       transform: none;
     }
   }
-  @keyframes m-float {
-    50% { transform: translateY(-7px); }
-  }
-  @keyframes m-shadow {
-    50% { transform: scaleX(0.84); opacity: 0.1; }
-  }
-  @keyframes m-blink {
-    0%, 90%, 100% { transform: scaleY(1); }
-    93% { transform: scaleY(0.12); }
-  }
-  @keyframes m-rest {
-    0% { opacity: 1; }
-    62% { opacity: 0; }
-    94% { opacity: 1; }
-  }
-  @keyframes m-wave-show {
-    0% { opacity: 0; }
-    62% { opacity: 1; }
-    94% { opacity: 0; }
-  }
-  @keyframes m-wave-rot {
-    0%, 62% { transform: rotate(0deg); }
-    67% { transform: rotate(-16deg); }
-    72% { transform: rotate(4deg); }
-    77% { transform: rotate(-16deg); }
-    82% { transform: rotate(4deg); }
-    87% { transform: rotate(-12deg); }
-    93%, 100% { transform: rotate(0deg); }
-  }
 
   @media (max-width: 640px) {
-    .mascot-btn {
-      width: 68px;
+    .dock-cam {
+      width: 60px;
+      border-width: 3px;
+      border-radius: 16px;
     }
     .mascot-bubble {
       margin-right: 20px;
@@ -222,11 +186,8 @@ const onContact = Astro.url.pathname.startsWith('/contact');
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .mascot-btn :global(*) {
-      animation: none !important;
-    }
-    .mascot-btn :global(.m-wave) {
-      opacity: 0;
+    .dock-cam {
+      transform: none;
     }
     .is-open .mascot-bubble {
       animation: none;
