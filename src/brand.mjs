@@ -66,7 +66,7 @@ export const BRANDS = {
     // stopframe.media was his earlier pick for this name. Free on 01/12/2026 by whois: .pt, .co, .io, .net, stopframe-media.com.
     domain: 'stopframe.media',
     domainsFree: ['stopframe.media', 'stopframemedia.pt', 'stopframemedia.co', 'stopframemedia.io', 'stopframe-media.com'],
-    email: 'hello@stopframe.media',
+    email: 'info@stopframe.media',
     accent: '#FF2E7E',
     mark: marks.stopframe,
   },

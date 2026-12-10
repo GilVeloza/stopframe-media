@@ -1,0 +1,21 @@
+// Publish the site: npm run deploy (builds, then uploads dist/ to Cloudflare).
+// Cloudflare account «Stopframe Media»; the site answers on stopframe.media and www.stopframe.media.
+{
+  "name": "stopframe-media",
+  "account_id": "75030a9db25812fb371a5c3821d95ca5",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "stopframe.media", "custom_domain": true },
+    { "pattern": "www.stopframe.media", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "observability": { "enabled": true }
+}

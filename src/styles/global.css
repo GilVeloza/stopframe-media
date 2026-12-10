@@ -8,15 +8,23 @@
   --orange-ink: #b23a06; /* small text on cream */
   --blue: #0866ff; /* platform UI only (Meta/YouTube mocks), not brand */
   --grad: linear-gradient(120deg, #ff2e7e 0%, #ff7a1a 100%);
-  --cream: #f3eee4;
-  --ink: #121212;
-  --black: #0e0e10;
+  --cream: #f4efe6;
+  /* Tomás's colours (Gil, 10/12/2026: the site follows his drawing): navy cap and hoodie, denim, orange sneakers */
+  --ink: #1b2342; /* navy: text and dark shapes (was #121212) */
+  --navy: #161d38; /* dark sections */
+  --navy-2: #1e2748;
+  --denim: #5d7fbf;
+  --black: #0e0e10; /* phone UIs only */
   --good: #1f9d55;
   --warn: #c98a00;
   --bad: #d93a2b;
 
-  --radius: 18px;
-  --radius-sm: 12px;
+  --radius: 26px;
+  --radius-sm: 16px;
+  /* soft volume, like Tomás's shading: a light top edge, a shaded bottom, a soft shadow on the floor */
+  --vol: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -6px 16px rgba(27, 35, 66, 0.05), 0 2px 4px rgba(27, 35, 66, 0.06),
+    0 22px 44px -22px rgba(27, 35, 66, 0.32);
+  --vol-dark: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 26px 50px -26px rgba(0, 0, 0, 0.65);
   --max: 1200px;
   --gutter: clamp(16px, 4vw, 32px);
   --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -31,41 +39,44 @@
   --bg-2: #ebe4d7;
   --surface: #ffffff;
   --text: var(--ink);
-  --muted: #55524c;
-  --faint: #6e6a62;
-  --line: rgba(18, 18, 18, 0.12);
-  --line-2: rgba(18, 18, 18, 0.22);
+  --muted: #5a5f73;
+  --faint: #666a7c;
+  --line: rgba(27, 35, 66, 0.1);
+  --line-2: rgba(27, 35, 66, 0.2);
   --accent: var(--pink);
   --accent-text: var(--pink-deep);
   --accent-small: var(--pink-ink);
   --grad-text: linear-gradient(90deg, #e0185f, #e8590c);
   --card-bg: #ffffff;
-  --card-border: 2px solid var(--ink);
-  --card-shadow: 4px 4px 0 var(--ink);
+  --card-border: 1px solid rgba(27, 35, 66, 0.07);
+  --card-shadow: var(--vol);
+  --light: radial-gradient(1100px 520px at 12% 0%, rgba(255, 255, 255, 0.8), transparent 65%);
   color-scheme: light;
 }
 
 .s-dark {
-  --bg: var(--black);
-  --bg-2: #151518;
-  --surface: #1a1a1e;
+  --bg: var(--navy);
+  --bg-2: var(--navy-2);
+  --surface: #222b50;
   --text: var(--cream);
-  --muted: #a9a6a0;
-  --faint: #8a8781;
-  --line: rgba(255, 255, 255, 0.1);
-  --line-2: rgba(255, 255, 255, 0.2);
+  --muted: #aab1c8;
+  --faint: #8d95b0;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-2: rgba(255, 255, 255, 0.18);
   --accent-text: var(--pink);
   --accent-small: var(--pink);
   --grad-text: linear-gradient(90deg, #ff4d8d, #ff8a3d);
-  --card-bg: #151518;
-  --card-border: 1px solid rgba(255, 255, 255, 0.14);
-  --card-shadow: none;
+  --card-bg: var(--navy-2);
+  --card-border: 1px solid rgba(255, 255, 255, 0.08);
+  --card-shadow: var(--vol-dark);
+  --light: radial-gradient(1000px 520px at 85% 0%, rgba(93, 127, 191, 0.24), transparent 62%),
+    radial-gradient(800px 480px at 0% 100%, rgba(255, 122, 26, 0.07), transparent 60%);
   color-scheme: dark;
 }
 
 .s-light,
 .s-dark {
-  background: var(--bg);
+  background: var(--light), var(--bg);
   color: var(--text);
 }
 
@@ -203,8 +214,9 @@ p {
 .eyebrow--pill {
   padding: 6px 14px;
   border-radius: 99px;
-  background: var(--pink);
+  background: var(--grad);
   color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 14px -6px rgba(255, 46, 126, 0.55);
 }
 
 .eyebrow--muted {
@@ -249,8 +261,8 @@ p {
   min-height: 52px;
   padding: 0 26px;
   border-radius: 999px;
-  border: 2px solid var(--ink);
-  background: var(--pink);
+  border: 0;
+  background: var(--grad);
   color: var(--ink);
   font: inherit;
   font-size: 16px;
@@ -260,53 +272,62 @@ p {
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s;
   white-space: nowrap;
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-.s-dark .btn {
-  border-color: var(--pink);
-  box-shadow: none;
+  --btn-vol: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(120, 20, 40, 0.18);
+  box-shadow:
+    var(--btn-vol),
+    0 12px 24px -10px rgba(255, 46, 126, 0.55),
+    0 4px 8px -4px rgba(27, 35, 66, 0.25);
 }
 
 .btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.s-dark .btn:hover {
-  box-shadow: 0 10px 30px -10px rgba(255, 46, 126, 0.7), 0 10px 40px -16px rgba(255, 122, 26, 0.6);
+  transform: translateY(-2px);
+  box-shadow:
+    var(--btn-vol),
+    0 16px 30px -10px rgba(255, 46, 126, 0.6),
+    0 6px 12px -6px rgba(27, 35, 66, 0.3);
 }
 
 .btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 var(--ink);
+  transform: translateY(1px);
+  box-shadow:
+    var(--btn-vol),
+    0 4px 10px -6px rgba(255, 46, 126, 0.6);
 }
 
 .btn--ghost {
-  background: transparent;
+  --btn-vol: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 0 rgba(27, 35, 66, 0.06);
+  background: rgba(255, 255, 255, 0.75);
   color: var(--text);
-  border-color: var(--text);
-  box-shadow: none;
+  box-shadow:
+    var(--btn-vol),
+    0 0 0 1px var(--line),
+    0 10px 22px -14px rgba(27, 35, 66, 0.35);
 }
 
 .s-dark .btn--ghost {
-  border-color: rgba(243, 238, 228, 0.7);
+  --btn-vol: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .btn--ghost:hover {
-  background: color-mix(in srgb, var(--text) 8%, transparent);
-  box-shadow: none;
+  background: #fff;
+  box-shadow:
+    var(--btn-vol),
+    0 0 0 1px var(--line-2),
+    0 14px 26px -14px rgba(27, 35, 66, 0.4);
 }
 
 .s-dark .btn--ghost:hover {
-  box-shadow: none;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .btn--sm {
   min-height: 40px;
   padding: 0 18px;
   font-size: 15px;
-  box-shadow: none;
+  box-shadow:
+    var(--btn-vol),
+    0 8px 16px -8px rgba(255, 46, 126, 0.5);
 }
 
 .btn svg {
@@ -340,6 +361,7 @@ p {
 
 .card--hl {
   border: 2px solid var(--pink);
+  box-shadow: var(--card-shadow), 0 26px 60px -30px rgba(255, 46, 126, 0.55);
 }
 
 .grid {
@@ -375,10 +397,13 @@ p {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
-  background: var(--pink);
+  border-radius: 14px;
+  background: var(--grad);
   color: var(--ink);
-  border: 2px solid var(--ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(120, 20, 40, 0.16),
+    0 8px 16px -8px rgba(255, 46, 126, 0.5);
 }
 
 .icon-badge svg {
@@ -495,8 +520,12 @@ p {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--pink);
+  background: var(--grad);
   color: var(--ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(120, 20, 40, 0.16),
+    0 6px 14px -6px rgba(255, 46, 126, 0.5);
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 22px;
@@ -574,8 +603,8 @@ p {
 /* Gradient / blue feature panels */
 .panel {
   border-radius: calc(var(--radius) + 6px);
-  border: 2px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
   padding: clamp(20px, 3vw, 32px);
 }
 
