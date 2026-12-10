@@ -78,7 +78,7 @@ export const ACTIVE = 'stopframe';
 export const BRAND = {
   ...BRANDS[ACTIVE],
   url: `https://${BRANDS[ACTIVE].domain}`,
-  // Paste a form endpoint (Formspree, a Cloudflare Worker…) to receive leads.
+  // Where the call form posts: the site's own Worker (worker/call-form.js), which emails us and the client with Resend.
   // Empty = the contact form opens the visitor's email app instead.
-  formEndpoint: '',
+  formEndpoint: '/api/call',
 };

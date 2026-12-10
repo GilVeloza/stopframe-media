@@ -5,6 +5,9 @@
 // - Cache headers: hashed build files (/_astro/) are kept for a year; media for a day, then refreshed in the background.
 // - Security headers on every answer (security review, Gil 10/12/2026): no MIME sniffing, no framing by other sites,
 //   a short referrer, no camera/microphone/location, and HTTPS only (HSTS, this domain only).
+// - POST /api/call: the «book a free call» form (worker/call-form.js), sent with Resend.
+
+import { handleCallForm } from './call-form.js';
 
 const MEDIA = /\.(mp4|webm|mov|m4v|mp3|m4a)$/i;
 const LONG = 'public, max-age=31536000, immutable';
@@ -66,12 +69,13 @@ async function serveMedia(request, env, url) {
   return new Response(request.method === 'HEAD' ? null : buf.slice(r.start, r.end + 1), { status: 206, headers: h });
 }
 
-async function handle(request, env) {
+async function handle(request, env, ctx) {
   const url = new URL(request.url);
   if (url.hostname.startsWith('www.')) {
     url.hostname = url.hostname.slice(4);
     return Response.redirect(url.toString(), 301);
   }
+  if (url.pathname === '/api/call') return handleCallForm(request, env, ctx);
   if ((request.method === 'GET' || request.method === 'HEAD') && MEDIA.test(url.pathname)) {
     return serveMedia(request, env, url);
   }
@@ -81,7 +85,7 @@ async function handle(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
-    return withHeaders(await handle(request, env), SECURITY);
+  async fetch(request, env, ctx) {
+    return withHeaders(await handle(request, env, ctx), SECURITY);
   },
 };

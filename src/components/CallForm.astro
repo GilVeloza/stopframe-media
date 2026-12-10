@@ -1,7 +1,7 @@
 ---
 // The form to book a free call (Gil, 10/12/2026: «free call», not «free audit»). Used on /contact/ and in the
-// window that opens when the visitor taps Tomás. Sends to BRAND.formEndpoint; with no endpoint it opens the
-// visitor's email app with the details filled in. `uid` keeps the field ids unique when two forms share a page.
+// window that opens when the visitor taps Tomás. Sends to BRAND.formEndpoint (/api/call, worker/call-form.js); with no
+// endpoint it opens the visitor's email app with the details filled in. The field limits match the Worker's checks. `uid` keeps the field ids unique when two forms share a page.
 import { BRAND } from '../brand.mjs';
 import { getLang, href, say } from '../i18n';
 
@@ -15,7 +15,8 @@ const L = say(lang);
 const id = (f: string) => `${uid}-${f}`;
 const msg = {
   sending: L('Sending…', 'Enviando…'),
-  ok: L('Thanks! We’ll email you within 48 hours to confirm a time.', 'Obrigado! Respondemos por e-mail em até 48 horas para confirmar o horário.'),
+  ok: L('Thanks! We’ve sent you a confirmation email and will reply within 48 hours to confirm a time.', 'Obrigado! Enviamos uma confirmação para o seu e-mail e respondemos em até 48 horas para confirmar o horário.'),
+  rate: L('Too many requests in a row. Please try again in a minute.', 'Muitos envios seguidos. Tente de novo em um minuto.'),
   fail: L(`Something went wrong. Please email us at ${BRAND.email}.`, `Algo deu errado. Escreva para ${BRAND.email}.`),
   mail: L('Your email app should open with the details filled in.', 'O seu app de e-mail deve abrir com os dados preenchidos.'),
   subject: L('Free call request', 'Pedido de call grátis'),
@@ -32,15 +33,15 @@ const msg = {
 >
   <div class="field">
     <label for={id('name')}>{L('Your name', 'Seu nome')}</label>
-    <input id={id('name')} name="name" type="text" autocomplete="name" required />
+    <input id={id('name')} name="name" type="text" autocomplete="name" maxlength="80" required />
   </div>
   <div class="field">
     <label for={id('email')}>{L('Work email', 'E-mail profissional')}</label>
-    <input id={id('email')} name="email" type="email" autocomplete="email" required />
+    <input id={id('email')} name="email" type="email" autocomplete="email" maxlength="254" required />
   </div>
   <div class="field">
     <label for={id('site')}>{L('Store, website or Instagram', 'Loja, site ou Instagram')}</label>
-    <input id={id('site')} name="website" type="text" inputmode="url" autocapitalize="off" placeholder={L('https:// or @yourbrand', 'https:// ou @suamarca')} required />
+    <input id={id('site')} name="website" type="text" maxlength="200" inputmode="url" autocapitalize="off" placeholder={L('https:// or @yourbrand', 'https:// ou @suamarca')} required />
   </div>
   <div class="row2">
     <div class="field">
@@ -67,7 +68,7 @@ const msg = {
   <div class="row2">
     <div class="field">
       <label for={id('phone')}>{L('Phone or WhatsApp (optional)', 'Telefone ou WhatsApp (opcional)')}</label>
-      <input id={id('phone')} name="phone" type="tel" autocomplete="tel" />
+      <input id={id('phone')} name="phone" type="tel" autocomplete="tel" maxlength="40" />
     </div>
     <div class="field">
       <label for={id('plan')}>{L('Interested in', 'Tenho interesse em')}</label>
@@ -85,14 +86,23 @@ const msg = {
     <textarea
       id={id('msg')}
       name="message"
+      maxlength="3000"
       rows="3"
       placeholder={L('e.g. Skincare, 3 hero products. We want to lower our cost per purchase.', 'Ex.: skincare, 3 produtos principais. Queremos baixar o custo por compra.')}></textarea>
   </div>
   <input type="hidden" name="timezone" value="" />
   <input type="hidden" name="language" value={lang} />
+  <label class="consent">
+    <input type="checkbox" name="news" />
+    <span>{L('Email me news from Stopframe Media. I can unsubscribe at any time.', 'Quero receber novidades da Stopframe Media por e-mail. Posso sair quando quiser.')}</span>
+  </label>
+  {/* Hidden from people; bots that fill every field fill this one too, and the Worker then sends nothing. */}
+  <div class="hp" aria-hidden="true">
+    <label>Company <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+  </div>
   <button class="btn" type="submit">{L('Book my free call', 'Quero marcar minha call')}</button>
   <p class="form-note">
-    {L('We only use your details to arrange the call. See our', 'Usamos os seus dados só para marcar a call. Veja a nossa')}
+    {L('We use your details to arrange the call and send you a confirmation. See our', 'Usamos os seus dados para marcar a call e enviar uma confirmação. Veja a nossa')}
     <a href={href(lang, '/privacy/')}>{L('privacy policy', 'política de privacidade')}</a>.
   </p>
   <p class="form-status" role="status" aria-live="polite"></p>
@@ -129,6 +139,10 @@ const msg = {
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify(data),
           });
+          if (res.status === 429) {
+            status.textContent = msg.rate;
+            return;
+          }
           if (!res.ok) throw new Error(String(res.status));
           form.reset();
           status.textContent = msg.ok;
@@ -218,6 +232,30 @@ const msg = {
   .call-form .btn {
     width: 100%;
     margin-top: 4px;
+  }
+  .consent {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-weight: 400;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .consent input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    min-height: 0;
+    margin: 1px 0 0;
+    padding: 0;
+    accent-color: var(--accent);
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
   .form-note {
     font-size: 13px;

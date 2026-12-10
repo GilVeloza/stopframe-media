@@ -17,5 +17,9 @@
     { "pattern": "www.stopframe.media", "custom_domain": true }
   ],
   "workers_dev": false,
+  // Call form (worker/call-form.js): the Resend segment «Clientes (formulário do site)», and at most 3 sends a minute
+  // per IP. The Resend key is a secret: npx wrangler@4 secret put RESEND_API_KEY (never in this file).
+  "vars": { "RESEND_SEGMENT": "327a18db-bf84-4023-94c8-b3a2d1c4e5f4" },
+  "ratelimits": [{ "name": "FORM_LIMIT", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }],
   "observability": { "enabled": true }
 }
