@@ -2,6 +2,14 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+# secrets never go to Git (security review, 10/12/2026)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
 .hyperframes/
 reels/.venv-tts/
 reels/vozes/piper/
