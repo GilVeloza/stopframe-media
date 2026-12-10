@@ -24,8 +24,8 @@ const faq = homeFaq.flatMap((f, i) => (KEEP_FAQ.includes(f.q) ? [homeFaqFor(lang
 // Simple, direct homepage (Gil, 26/11/2026): only ads like the ones in the carousel, and reporting.
 // The previous, longer version is in _retirado/index-antes-de-simplificar.astro.
 
-// Hero reel (Gil, 10/12/2026): ads by other brands that are selling on Meta right now (the GetHookd list Joana
-// collected). Each phone shows the brand and how long the ad has been live; the copy below and the footer say they are not
+// Hero reel (Gil, 10/12/2026): AI-made ads by other brands that are selling on Meta right now (the GetHookd list
+// Joana collected). Each phone shows the brand and how long the ad has been live; the copy below and the footer say they are not
 // ours. The list runs twice so the wheel never shows a gap on wide screens. Our own clips are still in
 // src/lib/ads.ts (videoAds).
 const base = adsFor(lang)[0];
@@ -86,7 +86,7 @@ const steps = [
 <Layout title={title} description={description} jsonLd={[serviceLd, faqLd(faq)]}>
   <!-- HERO -->
   <section class="hero s-dark">
-    <div class="reel" role="group" aria-label={L('Video ads by other brands that are live on Meta right now', 'Anúncios em vídeo de outras marcas que estão no ar na Meta agora')} data-reel>
+    <div class="reel" role="group" aria-label={L('AI video ads by other brands that are live on Meta right now', 'Anúncios em vídeo com IA de outras marcas que estão no ar na Meta agora')} data-reel>
       {reelArc.map(({ ad, k }) => <PhoneAd ad={ad} width={176} uid={`r-${ad.id}`} class="r" lazy near={Math.abs(k) <= 5} style={`--k:${k};--k2:${k * k}`} />)}
     </div>
 
@@ -96,8 +96,8 @@ const steps = [
       <p class="lead">
         {
           L(
-            'These are other brands’ ads, selling on Meta right now. We make yours with AI the same way: new ads every month and a weekly report on what sells.',
-            'Estes são anúncios de outras marcas, vendendo agora na Meta. Fazemos os seus com IA do mesmo jeito: anúncios novos todo mês e um relatório semanal do que vende.',
+            'AI ads by other brands, selling on Meta right now. We make yours the same way: new ads every month and a weekly report on what sells.',
+            'Anúncios com IA de outras marcas, vendendo agora na Meta. Fazemos os seus do mesmo jeito: anúncios novos todo mês e um relatório semanal do que vende.',
           )
         }
       </p>
