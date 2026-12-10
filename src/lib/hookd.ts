@@ -1,6 +1,7 @@
 // Hero carousel (Gil, 10/12/2026): ads by other brands that are running on Meta, from the GetHookd list Joana
-// collected (reels/gethookd/anuncios.csv; the files are on the NAS). They are NOT our work: every phone shows
-// «Ad by <brand>» and how long it has been live, and the copy says they are other brands' ads.
+// collected (reels/gethookd/anuncios.csv; the files are on the NAS). They are NOT our work: each phone shows the
+// brand's name and how long the ad has been live, the hero copy says they are other brands' ads, and the footer
+// says they are examples we did not make (Gil, 10/12/2026: no «Ad by» label over the video, it looked ugly).
 // Picked for the homepage: no health promises, nothing gross or explicit (left out: 02, 03, 04, 06, 08, 09, 14,
 // 15, 19–24, 27, 28, 41, 44, 51). Days = «Days running» on 9 Dec 2026 (at least that many).
 export interface HookdAd {
