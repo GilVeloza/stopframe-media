@@ -22,7 +22,7 @@ const description = L(
   'Anúncios em vídeo para lojas Shopify, feitos com IA a partir das suas avaliações, dos mais vendidos e das páginas de produto. Testados na Meta e no Instagram, com relatório semanal.',
 );
 
-// Real AI-made clips (fictional brand Bruma), like the homepage carousel.
+// Our own AI-made clips (fictional brand Bruma). The homepage carousel shows other brands' ads instead (src/lib/hookd.ts).
 const ads = ['bruma-ugc', 'bruma-unbox', 'bruma-demo'].map((id) => adsFor(lang).find((a) => a.id === id)!);
 
 const inputs = L(

@@ -8,6 +8,7 @@ import PricingCards from '../../components/PricingCards.astro';
 import TomasSection from '../../components/TomasSection.astro';
 import { BRAND } from '../../brand.mjs';
 import { adsFor } from '../../lib/ads';
+import { HOOKD } from '../../lib/hookd';
 import { icons, homeFaq, homeFaqFor, faqLd } from '../../lib/content';
 import { getLang, href, say, langPaths } from '../../i18n';
 
@@ -23,8 +24,20 @@ const faq = homeFaq.flatMap((f, i) => (KEEP_FAQ.includes(f.q) ? [homeFaqFor(lang
 // Simple, direct homepage (Gil, 26/11/2026): only ads like the ones in the carousel, and reporting.
 // The previous, longer version is in _retirado/index-antes-de-simplificar.astro.
 
-// Hero reel: real AI-made clips (fictional brands), labelled "Made with AI" on screen.
-const reel = adsFor(lang);
+// Hero reel (Gil, 10/12/2026): ads by other brands that are selling on Meta right now (the GetHookd list Joana
+// collected). Each phone says whose ad it is and how long it has been live; the copy below says they are not
+// ours. The list runs twice so the wheel never shows a gap on wide screens. Our own clips are still in
+// src/lib/ads.ts (videoAds).
+const base = adsFor(lang)[0];
+const hookd = HOOKD.map((h) => ({
+  ...base,
+  id: h.id,
+  brand: h.brand,
+  video: `/hookd/${h.id}.mp4`,
+  poster: `/hookd/${h.id}.jpg`,
+  foreign: { days: h.days, library: h.library },
+}));
+const reel = [...hookd, ...hookd.map((a) => ({ ...a, id: `${a.id}-2` }))];
 // Starting arc before the script takes over (also the layout without JavaScript): k = slot from the centre.
 const reelArc = reel.map((ad, i) => ({ ad, k: i > reel.length / 2 ? i - reel.length : i }));
 
@@ -56,8 +69,8 @@ const steps = [
   {
     title: L('New ads every month', 'Anúncios novos todo mês'),
     text: L(
-      'AI video ads like these, made for your product and cut for every placement. You approve them before they go live.',
-      'Anúncios em vídeo com IA como estes, feitos para o seu produto e cortados para cada posicionamento. Você aprova antes de irem ao ar.',
+      'AI video ads made for your product and cut for every placement. You approve them before they go live.',
+      'Anúncios em vídeo com IA feitos para o seu produto e cortados para cada posicionamento. Você aprova antes de irem ao ar.',
     ),
   },
   {
@@ -73,7 +86,7 @@ const steps = [
 <Layout title={title} description={description} jsonLd={[serviceLd, faqLd(faq)]}>
   <!-- HERO -->
   <section class="hero s-dark">
-    <div class="reel" role="group" aria-label={L('AI-made video ads for fictional brands', 'Anúncios em vídeo feitos com IA para marcas fictícias')} data-reel>
+    <div class="reel" role="group" aria-label={L('Video ads by other brands that are live on Meta right now', 'Anúncios em vídeo de outras marcas que estão no ar na Meta agora')} data-reel>
       {reelArc.map(({ ad, k }) => <PhoneAd ad={ad} width={176} uid={`r-${ad.id}`} class="r" lazy near={Math.abs(k) <= 5} style={`--k:${k};--k2:${k * k}`} />)}
     </div>
 
@@ -83,8 +96,8 @@ const steps = [
       <p class="lead">
         {
           L(
-            'Ads like these, made for your product. New AI video ads every month and a weekly report on what sells.',
-            'Anúncios como estes, feitos para o seu produto. Anúncios novos com IA todo mês e um relatório semanal do que vende.',
+            'These are other brands’ ads, selling on Meta right now. We make yours with AI the same way: new ads every month and a weekly report on what sells.',
+            'Estes são anúncios de outras marcas, vendendo agora na Meta. Fazemos os seus com IA do mesmo jeito: anúncios novos todo mês e um relatório semanal do que vende.',
           )
         }
       </p>

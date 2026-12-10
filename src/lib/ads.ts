@@ -25,6 +25,8 @@ export interface ConceptAd {
   pop: string; // CTA colour in the offer card
   video?: string;
   poster?: string;
+  // Another brand's ad (hero carousel, src/lib/hookd.ts): shown with its brand and days live, never as ours.
+  foreign?: { days: number; library: string };
 }
 
 export const conceptAds: ConceptAd[] = [
